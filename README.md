@@ -172,6 +172,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/reviews/2026-11-14-host-environment.md`](docs/reviews/2026-11-14-host-environment.md) | The seventh lead-side review under decision 0031: the host-environment PR under decision 0039, and the digest `D_H` |
 | [`docs/reviews/2026-11-14-report-module.md`](docs/reviews/2026-11-14-report-module.md) | The eighth lead-side review under decision 0031: the estimand report module (#108), and the final digest the Gate 3 step ran at `F20` |
 | [`docs/reviews/2026-11-22-gate4-scaffold.md`](docs/reviews/2026-11-22-gate4-scaffold.md) | The ninth lead-side review under decision 0031: the Gate 4 lead scaffold (#122), the sanitizer v0.2.0 and the pass/fail-only audit, the audit file's SHA-256, and the digest the Gate 4 step runs at |
+| [`docs/reviews/2026-11-30-demo-wording.md`](docs/reviews/2026-11-30-demo-wording.md) | Decision 0043 item 7's `SPEC.md` Section 13 demo-wording record: the spoken and displayed words for the fixed story order on a replay-first stage, a live-first stage, or an online submission, checked line by line against `docs/commitments.md`, with the unconfirmed slot and hardware fields |
 | [`docs/protocol_deviations.md`](docs/protocol_deviations.md) | Append-only record of material post-freeze defects and responses |
 
 ## Reproduction contract
