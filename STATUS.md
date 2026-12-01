@@ -79,7 +79,7 @@ The accepted owner and exact slice state live in [`TASKS.md`](TASKS.md). Every m
 
 ## Next seven days
 
-- **Monday, November 30 (done):** the Gate 5 step ran and was not passed (`docs/evidence/gate5-2026-11-30/README.md`). Decision 0046 merges, and the informational notices go out at the merge. The project lead sends the research mentor the correction logged in `docs/commitments.md`.
+- **Monday, November 30 (done):** the Gate 5 step ran and was not passed (`docs/evidence/gate5-2026-11-30/README.md`). Decision 0046 merges, and the informational notices go out at the merge. The research mentor's correction (decision 0046 item 9) goes in the project lead's rewrite of the paper's methods, and is logged in `docs/commitments.md` when sent.
 - **Tuesday, December 1:** no member date.
 - **Wednesday, December 2, 6:00 pm:** `W9-T1`, `W9-T2`, `W9-T4`, and `W9-T5` (#123), with the W9 publication consents.
 - **Thursday, December 3:**
