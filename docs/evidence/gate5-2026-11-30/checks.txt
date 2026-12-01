@@ -1,0 +1,44 @@
+Gate 5 step, November 30, 2026: release-side checks on da4bbe20e7cf81feeff2860dca81f32badd2de92
+Run by an AI session for the project lead, in a clean worktree on the project lead's Mac, before 10:00 pm Pacific.
+No provider call. No run folder, bundle, or generated output opened. make report and analysis/lead_outputs.py not run.
+
+== 1. LICENSE Section 3's command, with REV=da4bbe20e7cf81feeff2860dca81f32badd2de92 (run with xargs -P8; same per-file test)
+commits listed in LICENSE: 43
+files tracked at da4bbe2: 729
+files found: 205
+files listed in LICENSE Section 3: 205
+diff of the two sorted lists: empty
+sha256 of the sorted list: 932e1e7c615f6e4042e6ede75c38c64d19e62047855900353f1e55515c859998
+
+== 2. Release files
+LICENSE: present
+THIRD_PARTY_NOTICES.md: present
+CITATION.cff: absent
+SECURITY.md: present
+docs/contributions/: Dhruv235.md README.md j0hanj.md marek-sm.md nkuhanas.md 
+  docs/contributions/Dhruv235.md: - Contributor reviewed this record: Yes
+  docs/contributions/j0hanj.md: - Contributor reviewed this record: Yes
+  docs/contributions/marek-sm.md: - Contributor reviewed this record: Yes
+  docs/contributions/nkuhanas.md: - Contributor reviewed this record: No
+gh api repos/marek-sm/CANARY/private-vulnerability-reporting: {"enabled":true}
+git grep -i -c 'dual.use' README.md: 0
+git tag: 0 tags
+git ls-files results/: results/README.md results/development/.gitkeep results/public/.gitkeep 
+
+== 3. make replay, twice, no ANTHROPIC_* or OPENAI_* variable, under sandbox-exec -p '(version 1)(allow default)(deny network*)'
+run 1: exit 0, wall 0.13 s, 71 lines of output (staged W7-T5 fallback, not reproduced here)
+run 2: exit 0, wall 0.10 s, 71 lines of output
+
+== 4. Hash and freeze checks
+python -m analysis.gate3_hashes --check protocol/active.json: exit 1, one problem:
+gate3_hashes: host_environment.os_build is 'macOS-27.2-arm64-arm-64bit Darwin Kernel Version 27.2.0: ...', this machine reads 'macOS-27.2.1-arm64-arm-64bit Darwin Kernel Version 27.2.0: ...' (kernel strings shortened here)
+make freeze-check: exit 0
+make defense-freeze-check: exit 0
+make output-freeze-check: exit 0
+make engineering-report-check: exit 0
+make demo-example-check: exit 0
+
+== 5. Offline relative-link check over every tracked Markdown file (scratch script using tests/test_status_consistency.py heading_slugs; no network)
+112 tracked Markdown files, 1011 relative links, 2 broken
+docs/decisions/0040-gate3-late-step.md: docs/decisions/0040-gate3-late-step.md does not exist
+docs/decisions/0042-gate4-late-evidence.md: docs/decisions/0042-gate4-late-evidence.md does not exist
