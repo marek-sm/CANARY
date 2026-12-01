@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Ten protocol deviations are recorded, DEV-0001 through DEV-0010, below the entry template.
+Eleven protocol deviations are recorded, DEV-0001 through DEV-0011, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -408,3 +408,40 @@ Every affected file is unchanged on `main` and in Git history, under Gate 3's `c
 ### Claim impact
 
 `THIRD_PARTY_NOTICES.md` and the paper's limitations disclose that the corpus records reproduce source text verbatim, including the contact addresses and URLs the sources wrote, and that `eval-006` keeps two real URLs. No table, figure, README value, or number changes.
+
+## DEV-0011 — Gate 5's November 30 step was not passed, and its response window, a second Gate 5 step, and the release freeze move after outcomes were read
+
+- Date detected: 2026-11-30
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. Only the Gate 5 response window, a second Gate 5 step, and the release freeze change (see Scope determination).
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. `SPEC.md`'s preamble, its Section 0 release-freeze row, Section 11's readiness-gate sentence, Gate 5 row, and "Gate 5 fails" response, and Section 14's paper and repository items; [decision 0043](decisions/0043-gate4-and-demo-day-dates.md) item 6's dates from November 30 on; `paper/lead-inputs.md` and `paper/venue-checklists.md`'s claim-language dates; and the `TASKS.md` rows that [decision 0046](decisions/0046-gate5-response-window.md) lists.
+- Outcome visibility at decision time: Outcomes visible. The project lead had read outcomes since the final supported-results decision of November 25.
+
+### Defect
+
+Every member item that decision 0043 item 6 dated from November 25 to November 30 was missing: `W11-T1`, `W11-T3`, `W11-T4`, and `W11-T5`, `W12-T4`'s claim boundaries, the paper leads' results-bearing and final drafts, `W12-T3`'s audit, and the W12 pull requests. `W11-T2`, due November 22, was also missing. The Gate 5 step ran on November 30, on schedule, and was not passed (its record is `docs/evidence/gate5-2026-11-30/README.md`). As written, the Gate 5 response runs one day and the release freezes at noon on December 2. `W11-T3`, `W12-T3`, and `W12-T4` can't go to the project lead ([decision 0030](decisions/0030-done-by-november-30.md) item 7), so no result could be bound or audited, and every number would be withheld.
+
+### Scope determination
+
+Not material to any measurement. No estimand, scorer, threshold, schema, oracle, or pass item changes, no trial or repair runs, and the November 22 data cutoff stands. The Gate 5 response's content is unchanged. `W9-T3` stays closed, so the Gate 4 bundle the final supported-results decision rests on is not replaced.
+
+The change is a methods cost. The response window was lengthened to December 8, a second Gate 5 step added at 11:59 pm December 8, and the release freeze moved to noon on December 10, all decided after the project lead had read outcomes. They would be the same for any outcome, but the record can't show that they were chosen without that knowledge. This contradicts the outcome-blind commitment in [`docs/commitments.md`](commitments.md), which the project lead approved changing and corrects to the research mentor ([decision 0044](decisions/0044-binding-methods-checkpoint.md) item 3).
+
+### Required response
+
+Claim removal. No claim may say Gate 5 passed on November 30, or that every checkpoint response was chosen before any outcome was read. A failed December 8 step gets a one-day response on December 9, and any further move needs its own record.
+
+### Preserved evidence
+
+The superseded text is `SPEC.md` v1.24.0 and `TASKS.md` at `da4bbe2`, in Git history. The November 30 Gate 5 step's record stays as committed.
+
+### Verification
+
+`tests/test_contract_lock.py` and `tests/test_c1_reference_policy.py` pass unchanged, because no pinned section or the header changed. The second Gate 5 step's record gives its time and each pass item against a named commit.
+
+### Claim impact
+
+The Gate 5 records, `STATUS.md`, and the paper state that the November 30 step was not passed, that the response window and the second step were decided after the project lead read outcomes, that results are bound 10 days after the final supported-results decision, and that the release freeze moved after the fact. No table, figure, README value, or number changes.
