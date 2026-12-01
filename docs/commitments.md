@@ -67,7 +67,19 @@ These sentences stay commitments, even though they sit next to dated status:
 
 Only the project lead adds entries here. Each entry gives the date sent, the statement corrected, the new wording, the reason, and the decision or deviation record behind it. The log never holds the mentor's replies.
 
-None.
+### Correction 1: Gate 5, the outcome-blind response, the release freeze, and the deviation count
+
+- **Date sent:** November 30, 2026. The project lead sends it before this entry merges.
+- **Statements corrected:**
+  - the commitment "Outcome-blind responses. If a checkpoint fails, its response is fixed by rule and chosen before any outcome is read.";
+  - the dated rows "| Mon Nov 30 | Gate 5, release candidate |" and "| Wed Dec 2, noon | Release freeze under one immutable tag |";
+  - the dated sentences "Eight protocol deviations are recorded with their scope and response." and "A ninth, DEV-0009, was recorded November 21 with decision 0043."
+- **New wording:**
+  - The Gate 5 step ran on November 30 and was not passed. Its response keeps its content: stop feature and data-producing work, and repair only reproducibility, replay and video, report correctness, accessibility, citations, attribution, and packaging. For this run only, that response runs through December 8 instead of one day, and a second Gate 5 step runs at 11:59 pm December 8 with the same pass items. Both changes were decided after the project lead read outcomes on November 25. They would be the same for any outcome, and the paper discloses them.
+  - The release freezes by noon on Thursday, December 10, under one immutable tag. The Demo Day row isn't corrected here: the event format is unconfirmed.
+  - Eleven protocol deviations are recorded: DEV-0010 with decision 0045 on November 24, and DEV-0011 with decision 0046 on November 30.
+- **Reason:** every member item due November 25–30 was missing, and the one-day response would have released no result, because the results binding and the numerical audit can't go to the project lead.
+- **Records:** [decision 0046](decisions/0046-gate5-response-window.md), DEV-0011 and DEV-0010 in [`docs/protocol_deviations.md`](protocol_deviations.md), and [decision 0045](decisions/0045-source-contact-identifiers.md).
 
 ## The checkpoint as sent
 
