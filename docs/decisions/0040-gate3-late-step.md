@@ -117,7 +117,7 @@ Everything the step freezes is unchanged:
 7. **`SPEC.md` Section 11.**
    - "the one recorded exception below" becomes "the two recorded exceptions below".
    - The Gate 3 row's target, and the Gate 3 dates in the preamble, Section 0's full-scope operating card, and the week-8 freeze text, say that the date moved after the fact to November 15 for the fall 2026 run.
-   - The "Gate 3 fails" response adds this sentence: "For the fall 2026 run only, decision 0040 moves the Gate 3 date to November 15, after it was missed, and changes no pass evidence; it applies only because its record merged before any official trial ran or any evaluation outcome existed ([record](docs/decisions/0040-gate3-late-step.md))."
+   - The "Gate 3 fails" response adds this sentence: "For the fall 2026 run only, decision 0040 moves the Gate 3 date to November 15, after it was missed, and changes no pass evidence; it applies only because its record merged before any official trial ran or any evaluation outcome existed ([record](0040-gate3-late-step.md))."
    - This text isn't pinned (decision 0009 item 1), so this is a schedule change before the freeze (`AGENTS.md`, "Change classification", third row), as in decision 0029.
    - `SPEC.md` stays at v1.24.0.
      - `tests/test_c1_reference_policy.py` (decision 0037) asserts the v1.24.0 header.
