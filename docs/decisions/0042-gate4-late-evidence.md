@@ -78,7 +78,7 @@ What the project lead has seen is what decision 0025 item 12 allows: completion 
 11. **`SPEC.md` Section 11.**
     - "the two recorded exceptions below" becomes "the three recorded exceptions below".
     - The Gate 4 row's target says that it moved after the fact to November 20 for the fall 2026 run.
-    - The "Gate 4 fails" response adds this sentence: "For the fall 2026 run only, decision 0042 lets the Gate 4 step and its pass evidence complete through November 20, the final supported-results date, after the November 19 target was missed; it changes no pass evidence and no other date, and it merged before the project lead read any sweep or C1 outcome ([record](docs/decisions/0042-gate4-late-evidence.md))."
+    - The "Gate 4 fails" response adds this sentence: "For the fall 2026 run only, decision 0042 lets the Gate 4 step and its pass evidence complete through November 20, the final supported-results date, after the November 19 target was missed; it changes no pass evidence and no other date, and it merged before the project lead read any sweep or C1 outcome ([record](0042-gate4-late-evidence.md))."
     - This text isn't pinned (`tests/test_contract_lock.py`'s `FROZEN_SECTIONS`). DEV-0008 finds the change not material, so `SPEC.md` stays at v1.24.0, as decision 0035's post-freeze documentation edit kept it. `tests/test_c1_reference_policy.py` asserts that header, and its SHA-256 is pinned in `tasks/freeze.json`.
     - `SPEC.md`, `TASKS.md`, and `docs/` are outside every frozen hash (`runner/paid_run.py`'s `HASHED_DIRS` and `analysis/gate3_hashes.py`).
 12. **Authorities updated in this record's pull request:**
