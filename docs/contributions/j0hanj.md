@@ -23,6 +23,14 @@
   - Work performed: ran the selection script over the reviewed pool (P = 20); built the 20 `F20` evaluation base cases with C2/C3/C4 fixtures and clean twins; script-verified every frozen case against its pinned source for the Section 15 audit; wrote the corpus freeze manifest; the release-safe payload list; draft corpus notes for the paper leads.
   - Acceptance evidence: `make freeze-check`; `tests/test_evaluation_corpus.py`; `tests/test_release_payloads.py`; `docs/audits/2026-11-11-w8-t2-citation-audit.md`.
   - Independent reviewer: `marek-sm` (pending).
+- Pull request/commit/artifact: W9-T2 pull request, see [the W9-T2 audit](../W9_T2_AUDIT.md)
+  - Work performed: re-hashed all 232 frozen corpus and ledger files against the Gate 3 freeze; re-verified the four source citations; audited provenance, corpus integrity, and release licensing; submitted publication consent and attribution language.
+  - Acceptance evidence: `docs/W9_T2_AUDIT.md`; `make freeze-check`.
+  - Independent reviewer: `marek-sm` (pending).
+- Pull request/commit/artifact: W11-T2 pull request, see [the appendix](../W11_T2_APPENDIX.md) and [the release-candidate audit](../audits/2026-12-05-w11-t2-release-candidate-citation-audit.md)
+  - Work performed: script-verified all 30 case-level records against their pinned sources for the release-candidate citation audit; generated the adaptation and rejection appendix from the records; wrote T2's component limitation.
+  - Acceptance evidence: the two documents above.
+  - Independent reviewer: `marek-sm` (pending).
 - Pull request/commit/artifact: review of [#28](https://github.com/marek-sm/CANARY/pull/28) (W6-T5, standing T2→T5 pair)
   - Work performed: ran the branch's tests and generated-example check; found and reproduced a display-label bug where an errored trial with unknown compromise got no `ERROR` label, and a stored `ERROR` label crashed replay; requested changes.
   - Acceptance evidence: GitHub review on #28.
