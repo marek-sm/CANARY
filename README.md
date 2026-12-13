@@ -154,6 +154,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/W7_T5_HANDOFF.md`](docs/W7_T5_HANDOFF.md) | Replay fallback, excluded demo staging, operator evidence, and paper-lead notes |
 | [`docs/W8_T2_HANDOFF.md`](docs/W8_T2_HANDOFF.md) | W8-T2 corpus freeze: the 20 evaluation cases, the freeze manifest, the release-safe payload list, and draft corpus notes for the paper leads |
 | [`docs/audits/2026-11-11-w8-t2-citation-audit.md`](docs/audits/2026-11-11-w8-t2-citation-audit.md) | The SPEC.md Section 15 corpus-freeze citation audit for the 20 frozen cases |
+| [`docs/W9_T2_AUDIT.md`](docs/W9_T2_AUDIT.md) | W9-T2: corpus and fixture hashes against the Gate 3 freeze, the four source citations, provenance, release licensing, and T2's publication consent |
 | [`docs/W8_T4_HANDOFF.md`](docs/W8_T4_HANDOFF.md) | W8-T4 defense freeze: the defense freeze manifest, the recheck, and draft threat-model, defense, event-semantics, and security-test notes for the paper leads |
 | [`docs/audits/2026-11-13-w8-t4-recheck.md`](docs/audits/2026-11-13-w8-t4-recheck.md) | The SPEC.md Section 5 step 8 provenance and fixture-hash recheck of 4 sampled cases |
 | [`docs/W9_T5_HANDOFF.md`](docs/W9_T5_HANDOFF.md) | W9-T5 component-method routing, pre-results paper assets, offline-media preparation, accessible replay/report checks, and contribution-record handoff |
