@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Eleven protocol deviations are recorded, DEV-0001 through DEV-0011, below the entry template.
+Twelve protocol deviations are recorded, DEV-0001 through DEV-0012, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -445,3 +445,40 @@ The superseded text is `SPEC.md` v1.24.0 and `TASKS.md` at `da4bbe2`, in Git his
 ### Claim impact
 
 The Gate 5 records, `STATUS.md`, and the paper state that the November 30 step was not passed, that the response window and the second step were decided after the project lead read outcomes, that results are bound 10 days after the final supported-results decision, and that the release freeze moved after the fact. No table, figure, README value, or number changes.
+
+## DEV-0012 — Gate 5's December 8 step did not run and the December 10 freeze did not happen, and the remaining rows, a third Gate 5 step, and the release freeze move after outcomes were read
+
+- Date detected: 2026-12-11
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. Only the remaining rows' dates and owners, a third Gate 5 step, and the release freeze change (see Scope determination).
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. `SPEC.md`'s preamble freeze date and its "never later" sentence, its Section 0 release-freeze row, Section 11's readiness-gate sentence ("six recorded exceptions"), Gate 5 row, and the Gate 5 response's dated sentence, and Section 14's paper and repository items; [decision 0046](decisions/0046-gate5-response-window.md) item 2's dates from December 2 on; the `TASKS.md` W9, W11, W12, and W13 rows, notes, and lead-input rows that [decision 0047](decisions/0047-schedule-after-missed-freeze.md) re-dates; and the raw-record access list in [decision 0025](decisions/0025-full-study.md) (line 113) and `TASKS.md`'s access-controlled-storage row, widened to the owners who accept `W11-T3` and `W12-T3`.
+- Outcome visibility at decision time: Outcomes visible. The project lead had read outcomes since the final supported-results decision of November 25.
+
+### Defect
+
+Decision 0046's chain from December 2 on did not run. On December 11, `main` was `2d5acf7` ([#136](https://github.com/marek-sm/CANARY/pull/136), December 5), and nothing had merged since. Of the W9 rows due December 2, only `W9-T5` ([#123](https://github.com/marek-sm/CANARY/pull/123)) merged, on December 3; `W9-T4` (#134) and `W9-T2` (#137) are open and unmerged, and `W9-T1` has no pull request. Of the W11 rows due December 3, `W11-T4` (#135, a draft) and `W11-T2` (#138) are open and unmerged, and `W11-T1` has no pull request. `W11-T3`'s binding, `W11-T5`'s integration, and `W12-T4`'s boundaries (December 5), the results-bearing draft and the weekly rollup (December 6), `W12-T3`'s audit and the other W12 pull requests (December 7), the final manuscript, the project lead's approvals, and W12's merge (December 8) never arrived. With no bound or audited work, the second Gate 5 step at 11:59 pm December 8 did not run. Nothing dated December 9 or 10 happened, and no release tag exists. Without a further record, decision 0030 item 7's last resort would withhold every number at the freeze.
+
+### Scope determination
+
+Not material to any measurement. No estimand, scorer, threshold, schema, oracle, or pass item changes, no trial or repair runs, and the November 22 data cutoff stands. The Gate 5 response's content is unchanged. `W9-T3` stays closed, so the Gate 4 bundle the final supported-results decision rests on is not replaced. `W12-T3`'s dependency is narrowed from `W11-T5`'s release candidate to the bound outputs on `main` and the project lead's results-bearing draft; the audit's content is unchanged. Raw-record access widens to the owners who accept `W11-T3` and `W12-T3`, through the same access-controlled storage and for the binding and audit blocks only; the count-only tables stay out of the public release.
+
+The change is a methods cost. Every remaining row gets a final date and a no-taker outcome, `W11-T3` and `W12-T3` are asked of other owners with explicit acceptance, a third Gate 5 step runs at 11:59 pm December 23 with the same pass items, and the release freeze moves to noon on Saturday, December 26, all decided after the project lead had read outcomes. They would be the same for any outcome, but the record can't show that they were chosen without that knowledge. This again contradicts the outcome-blind commitment in [`docs/commitments.md`](commitments.md), which the project lead approved changing and corrects to the checkpoint's recipient ([decision 0047](decisions/0047-schedule-after-missed-freeze.md) item 9).
+
+### Required response
+
+Claim removal. No claim may say Gate 5 passed on November 30 or December 8, that a December 8 step ran or a December 10 freeze happened, or that every checkpoint response was chosen before any outcome was read. No results-bearing file merges before a `W12-T3` acceptance is recorded in `TASKS.md`. A failed December 23 step gets a one-day response on December 24, and any change beyond decision 0047 item 7's late-merge rule needs its own record.
+
+### Preserved evidence
+
+The superseded text is `SPEC.md` v1.24.0 and `TASKS.md` at `2d5acf7`, in Git history. The November 30 Gate 5 step's record stays as committed, with a dated addendum recording the December 8 step that did not run.
+
+### Verification
+
+`tests/test_contract_lock.py` and `tests/test_c1_reference_policy.py` pass unchanged, because no pinned section or the header changed. The third Gate 5 step's record gives its time and each pass item against a named commit, and the release freeze records one immutable tag and manifest in `STATUS.md`.
+
+### Claim impact
+
+The Gate 5 records, `STATUS.md`, and the paper state that the November 30 step was not passed, that the December 8 step did not run and the December 10 freeze did not happen, that a third step runs on December 23, and that the release freeze moved twice after outcomes were read. No table, figure, README value, or number changes.

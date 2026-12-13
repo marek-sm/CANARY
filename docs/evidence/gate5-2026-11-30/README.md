@@ -131,3 +131,28 @@ Each defect the release-side checks found, with the slice it goes to:
 6. **The `LICENSE` list names `50ab9a4`.** It matches at `da4bbe2`, but must be regenerated against the release commit. Project lead (decision 0041).
 
 This record claims nothing about what any estimand shows.
+
+## December 11: the second step did not run
+
+Added on Friday, December 11, 2026 under [decision 0047](../../decisions/0047-schedule-after-missed-freeze.md) (DEV-0012). The text above is unchanged.
+
+- **The second Gate 5 step, due 11:59 pm Tuesday, December 8 under [decision 0046](../../decisions/0046-gate5-response-window.md), did not run.** With no bound or audited work on `main`, there was nothing to run it on.
+- **Gate 5 stands not passed.** The November 30 step was not passed, and the December 8 step did not run. No claim may say a December 8 step ran or a December 10 freeze happened.
+- **On December 11, `main` was `2d5acf7`** ([#136](https://github.com/marek-sm/CANARY/pull/136), December 5), and nothing had merged since.
+
+What decision 0046 dated from December 2 to December 10, and what happened:
+
+| Due under decision 0046 | Item | What happened |
+|---|---|---|
+| Wed Dec 2, 6:00 pm | `W9-T1`, `W9-T2`, `W9-T4`, `W9-T5` and the W9 publication consents | `W9-T5` ([#123](https://github.com/marek-sm/CANARY/pull/123)) merged 10:53 am December 3. `W9-T4` ([#134](https://github.com/marek-sm/CANARY/pull/134)) opened 4:14 pm December 3 and `W9-T2` ([#137](https://github.com/marek-sm/CANARY/pull/137)) 6:09 pm December 5; neither has merged. `W9-T1` has no pull request |
+| Thu Dec 3, 6:00 pm | `W11-T1`, `W11-T2`, `W11-T4` merged | `W11-T4` ([#135](https://github.com/marek-sm/CANARY/pull/135)) opened as a draft 7:07 pm December 3; `W11-T2` ([#138](https://github.com/marek-sm/CANARY/pull/138)) opened 6:10 pm December 5; neither has merged. `W11-T1` has no pull request |
+| Sat Dec 5, 6:00 pm | `W11-T3` binds; `W11-T5` integrates; `W12-T4`'s boundaries | None arrived |
+| Sun Dec 6, 6:00 pm | The paper leads' results-bearing draft; the weekly rollup | Neither arrived. The December 6 rollup was written late, on December 11, with decision 0047 |
+| Mon Dec 7 | `W12-T3`'s audit; the other W12 pull requests | None opened |
+| Tue Dec 8 | The final manuscript; the project lead's claim-language and number approvals; W12 merged; 11:59 pm: the second Gate 5 step | None happened. With no bound or audited work, there was nothing to approve, and the second Gate 5 step did not run |
+| Wed Dec 9 | The one-day response; `W13-T4`'s README first screen; the drill; the dress-rehearsal recording | None happened |
+| Thu Dec 10 | The make-up drill; noon: the release freeze; the live-first gate; the confirmation-hardware rehearsal | None happened. No tag exists |
+
+**What happens next.** The Section 11 Gate 5 response, unchanged in content, applies through the freeze. A **third Gate 5 step** runs at 11:59 pm Wednesday, December 23, on the repaired work, with the same pass items, under decision 0047. A failed third step gets a one-day response on Thursday, December 24, with fixes going to the project lead, and the release freezes by noon on Saturday, December 26. **Methods cost:** the third step and the new freeze were decided after the project lead read outcomes on November 25, as Section 11's sixth recorded exception. They would be the same for any outcome.
+
+This addendum claims nothing about what any estimand shows.
