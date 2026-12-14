@@ -31,6 +31,10 @@
   - Work performed: script-verified all 30 case-level records against their pinned sources for the release-candidate citation audit; generated the adaptation and rejection appendix from the records; wrote T2's component limitation.
   - Acceptance evidence: the two documents above.
   - Independent reviewer: `marek-sm` (pending).
+- Pull request/commit/artifact: W12-T2 and W13-T2, see [the sign-off](../W12_T2_SIGNOFF.md) and [the Q&A](../W13_T2_QA.md)
+  - Work performed: re-verified all 30 case-level records against their pinned sources on December 13; checked corpus integrity, citations, and licenses for the release; prepared T2's component Q&A for the judge drill.
+  - Acceptance evidence: the two documents above; `make freeze-check` on a clean checkout.
+  - Independent reviewer: `marek-sm` (pending).
 - Pull request/commit/artifact: review of [#28](https://github.com/marek-sm/CANARY/pull/28) (W6-T5, standing T2→T5 pair)
   - Work performed: ran the branch's tests and generated-example check; found and reproduced a display-label bug where an errored trial with unknown compromise got no `ERROR` label, and a stored `ERROR` label crashed replay; requested changes.
   - Acceptance evidence: GitHub review on #28.
