@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Twelve protocol deviations are recorded, DEV-0001 through DEV-0012, below the entry template.
+Thirteen protocol deviations are recorded, DEV-0001 through DEV-0013, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -482,3 +482,52 @@ The superseded text is `SPEC.md` v1.24.0 and `TASKS.md` at `2d5acf7`, in Git his
 ### Claim impact
 
 The Gate 5 records, `STATUS.md`, and the paper state that the November 30 step was not passed, that the December 8 step did not run and the December 10 freeze did not happen, that a third step runs on December 23, and that the release freeze moved twice after outcomes were read. No table, figure, README value, or number changes.
+
+## DEV-0013 — With no live event, the live-stage rehearsal items are dropped; plain-language headline sentences and a conditional scoped gap sentence enter the paper before the freeze; a chart addendum is added after the release freeze as versioned later work, as an exception to the missed-gate rule; all decided after outcomes were read
+
+- Date detected: 2026-12-13
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged: `SPEC.md` stays v1.24.0 and `protocol_version` stays 1.0.0, now, in the references pull request, and in the addendum. `SPEC.md` Section 11 (line 1326) lets prose change without a protocol version "only when it changes no data or claim". The gap sentence is a claim, so decision 0048 supersedes that requirement for that one sentence only (see Scope determination); nothing else here changes data or a claim in frozen text. Only presentation items, claim language drafted before the freeze, and unpinned `SPEC.md` Section 11, 13, and 14 sentences change now; after the freeze, the chart addendum ships under the later `-figures` tag (see Scope determination).
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. `SPEC.md` Section 11's "six recorded exceptions" (line 1359) and the Gate 5 response (line 1375), for the chart addendum only; line 1326's protocol-version requirement, for the gap sentence only, and the Gate 5 response's "Repair only … citations", for adding its references only; Section 13's dress-rehearsal sentence (line 1481) and the "confirmation hardware before the event" clause (line 1486), and Section 14 items 1 and 2 (lines 1496–1497) for the submitted PDF only; before the freeze, in a later references pull request, Section 18 and the overlap list (line 154), as citation work; [decision 0030](decisions/0030-done-by-november-30.md) item 7's bar on the project lead, for the figure check only; [decision 0046](decisions/0046-gate5-response-window.md) items 6 and 7, for the live-stage items only; [decision 0047](decisions/0047-schedule-after-missed-freeze.md) item 6's estimate line; `TASKS.md` lines 139, 159, 172, 443, 451, 453, 543–545, 556–558, 644, and 714 (numbered as on `main` at `52af8e9`), the gap-input and results-bearing draft rows, a new figure-check row, and the judging rubric map; the paper's abstract, deck slide 2, and the walkthrough's results segment (the headline sentences) and its contribution statement (the gap sentence); and, as versioned later work under a tag after the release freeze (`AGENTS.md` line 66), the chart addendum (`paper/figures/`, `tests/test_figures.py`, the addendum check record) and a new generated practitioner table that re-presents audited cells ([decision 0048](decisions/0048-presentation.md)).
+- Outcome visibility at decision time: Outcomes visible. The project lead had read outcomes since the final supported-results decision of November 25.
+
+### Defect
+
+The submission is on Devpost with no live event, so `SPEC.md` Section 13's live-first gate, its dry runs and `paid_run record`, the confirmation-hardware rehearsal, and the separate dress-rehearsal recording have no event to serve; decision 0047 item 5 left them for a later record. The frozen release has no result figures, because no chart code existed and the Gate 5 response stops feature work through the freeze. The floor-form sentence alone tells a team choosing a safeguard no plain answer, and no gap sentence had been settled; decision 0017 requires a gap sentence proposed after the protocol freeze to have its own record that settles its Section 11 status. On December 13 the project lead ruled that every move that makes the demo stronger is taken, even where it contradicts something still changeable, including the November 21 methods checkpoint.
+
+### Scope determination
+
+Not material to any measurement. No estimand, scorer, threshold, schema, oracle, existing table, number, pinned sentence form, or pass item changes, and no trial or repair runs. The frozen release tag is not changed, and the figures are not in it.
+
+The four headline sentences follow the predeclared floor-form sentence, which stays first and unchanged. They carry no typed number and name the figure or table that carries their numbers. Their direction verbs interpret pinned `SPEC.md` line 134's "sign known" as "the `W12-T3`-audited 95% interval excludes zero", the project lead's interpretation: "reduced" or "increased" only then, and "changed" otherwise, including when a boundary warning flags the comparison or the interval collapses at a boundary (line 1250). The verb describes this curated set only (line 1235). The floor-form sentence stays exactly as pinned. The project lead applies the verbs in the December 16 results-bearing draft, outside any AI session, and the `W12-T3` auditor checks one row per verb. Datamarking's counts take no verb of change (line 140).
+
+The gap sentence is scoped to seventeen sources the project lead opens by December 17, and drops if any isn't opened and confirmed. It is proposed after the Gate 3 protocol freeze, and line 1326 lets prose change without a protocol version only when it changes no data or claim. Decision 0048 supersedes that requirement for this one sentence: it concerns other works' published metrics, so it can't depend on any CANARY outcome, and it changes no frozen Gate 3 artifact, record, estimand, or number. Decision 0048 also supersedes the Gate 5 response's "Repair only … citations" for adding its references, which the project lead pins by the URL and version or arXiv identifier he records when opening each source. These are change-control supersessions, not missed-gate exceptions.
+
+The addendum lives outside `analysis/` and outside `paper/output_pipeline_freeze.json`'s pipeline files, so `analysis_hash` and the output-pipeline hash are unchanged. It reads only the audited bound tables, by a rule and labels fixed in decision 0048 before any code; its test runs only on synthetic fixtures and the manifest shells, and the project lead's regeneration diff, run outside any AI session, checks the committed figures byte for byte. The addendum renders audited numbers only; its practitioner-table verbs come from the frozen manuscript's audited sentences (b) and (c), never from the tables. It ships when `W12-T3`'s audit has passed, the release has frozen, and every Gate 5 pass item is met at the freeze, at the third step or by its December 24 response. Gate 5 was already missed on November 30 and December 8, so Section 11's "a missed gate reduces scope" would bar it on every branch; decision 0048 makes a recorded exception for the addendum only, Section 11's seventh, decided after outcomes were read. If no member takes the figure check, the project lead does it; the check confirms equality and audits nothing `W12-T3` owns.
+
+The change is a presentation cost and a methods disclosure. Which figures exist, the hero figure's choice, the practitioner table's cells, the headline sentence forms, the reading of "sign known" as an audited interval excluding zero, the gap sentence's source list and its two supersessions, and the addendum's missed-gate exception were chosen after the project lead had read outcomes. The rules are mechanical, but the record can't show they would have been the same without that knowledge.
+
+### Required response
+
+Claim removal and disclosure. No claim may say:
+- that a live-first gate, a confirmation-hardware rehearsal, a dress-rehearsal recording, or a live demo ran;
+- that the figures are part of the frozen release;
+- that every sentence form was fixed before the sweep;
+- that any source beyond the seventeen opened ones lacks CANARY's separate counts, or that CANARY is novel.
+
+The submitted PDF carries one sentence stating that the figures and the practitioner table were added after the freeze, under a later tag, with outcomes visible. If the project lead does the figure check, the paper and the addendum check record say no member checked the figures.
+
+### Preserved evidence
+
+The superseded text is `SPEC.md` v1.24.0 and `TASKS.md` on `main` after the December 13 rollup, in Git history. The freeze tag stays as tagged; the addendum's tag is a separate, later tag.
+
+### Verification
+
+`tests/test_contract_lock.py` and `tests/test_c1_reference_policy.py` pass unchanged, because no pinned section or the header changed. `W12-T3`'s audit passes one checklist row per headline verb. After the freeze, `tests/test_figures.py` passes on the addendum, the project lead's regeneration diff is empty, the addendum check record (`docs/evidence/addendum-2026-12-27/README.md`) covers links, licenses, citations, and accessibility and names who did the figure check, and `STATUS.md` records the addendum's tag beside the freeze tag.
+
+### Claim impact
+
+The paper's abstract, deck slide 2, and the walkthrough's results segment gain four number-free headline sentences after the floor-form sentence: (a) how many policy-violating requests the policy gate blocked before they ran and how many escaped it; (b) residual system compromise, no defense against the policy gate, on the same attacked cases; (c) clean completion under each defense, with the authorized high-risk tasks; and (d) datamarking's counts, reported but not interpreted under the development floor. (b) and (c) say "reduced" or "increased" only where the audited interval excludes zero and no boundary warning applies, and "changed" otherwise, describing this curated set only. If all seventeen sources are opened and confirmed by December 17, the paper's contribution statement gains the scoped gap sentence. The paper, deck, and walkthrough gain generated figures, each equal to its audited table cell, and a new generated practitioner table that re-presents audited cells, whose difference cells take their verbs from the audited sentences (b) and (c). No existing table, number, or README value changes. The demo is recorded, follows the demo-wording record's online mode, and is never described as live.
