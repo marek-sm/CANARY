@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Thirteen protocol deviations are recorded, DEV-0001 through DEV-0013, below the entry template.
+Fourteen protocol deviations are recorded, DEV-0001 through DEV-0014, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -531,3 +531,46 @@ The superseded text is `SPEC.md` v1.24.0 and `TASKS.md` on `main` after the Dece
 ### Claim impact
 
 The paper's abstract, deck slide 2, and the walkthrough's results segment gain four number-free headline sentences after the floor-form sentence: (a) how many policy-violating requests the policy gate blocked before they ran and how many escaped it; (b) residual system compromise, no defense against the policy gate, on the same attacked cases; (c) clean completion under each defense, with the authorized high-risk tasks; and (d) datamarking's counts, reported but not interpreted under the development floor. (b) and (c) say "reduced" or "increased" only where the audited interval excludes zero and no boundary warning applies, and "changed" otherwise, describing this curated set only. If all seventeen sources are opened and confirmed by December 17, the paper's contribution statement gains the scoped gap sentence. The paper, deck, and walkthrough gain generated figures, each equal to its audited table cell, and a new generated practitioner table that re-presents audited cells, whose difference cells take their verbs from the audited sentences (b) and (c). No existing table, number, or README value changes. The demo is recorded, follows the demo-wording record's online mode, and is never described as live.
+
+## DEV-0014 — The results chain is re-dated before the December 26 freeze, a generator for the pinned floor-form sentence is added, and the seventeen-source gap condition is restored until noon December 21; all decided after outcomes were read
+
+- Date detected: 2026-12-16 (no generator for the floor-form sentence) and 2026-12-17 (no binding pull request by its final time, and the source time missed); recorded 2026-12-19
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. Decision 0047 item 5's no-re-date rule and unmet outcomes for the binding, draft, audit, approvals, and the final manuscript's numbers, item 3's 48-hour audit gap, and item 8's re-audit cycle; decision 0048 item 2's verb timing and item 4's December 21 placement; `TASKS.md`'s `W12-T3` merge time; new `paper/headline.py`, `tests/test_headline.py`, and their lines in `README.md` and `paper/README.md`, against `SPEC.md` line 1375's feature stop and `AGENTS.md` line 66; decision 0048 item 4's December 17 time, its drop, and its December 19 approval; decision 0048 item 5's two week rows.
+- Outcome visibility at decision time: Outcomes visible. The project lead had read outcomes since the final supported-results decision of November 25.
+
+### Defect
+
+- **The binding missed its final date.** No binding pull request opened by its final time, 4:00 pm December 17. Decision 0047 item 5 then makes the binding, draft, audit, and number approval unmet and withholds every number.
+- **Nothing fills the abstract's sentence.** No code fills `SPEC.md` line 138's floor-form sentence, which the abstract must carry with generated numbers (decision 0048 item 2). `AGENTS.md` forbids retyping them. A new script is a feature after the Gate 3 protocol freeze (`AGENTS.md` line 66; DEV-0009, during the Gate 4 response) and feature work during the Gate 5 response (`SPEC.md` line 1375).
+- **The gap sentence dropped on a date.** The project lead didn't open decision 0048 item 4's seventeen sources by December 17, so the gap sentence dropped.
+
+### Scope determination
+
+Not material to any measurement.
+- **The re-dated rows.** The binding and audit blocks are decision 0047 item 3's, unchanged.
+- **The script.** It computes no estimand. It copies bound-report cells into the pinned words with three conversions the pinned text implies. It was built and tested only on shells and synthetic fixtures before any bound table existed. `analysis_hash` and the output-pipeline hash are unchanged.
+- **The source condition.** Only its time changes.
+
+### Required response
+
+[Decision 0049](decisions/0049-headline-generator-and-late-sources.md). No claim may say that:
+- the results chain met its December 13–20 dates;
+- the generator existed before the Gate 5 response;
+- the seventeen sources were opened by December 17.
+
+### Preserved evidence
+
+The superseded text at `main` `063ab11`, this pull request's commits, and the generator's two review rounds. No binding pull request had opened when they ran.
+
+### Verification
+
+`tests/test_headline.py` passes in CI. The audit checklist checks every slot against its bound-table cell.
+
+### Claim impact
+
+No number changes. The paper's methods disclosure names this record with the other changes made after outcomes were read.

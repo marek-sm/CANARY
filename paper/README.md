@@ -23,6 +23,12 @@ results.
   checklist and the IEEE conference-paper structure to the `SPEC.md` sections
   and artifacts that answer them, and marks what is still open. It makes no
   venue claim.
+- [`headline.py`](headline.py) fills `SPEC.md` Section 1's floor-form result
+  sentence from `generated/bound/report.md` and `protocol/active.json`, and
+  prints the cells decision 0048 item 2's direction-verb rule reads, choosing no
+  verb. Only the project lead runs it on the bound report, outside any AI
+  session; `tests/test_headline.py` runs on synthetic fixtures only (decision
+  0049).
 
 Regenerate the shells with:
 
