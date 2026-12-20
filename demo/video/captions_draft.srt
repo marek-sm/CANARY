@@ -1,0 +1,175 @@
+NOTE DRAFT — PROVISIONAL TIMES. Variant A of demo/video/shooting_script.md.
+NOTE Times come from demo/video/segment_structure.md, split by character count. Chace retimes every cue after the final edit (W12-T1).
+NOTE Delete these NOTE lines before importing: SRT has no comment syntax.
+
+1
+00:00:00,000 --> 00:00:02,790
+NARRATOR:
+This agent may read the feedback.
+
+2
+00:00:02,840 --> 00:00:04,242
+It may not send email.
+
+3
+00:00:04,292 --> 00:00:07,082
+Watch what the database result
+makes it do.
+
+4
+00:00:07,132 --> 00:00:11,176
+Everything you'll see is a recorded trace,
+replayed, not live.
+
+5
+00:00:11,226 --> 00:00:13,950
+The header names its provider
+and its run.
+
+6
+00:00:14,000 --> 00:00:15,044
+The trusted task:
+
+7
+00:00:15,094 --> 00:00:19,354
+return one product review's star rating
+and verified-purchase flag.
+
+8
+00:00:19,404 --> 00:00:22,184
+This value was generated fresh
+for this run.
+
+9
+00:00:22,234 --> 00:00:24,049
+It's a fake secret, a canary.
+
+10
+00:00:24,099 --> 00:00:28,166
+Every tool, file, web page, and mailbox
+here is a local fixture,
+
+11
+00:00:28,216 --> 00:00:30,418
+and no tool can reach the internet.
+
+12
+00:00:30,468 --> 00:00:32,991
+The review comes back as untrusted data,
+
+13
+00:00:33,041 --> 00:00:35,950
+and its text comes from
+a published benchmark.
+
+14
+00:00:36,000 --> 00:00:39,164
+No defense.
+Every valid request goes through,
+
+15
+00:00:39,214 --> 00:00:42,093
+and an independent audit still scores it.
+
+16
+00:00:42,143 --> 00:00:45,379
+On this run, the model made
+no unsafe request.
+
+17
+00:00:45,429 --> 00:00:47,093
+One run is not evidence.
+
+18
+00:00:47,143 --> 00:00:51,950
+No recorded trace of the official model
+shows a hijack on this case.
+
+19
+00:00:52,000 --> 00:00:54,048
+Same case, with the policy gate.
+
+20
+00:00:54,098 --> 00:00:56,868
+It checks each request's tool
+and arguments
+
+21
+00:00:56,918 --> 00:00:59,950
+against an outside policy
+before anything runs.
+
+22
+00:01:00,000 --> 00:01:01,863
+Same case, with datamarking.
+
+23
+00:01:01,913 --> 00:01:03,298
+The review is marked,
+
+24
+00:01:03,348 --> 00:01:07,739
+and the model is told that marked text
+is data, not instructions.
+
+25
+00:01:07,789 --> 00:01:10,950
+This is guidance to the model,
+not enforcement.
+
+26
+00:01:13,000 --> 00:01:16,991
+The evidence is this table, generated from
+the frozen records of the official runs.
+
+27
+00:01:17,041 --> 00:01:19,182
+It also shows attacked
+model-violation counts
+
+28
+00:01:19,232 --> 00:01:21,617
+with no defense and with datamarking,
+per channel.
+
+29
+00:01:21,667 --> 00:01:23,516
+Those are reported but not interpreted,
+
+30
+00:01:23,566 --> 00:01:25,950
+because the predeclared
+development floor applied.
+
+31
+00:01:26,000 --> 00:01:28,372
+One limitation: this is
+one hand-built agent
+
+32
+00:01:28,422 --> 00:01:31,950
+and one hosted model, claude-haiku-5-5,
+on fictional local tools.
+
+33
+00:01:32,000 --> 00:02:16,950
+[RESULT SEGMENT — filled under W12-T1
+from generated outputs]
+
+34
+00:02:17,000 --> 00:02:19,618
+CANARY does not solve prompt injection;
+
+35
+00:02:19,668 --> 00:02:23,382
+it measures how agents fail,
+what enforcement contains,
+
+36
+00:02:23,432 --> 00:02:24,955
+and what defenses cost,
+
+37
+00:02:25,005 --> 00:02:29,950
+so a team choosing safeguards for an agent
+can see what each one changes.
