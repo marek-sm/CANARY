@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Fourteen protocol deviations are recorded, DEV-0001 through DEV-0014, below the entry template.
+Fifteen protocol deviations are recorded, DEV-0001 through DEV-0015, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -574,3 +574,44 @@ The superseded text at `main` `063ab11`, this pull request's commits, and the ge
 ### Claim impact
 
 No number changes. The paper's methods disclosure names this record with the other changes made after outcomes were read.
+
+## DEV-0015 — The project lead takes over missed member work that needs no result, merges #134 and #135 in place of their owner, and runs #135's conformance script on the sweep; all decided after outcomes were read
+
+- Date detected: 2026-12-15 (`W9-T1` and `W9-T4` missed at 11:59 pm December 14), 2026-12-15 (`W11-T4` missed), and 2026-12-17 (`W11-T1` and `W11-T5` missed); recorded 2026-12-19
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. Decision 0047 item 5's no-re-date rule and unmet outcomes for the named parts of `W9-T1`, `W9-T4`, `W11-T1`, `W11-T4`, and `W11-T5`; decision 0030 item 7's one-slice cap; decision 0031 item 1's owner merge for #134 and #135, and item 5's owner fix for #135's script; `SPEC.md` line 1375's feature stop and `AGENTS.md` line 66's post-freeze feature rule, for #135's script and its test
+- Outcome visibility at decision time: Outcomes visible. The project lead had read outcomes since the final supported-results decision of November 25.
+
+### Defect
+
+- **Five member rows missed their final dates.** Under decision 0047 item 5 they are unmet: no demo pre-production, no conformance audit, no methods notes for the agent, tool, and task components, and #134 unmerged.
+- **The conformance script is new code during the Gate 5 response.** #135 adds `scripts/w11_t4_conformance.py`, `W11-T4`'s scheduled audit tooling, after the Gate 3 protocol freeze (`AGENTS.md` line 66; DEV-0009) and during the Gate 5 response (`SPEC.md` line 1375).
+
+### Scope determination
+
+Not material to any measurement.
+- **The taken parts** are documents, a mock capture of committed assets, and merges of the owner's work. None reads a study run folder or carries a number.
+- **The script** computes no estimand and changes neither `analysis_hash` nor the output-pipeline hash. It re-derives the stored gate and audit decisions with the frozen evaluators and prints only pass, fail, or note per check. A failure excludes the affected comparison under decision 0043 item 5; it never repairs one.
+
+### Required response
+
+[Decision 0050](decisions/0050-lead-takes-missed-member-work.md). No claim may say that:
+- the conformance audit was run by its owner, or is independent of the project lead;
+- the taken parts had member review;
+- `W9-T1`, `W9-T4`, `W11-T1`, `W11-T4`, or `W11-T5` met their December dates.
+
+### Preserved evidence
+
+The superseded text at `main` `0db2cb0`, #134 and #135 as their owner left them, this pull request's commits, and the script's lead-side review record.
+
+### Verification
+
+`tests/test_w11_t4_conformance.py` passes in CI. The script's SHA-256 matches its review record before the run.
+
+### Claim impact
+
+No number changes. A conformance failure can only exclude a comparison. The paper's methods disclosure names this record with the other changes made after outcomes were read.
