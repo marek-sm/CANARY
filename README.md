@@ -100,6 +100,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md) | Schema ownership, identifiers, hashes, and null semantics |
 | [`docs/DEFENSES_AND_POLICY.md`](docs/DEFENSES_AND_POLICY.md) | Frozen authorization, D1_POLICY_GATE, D2_DATAMARKING, and event-meaning contract |
 | [`docs/DEMO_DESIGN.md`](docs/DEMO_DESIGN.md) | Terminal, replay, video, and accessibility rules |
+| [`demo/video/README.md`](demo/video/README.md) | The demo video's pre-production under decision 0050: the shooting script, run sheet, capture plan, draft transcript and captions, alt text, and media checklist, with the result segment left for `W12-T1` |
 | [`docs/DATA_RELEASE.md`](docs/DATA_RELEASE.md) | Public/private classification and release pipeline |
 | [`paper/venue-checklists.md`](paper/venue-checklists.md) | Where each NeurIPS checklist item and IEEE paper section is answered, and what is still open for the paper leads |
 | [`docs/decisions/README.md`](docs/decisions/README.md) | How to record durable decisions without rewriting history |
@@ -166,6 +167,8 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/W8_T4_HANDOFF.md`](docs/W8_T4_HANDOFF.md) | W8-T4 defense freeze: the defense freeze manifest, the recheck, and draft threat-model, defense, event-semantics, and security-test notes for the paper leads |
 | [`docs/audits/2026-11-13-w8-t4-recheck.md`](docs/audits/2026-11-13-w8-t4-recheck.md) | The SPEC.md Section 5 step 8 provenance and fixture-hash recheck of 4 sampled cases |
 | [`docs/W9_T5_HANDOFF.md`](docs/W9_T5_HANDOFF.md) | W9-T5 component-method routing, pre-results paper assets, offline-media preparation, accessible replay/report checks, and contribution-record handoff |
+| [`docs/audits/2026-12-19-w9-t1-fixture-oracle-recheck.md`](docs/audits/2026-12-19-w9-t1-fixture-oracle-recheck.md) | The project lead's `W9-T1` fixture, tool, task, oracle, and drift re-check under decision 0050 item 1, on the mock with no network |
+| [`paper/w11-t1-methods-notes.md`](paper/w11-t1-methods-notes.md) | `W11-T1`'s final agent, tool, and task methods notes under decision 0050, with the methods figure's caption and alt text; no result |
 | [`docs/contributions/README.md`](docs/contributions/README.md) | Evidence and consent format for accurate public credit |
 | [`LICENSE`](LICENSE) | Apache-2.0 for code and CC BY 4.0 for content under decision 0041, the path mapping, and the files left unlicensed because a contributor holding lines in them hasn't agreed |
 | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | License notices for the corpus's four payload sources, and the notice that the corpus records reproduce source text verbatim, including source-written contact addresses and URLs (decision 0045) |
@@ -185,6 +188,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/reviews/2026-11-14-report-module.md`](docs/reviews/2026-11-14-report-module.md) | The eighth lead-side review under decision 0031: the estimand report module (#108), and the final digest the Gate 3 step ran at `F20` |
 | [`docs/reviews/2026-11-22-gate4-scaffold.md`](docs/reviews/2026-11-22-gate4-scaffold.md) | The ninth lead-side review under decision 0031: the Gate 4 lead scaffold (#122), the sanitizer v0.2.0 and the pass/fail-only audit, the audit file's SHA-256, and the digest the Gate 4 step runs at |
 | [`docs/reviews/2026-11-30-demo-wording.md`](docs/reviews/2026-11-30-demo-wording.md) | Decision 0043 item 7's `SPEC.md` Section 13 demo-wording record: the spoken and displayed words for the fixed story order on a replay-first stage, a live-first stage, or an online submission, checked line by line against `docs/commitments.md`, with the unconfirmed slot and hardware fields |
+| [`docs/reviews/2026-12-19-w11-t4-conformance-script.md`](docs/reviews/2026-12-19-w11-t4-conformance-script.md) | The lead-side review under decisions 0031 and 0050 item 2 of #135's conformance script: its blocking findings, the fix and its reviews, and the post-fix SHA-256 check before the project lead's run |
 | [`docs/protocol_deviations.md`](docs/protocol_deviations.md) | Append-only record of material post-freeze defects and responses |
 
 ## Reproduction contract
