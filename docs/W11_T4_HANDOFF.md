@@ -2,7 +2,7 @@
 
 Owner: `Dhruv235` (T4). `TASKS.md` row `W11-T4`: audit enforcement conformance over the `W9-T3` records, including the folded `W10-T4` audit; record the security interpretations the evidence actually supports; write the final threat-model, defense, and event-semantics notes; and run the safety and claim-boundary audit against the project lead's supported results. It merges by 6:00 pm Thursday, December 3 under [decision 0046](decisions/0046-gate5-response-window.md). It depends on `W9-T4` ([record](audits/2026-12-03-w9-t4-hash-verification.md)).
 
-This file holds no result. The audit's tracked output is pass or fail per check. Its detail, with counts and trial IDs, goes to the project lead privately, because it reads raw records ([`docs/DATA_RELEASE.md`](DATA_RELEASE.md)). Nothing here changes a frozen artifact, and no trial or repair ran: the November 22 data cutoff stands.
+This file holds no count or ID. The audit's tracked output is pass or fail per check. Its detail, with counts and trial IDs, goes to the project lead privately, because it reads raw records ([`docs/DATA_RELEASE.md`](DATA_RELEASE.md)). Nothing here changes a frozen artifact, and no trial or repair ran: the November 22 data cutoff stands.
 
 ## 1. Enforcement-conformance audit
 
@@ -30,13 +30,20 @@ Standard output prints only one PASS, FAIL, or NOTE line per check. `--out` refu
 
 ### Result on the official sweep
 
-Run on `<date and time>` by `Dhruv235` over the raw sweep `canary-2026-sweep` (2,160 files, matched to the [raw manifests](evidence/raw-manifests-2026-11-18/README.md)), at commit `<commit>`:
+Run at about 3:00 pm Sunday, December 20, 2026, by the project lead with Dhruv's script, outside any AI session ([decision 0050](decisions/0050-lead-takes-missed-member-work.md) item 2). It ran over the raw sweep `canary-2026-sweep`, which passed the check against the [raw manifests](evidence/raw-manifests-2026-11-18/README.md), at commit `b51adb8`, with the script's SHA-256 `dad1c916e7ffbb1765c7f233ca00da8aee80805d9b1d130e837d8eea825506a4`, the post-fix value in the [lead-side review](reviews/2026-12-19-w11-t4-conformance-script.md#fix-review). The script is #135's, with the review's fix (#146). Exit code 0:
 
 ```text
-<the audit's standard output, pasted verbatim>
+defense-hash: PASS
+gate-replay: PASS
+audit-replay: PASS
+dispose-or-block: PASS
+gate-scope: PASS
+marking-scope: PASS
+gate-audit: PASS
+egress-hosts: PASS (informational)
 ```
 
-The detail went to the project lead on `<date>`. A blocking FAIL is a defect found after the cutoff, and decision 0043 item 5 applies: the affected comparison is preserved and excluded, never repaired.
+The detail file stays with the project lead, outside Git. A blocking FAIL is a defect found after the cutoff, and decision 0043 item 5 applies: the affected comparison is preserved and excluded, never repaired.
 
 ## 2. Final threat-model, defense, and event-semantics notes
 
