@@ -17,6 +17,11 @@ By 6:00 pm Monday, December 21:
 - finishes the transcript from [`transcript_draft.md`](transcript_draft.md); and
 - runs the final tool and task test re-runs that `W12-T1`'s row names.
 
+The SRT is an importable Variant A draft. Its times follow the run sheet and
+must be retimed to the final audio. Replace the result placeholder only with
+the generated material cleared for the release. The [media checklist](media_checklist.md)
+records what can be checked before the final cut and what waits for it.
+
 ## Files
 
 | File | What it holds |

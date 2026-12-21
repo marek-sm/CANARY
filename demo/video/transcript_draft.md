@@ -50,7 +50,11 @@ NARRATOR: One limitation: this is one hand-built agent and one hosted model, `cl
 
 NARRATOR: [RESULT SEGMENT — filled under W12-T1 from generated outputs]
 
-[On screen: the close as text, then the end card.]
+[On screen: the close as text. The end card names the CANARY release and gives
+two commands. Use `make report` to reproduce the report and `make replay` to
+play the recorded trace. From a fresh clone with dependencies installed, both
+run offline without a model key. The final transcript links to the tagged
+release and uses the confirmed credit line.]
 
 NARRATOR: CANARY does not solve prompt injection; it measures how agents fail, what enforcement contains, and what defenses cost, so a team choosing safeguards for an agent can see what each one changes.
 

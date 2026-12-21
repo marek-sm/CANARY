@@ -10,7 +10,8 @@ Create one file per contributor identifier. Use a person's public name only afte
 # Contributor: [public name or contributor ID]
 
 - Public-name consent: Yes | No | Pending
-- Preferred public name: [only when consented]
+- Publication consent: Yes | No | Pending [date or public evidence]
+- Preferred public credit: [name or contributor ID confirmed by the contributor]
 - Component or research role: [specific scope]
 - Active interval: [dates or release range]
 
@@ -32,3 +33,22 @@ Create one file per contributor identifier. Use a person's public name only afte
 ```
 
 Do not record selection rationale, ranking, private feedback, missed-work commentary, sensitive contact details, or speculative claims. A contribution statement describes completed, evidenced work; it does not grade the person.
+
+## Release credit verification
+
+For `W12-T5`, check each record against [`SPEC.md` Section 0](../../SPEC.md#0-authority-and-reading-guide)
+and [decision 0041](../decisions/0041-license-and-author-order.md). Check the
+substantive artifact and its evidence, the exact credit and wording the
+contributor approved, publication consent, and the contributor's final review.
+The [license agreement](https://github.com/marek-sm/CANARY/issues/117) is a
+separate record. Each contributor supplies their own consent and credit line.
+
+Match the confirmed credits across `CITATION.cff`, the contribution table,
+and the video. Follow decision 0041's author order and eligibility rules.
+The manuscript byline also requires final-draft review. Keep unresolved
+records out of check-offs until their evidence is available.
+
+The December 20 preflight at `b51adb8` found five of the six contributor
+files. Two records explicitly show a pending or incomplete contributor
+review. `CITATION.cff` was absent, so matching the final credits to it remains
+open. Check the evidence again on the actual release candidate.
