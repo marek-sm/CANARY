@@ -26,7 +26,7 @@
 | # | Check | Owner |
 |---|---|---|
 | 15 | Spoken words match the edited transcript, word for word | `W12-T1` (Chace) |
-| 16 | Captions are timed after the final edit; the draft SRT's `NOTE` lines are deleted | `W12-T1` (Chace) |
+| 16 | The SRT imports as a caption track and all cues are timed against the final edit | `W12-T1` (Chace) |
 | 17 | Captions identify the speaker and any meaningful non-speech audio | `W12-T1` (Chace) |
 | 18 | Captions keep lines short (about 42 characters, two lines at most) and stay on screen long enough to read | `W12-T1` (Chace) |
 | 19 | The transcript's result segment holds the generated sentence, not the placeholder | `W12-T1` (Chace) |
@@ -37,7 +37,7 @@
 |---|---|---|
 | 20 | Every frame has alt text, and every frame that shows a table or timeline has a table equivalent ([`alt_text.md`](alt_text.md)) | `W12-T5` (Miles), on `W12-T1`'s edit |
 | 21 | The result table's caption, alt text, and table equivalent come from the same frozen sanitized bundle as the table | `W12-T1` (Chace) with `W12-T5` (Miles) |
-| 22 | Color is never the only carrier of meaning; contrast is checked; no flashing or auto-advancing motion | `W12-T5` (Miles) |
+| 22 | Color is never the only carrier of meaning; contrast is checked; no flashing; captions leave state labels and counts visible | `W12-T5` (Miles) |
 
 ## Reproducibility
 
@@ -54,3 +54,16 @@
 | 26 | Variant A or B is recorded, and, under variant B, the added trace is labelled with its real provider and run and comes from no study run folder | Project lead |
 | 27 | The points in [`shooting_script.md`](shooting_script.md#points-for-the-project-lead) are settled | Project lead |
 | 28 | Step 3's spoken line about the official model plays over a frame labelled as the mock trace, never as an official-model run (shooting script point 5) | Project lead |
+
+## W12-T5 preflight
+
+Use the SRT, transcript, and frame descriptions to check the accessible text
+on the number-free cut. On the exported clip, check cue timing against the
+narration, then play with sound off to check the end card, cropped replay
+labels, contrast, and text size. Record the clip and transcript versions with the
+[playback and packaging checks](../offline_media_plan.md#verification-before-release).
+
+On December 20 (`b51adb8`), the final clip and the release tables were still
+absent from `main`. Final frame checks and result captions need the actual
+export. Use only the result text cleared under the updated
+[audit schedule](../../docs/decisions/0049-headline-generator-and-late-sources.md).

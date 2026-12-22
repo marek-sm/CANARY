@@ -34,10 +34,9 @@ labeled as mock development evidence and excluded from every estimate. The
 caption and transcript scaffolds reserve accessible structure ahead of results;
 they do not authorize a claim or presentation duration.
 
-`offline_media_plan.md` records W9-T5's result-independent capture, privacy,
-caption, transcript, and replay-fallback preparation. It sets no duration while
-the organizer-confirmed slot and hardware remain unknown, and it does not
-authorize a live model call.
+The [offline media plan](offline_media_plan.md) links the caption, transcript,
+and frame descriptions for the Devpost recording. It also covers the remote
+playback check and the release-media handoff.
 
 W6-T5 acceptance evidence also includes `tests/test_demo_known_traces.py`,
 which covers every display-only label, every true/false/null intersection of

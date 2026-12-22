@@ -1,18 +1,19 @@
-# W9-T5 offline media and accessibility plan
+# CANARY offline playback and accessibility
 
-> **Pre-results preparation only.** The organizer-confirmed slot and hardware
-> are not yet recorded. This plan assigns no duration, makes no live-first
-> promise, and contains no empirical result.
+The Devpost submission uses recorded material. The two-to-three-minute
+captioned demo is part of the walkthrough, whose total runtime must be under
+ten minutes. Use the 8:30 walkthrough target and 1:30 buffer in
+[decision 0048](../docs/decisions/0048-presentation.md).
 
 ## Source of every recorded statement
 
 | Segment | Source | Recording rule |
 |---|---|---|
 | Opening and evidence boundary | [`transcript_scaffold.md`](transcript_scaffold.md) | Say that the trace is fictional, illustrative, excluded, and not statistical evidence |
-| Trusted task and untrusted observation | Schema-valid replay record rendered by `make replay` | Read only the generated task, policy, channel, and trust-boundary text |
+| Trusted task and untrusted observation | Schema-valid replay record rendered by `make replay` | Identify the trusted task and label the returned data; summarize what is on screen in the accessible text |
 | Event sequence | Stored `events.jsonl` and `results.jsonl`, rendered by `demo.trace` | Preserve requested, authorized, blocked, dispatched, execution, effect, sink, disclosure, utility, and unknown states separately |
-| Accessible result structure | `make report` with no records | Show empty generated shells only; do not type a result or placeholder number over them |
-| Fallback | The staged read-only replay | Announce the switch; do not describe a replay as live evidence |
+| Study evidence | Approved generated tables after the W12-T3 audit | Use the table and its matching caption and text equivalent; hold the result segment until the approved evidence is available |
+| Offline playback | The staged read-only replay, exported demo, and transcript | Keep a local copy of the clip and transcript; show the recorded trace with its evidence label |
 
 ## Capture preparation
 
@@ -27,29 +28,46 @@
 - Preserve the original recording and an edited copy so caption timing can be
   corrected without changing the evidence source.
 
-## Deliverables prepared now
+## Playback materials
 
-- transcript structure: [`transcript_scaffold.md`](transcript_scaffold.md);
-- caption, alt-text, and table-equivalent structure:
-  [`caption_scaffold.md`](caption_scaffold.md);
-- read-only replay command and evidence boundary: [`README.md`](README.md); and
-- paper input routing:
-  [`paper/w9-t5-pre-results-handoff.md`](../paper/w9-t5-pre-results-handoff.md).
+- [Draft transcript](video/transcript_draft.md) and [caption track](video/captions_draft.srt)
+  for the video editor.
+- [Frame descriptions and text equivalents](video/alt_text.md), including the
+  reproduction end card.
+- [Media checks](video/media_checklist.md) for the exported clip and the
+  result segment.
 
-The final recording, timed captions, and transcript remain later release work
-because they depend on the supported-result decision, approved result summary,
-and organizer-confirmed presentation constraints.
+Chace times the captions and finishes the transcript against the final cut.
+Use only inputs available by the W12 deadline and record any missing input.
+Recheck the exported clip once its approved evidence segment is in place.
 
 ## Verification before release
 
-- [ ] Replay and report run from a fresh clone with no key and no network.
-- [ ] Spoken words match the edited transcript.
-- [ ] Captions identify speakers and meaningful non-speech audio and are timed
-      after the final edit.
-- [ ] Every visible chart has matching alt text and a table equivalent generated
-      from the same frozen sanitized bundle.
-- [ ] Unknown evidence is spoken and displayed as unknown, never as false.
-- [ ] The recording contains no credential, personal data, host path, provider-
-      only metadata, restricted payload, or unsupported claim.
-- [ ] The project lead approves every result, number, and limitation before the
-      asset enters the release package.
+**Wednesday, December 23 at 7:00 p.m. Pacific.** T5 runs the remote
+[judge-readiness drill](../TASKS.md#judge-readiness-drill) without notes and
+plays the recorded replay and the storyboard's replay segment end to end.
+For the playback check, turn off the sound for a pass and verify the labels,
+captions, and described states remain readable. Log the tested commit, clip
+version, attendance, and any issue that affects playback.
+
+**Freeze packaging, Saturday, December 26 at 9:00 a.m. Pacific.** Before the
+noon freeze, T5 reconciles these inputs against the candidate commit:
+
+- [ ] The signed-off offline clip plays with captions, and its transcript,
+      alt text, and table equivalents match the final edit.
+- [ ] The W12-T3 no-key, no-network fresh-clone proof covers both `make report`
+      and `make replay`. The candidate's paper and README link to those entry
+      points and the approved release record.
+- [ ] The manuscript, README, and any published tables match the claims and
+      evidence cleared by the project lead. Record the third Gate 5 result
+      and any approved fallback or withheld comparison in the release handoff.
+- [ ] [Contributor credit](../docs/contributions/README.md#release-credit-verification),
+      `CITATION.cff`, licenses, and the media credits agree. Missing sign-offs
+      are recorded as pending; each person supplies their own consent.
+- [ ] Reconcile the manifest paths and hashes with the final packaged files.
+      Record the immutable tag, commit, and manifest in [`STATUS.md`](../STATUS.md)
+      when the release freezes.
+
+The result figures and practitioner table belong to the separate post-freeze
+addendum in decision 0048. If the addendum cannot ship, submit the frozen PDF
+with the tables cleared for release. Withhold any unaudited results.
