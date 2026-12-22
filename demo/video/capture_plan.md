@@ -1,5 +1,7 @@
 # CANARY demo video: capture plan
 
+> **How the December 21 cut is made.** The replay frames are typeset, not screen-recorded. The build runs the replay with no key, stops unless its output is identical to [`capture/replay_w7-t5.txt`](capture/replay_w7-t5.txt), and draws those lines unchanged. So no username, host path, window, or notification can enter a frame. The build is the edit's project file. Like the recordings, it stays outside Git (section 6), and it adds no code to the repository. Sections 1–5 remain the plan for a screen recording, if the project lead wants one.
+
 Every frame comes from a fresh clone with no key and no network. Nothing here calls a model or writes a trace. The `make replay` steps below only read `demo/recorded/w7-t5` ([`../README.md`](../README.md)).
 
 ## 1. Fresh clone (network on, for the download only)
@@ -50,7 +52,7 @@ Record the screen while you run each command. Page with the space bar; don't scr
 
 If `uv run --offline` fails on a fresh clone, run `uv run make replay` once with the network off; it uses the synced environment. Line numbers match [`capture/replay_w7-t5.txt`](capture/replay_w7-t5.txt), counted from its first output line. Check each frame against that file: the words must match.
 
-F7, F8, F10, and F12 are text cards made in the editor from [`shooting_script.md`](shooting_script.md). F9 and F11 are the result segment: `W12-T1` makes them from generated outputs only. This plan never captures them.
+F7, F8, F10, and F12 are drawn by the build from [`shooting_script.md`](shooting_script.md). F9 and F11 are the result segment: `W12-T1` makes them from generated outputs only. This plan never captures them.
 
 **Not captured:** `demo/generated/accessible_example.md` (see the shooting script's points for the project lead, item 7), and nothing under `paper/generated/` is regenerated. Don't run `make demo-example`, `make report`, or `make paper-shells` for this video: each writes files. So the capture uses only the replay, the narrowest of the three sources decision 0050 item 1 allows.
 

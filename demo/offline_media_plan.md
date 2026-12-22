@@ -37,7 +37,7 @@ ten minutes. Use the 8:30 walkthrough target and 1:30 buffer in
 - [Media checks](video/media_checklist.md) for the exported clip and the
   result segment.
 
-Chace times the captions and finishes the transcript against the final cut.
+The December 21 build times the captions. The project lead finishes the transcript against the final cut.
 Use only inputs available by the W12 deadline and record any missing input.
 Recheck the exported clip once its approved evidence segment is in place.
 

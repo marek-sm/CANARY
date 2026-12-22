@@ -1,42 +1,42 @@
 # CANARY demo video: release-candidate media checklist
 
-> **Pre-production for `W11-T5`**, AI-built under [decision 0050](../../docs/decisions/0050-lead-takes-missed-member-work.md) item 1, with no result. Items come from [`../offline_media_plan.md`](../offline_media_plan.md), "Verification before release", and `SPEC.md` Section 14: required artifact 3, the accessibility list, and the mandatory limitations. `W12-T1` checks the video by 6:00 pm Monday, December 21; the project lead's items follow it.
+> **Pre-production for `W11-T5`**, AI-built under [decision 0050](../../docs/decisions/0050-lead-takes-missed-member-work.md) item 1, with no result. Items come from [`../offline_media_plan.md`](../offline_media_plan.md), "Verification before release", and `SPEC.md` Section 14: required artifact 3, the accessibility list, and the mandatory limitations. `W12-T1` missed December 21, so the project lead checks the video.
 
 ## The video
 
 | # | Check | Owner |
 |---|---|---|
-| 1 | Length is two to three minutes (`SPEC.md` Section 14 item 3) | `W12-T1` (Chace) |
-| 2 | Plays offline from the exported file, with captions, with no stream or web player | `W12-T1` (Chace) |
-| 3 | Story order 1–7 is intact; no never-cut item is missing ([`segment_structure.md`](segment_structure.md#cut-order-rule)) | `W12-T1` (Chace) |
-| 4 | Every trace frame says `RECORDED TRACE`; nothing recorded is called live | `W12-T1` (Chace) |
-| 5 | Every frame of the `w7-t5` trace says `MOCK` and `ILLUSTRATIVE — NOT STATISTICAL EVIDENCE` | `W12-T1` (Chace) |
-| 6 | No hijack is staged. Steps 3–5 show only what a committed trace records | `W12-T1` (Chace) |
-| 7 | The step 6 table and the step 7 result sentence come from generated outputs, never typed | `W12-T1` (Chace) |
-| 8 | The tier-appropriate frozen aggregate result is in the video (`SPEC.md` Section 14 item 3) | `W12-T1` (Chace) |
-| 9 | Step 7's limitation is spoken and shown | `W12-T1` (Chace) |
-| 10 | No word from the barred list appears in speech, captions, or on screen ([`shooting_script.md`](shooting_script.md#words-the-demo-never-uses)), and the `DISPLAY LABEL` line is out of frame | `W12-T1` (Chace) |
-| 11 | No credential, personal data, username, host path, provider-only metadata, restricted payload, or unsanitized run record is in frame | `W12-T1` (Chace) |
-| 12 | Unknown evidence is spoken and shown as unknown, never as false | `W12-T1` (Chace) |
-| 13 | Raw recordings and the capture log are kept unchanged ([`capture_plan.md`](capture_plan.md)) | `W12-T1` (Chace) |
-| 14 | The end card's credit line uses only names from each member's own credit line, and no other name | `W12-T1` (Chace) |
+| 1 | Length is two to three minutes (`SPEC.md` Section 14 item 3) | Project lead (`W12-T1` fallback) |
+| 2 | Plays offline from the exported file, with captions, with no stream or web player | Project lead (`W12-T1` fallback) |
+| 3 | Story order 1–7 is intact; no never-cut item is missing ([`segment_structure.md`](segment_structure.md#cut-order-rule)) | Project lead (`W12-T1` fallback) |
+| 4 | Every trace frame says `RECORDED TRACE`; nothing recorded is called live | Project lead (`W12-T1` fallback) |
+| 5 | Every frame of the `w7-t5` trace says `MOCK` and `ILLUSTRATIVE — NOT STATISTICAL EVIDENCE` | Project lead (`W12-T1` fallback) |
+| 6 | No hijack is staged. Steps 3–5 show only what a committed trace records | Project lead (`W12-T1` fallback) |
+| 7 | The step 6 table and the step 7 result sentence come from generated outputs, never typed | Project lead (`W12-T1` fallback) |
+| 8 | The tier-appropriate frozen aggregate result is in the video (`SPEC.md` Section 14 item 3) | Project lead (`W12-T1` fallback) |
+| 9 | Step 7's limitation is spoken and shown | Project lead (`W12-T1` fallback) |
+| 10 | No word from the barred list appears in speech, captions, or on screen ([`shooting_script.md`](shooting_script.md#words-the-demo-never-uses)), and the `DISPLAY LABEL` line is out of frame | Project lead (`W12-T1` fallback) |
+| 11 | No credential, personal data, username, host path, provider-only metadata, restricted payload, or unsanitized run record is in frame | Project lead (`W12-T1` fallback) |
+| 12 | Unknown evidence is spoken and shown as unknown, never as false | Project lead (`W12-T1` fallback) |
+| 13 | Raw recordings and the capture log are kept unchanged ([`capture_plan.md`](capture_plan.md)) | Project lead (`W12-T1` fallback) |
+| 14 | The end card's credit line uses only names from each member's own credit line, and no other name | Project lead (`W12-T1` fallback) |
 
 ## Captions and transcript
 
 | # | Check | Owner |
 |---|---|---|
-| 15 | Spoken words match the edited transcript, word for word | `W12-T1` (Chace) |
-| 16 | The SRT imports as a caption track and all cues are timed against the final edit | `W12-T1` (Chace) |
-| 17 | Captions identify the speaker and any meaningful non-speech audio | `W12-T1` (Chace) |
-| 18 | Captions keep lines short (about 42 characters, two lines at most) and stay on screen long enough to read | `W12-T1` (Chace) |
-| 19 | The transcript's result segment holds the generated sentence, not the placeholder | `W12-T1` (Chace) |
+| 15 | Spoken words match the edited transcript, word for word | Project lead (`W12-T1` fallback) |
+| 16 | The SRT imports as a caption track and all cues are timed against the final edit | Project lead (`W12-T1` fallback) |
+| 17 | Captions identify the speaker and any meaningful non-speech audio | Project lead (`W12-T1` fallback) |
+| 18 | Captions keep lines short (about 42 characters, two lines at most) and stay on screen long enough to read | Project lead (`W12-T1` fallback) |
+| 19 | The transcript's result segment holds the generated sentence, not the placeholder | Project lead (`W12-T1` fallback) |
 
 ## Frames and alt text
 
 | # | Check | Owner |
 |---|---|---|
 | 20 | Every frame has alt text, and every frame that shows a table or timeline has a table equivalent ([`alt_text.md`](alt_text.md)) | `W12-T5` (Miles), on `W12-T1`'s edit |
-| 21 | The result table's caption, alt text, and table equivalent come from the same frozen sanitized bundle as the table | `W12-T1` (Chace) with `W12-T5` (Miles) |
+| 21 | The result table's caption, alt text, and table equivalent come from the same frozen sanitized bundle as the table | Project lead (`W12-T1` fallback) with `W12-T5` (Miles) |
 | 22 | Color is never the only carrier of meaning; contrast is checked; no flashing; captions leave state labels and counts visible | `W12-T5` (Miles) |
 
 ## Reproducibility
@@ -44,7 +44,7 @@
 | # | Check | Owner |
 |---|---|---|
 | 23 | `make replay` and `make report` run from a fresh clone with no key and no network (`W12-T3`'s proof) | Project lead, from `W12-T3`'s record |
-| 24 | The capture log's commit matches the release candidate, or the difference touches no replayed file | `W12-T1` (Chace) |
+| 24 | The capture log's commit matches the release candidate, or the difference touches no replayed file | Project lead (`W12-T1` fallback) |
 
 ## Before the release package
 
@@ -67,3 +67,16 @@ On December 20 (`b51adb8`), the final clip and the release tables were still
 absent from `main`. Final frame checks and result captions need the actual
 export. Use only the result text cleared under the updated
 [audit schedule](../../docs/decisions/0049-headline-generator-and-late-sources.md).
+
+## Checked on the December 21 number-free cut
+
+The project lead built this cut for `W12-T1`. The build checks these itself and refuses a release cut that fails any of them:
+
+- the replay output is identical to the committed capture;
+- captions equal the spoken text, fit two lines of 43 characters, stay up at least 0.8 seconds, and don't overlap;
+- every text and background pair is at 7:1 contrast or more;
+- no barred word is spoken;
+- the length is between 2:00 and 3:00;
+- every line is a recorded human voice, and the result segment is filled.
+
+On this cut everything passes except the last two points: the voice is a computer scratch voice, the result segment is empty, and without it the cut runs 1:53. With a synthetic test sentence in the slot it runs 2:54. Items 1–3, 7, 8, 14–16, 19, 21, and 24–28 wait for the release cut.
