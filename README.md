@@ -102,6 +102,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/DEMO_DESIGN.md`](docs/DEMO_DESIGN.md) | Terminal, replay, video, and accessibility rules |
 | [`demo/video/README.md`](demo/video/README.md) | The demo video's pre-production under decision 0050: the shooting script, run sheet, capture plan, draft transcript and captions, alt text, and media checklist, with the result segment left for `W12-T1` |
 | [`docs/DATA_RELEASE.md`](docs/DATA_RELEASE.md) | Public/private classification and release pipeline |
+| [`paper/draft/canary-draft.md`](paper/draft/canary-draft.md) | The final manuscript with no result in it: abstract, introduction, methods, results layout, conclusions, limitations, and disclosures. Marked slots hold the authors, the scoped comparison, the references, and the result sentence, tables, and direction words, which come from generated, audited outputs. Its methods figure is [`paper/draft/pipeline.svg`](paper/draft/pipeline.svg) |
 | [`paper/venue-checklists.md`](paper/venue-checklists.md) | Where each NeurIPS checklist item and IEEE paper section is answered, and what is still open for the paper leads |
 | [`docs/decisions/README.md`](docs/decisions/README.md) | How to record durable decisions without rewriting history |
 | [`docs/decisions/0001-document-authority.md`](docs/decisions/0001-document-authority.md) | Why this bounded document set has one scientific authority and no catch-all context file |
