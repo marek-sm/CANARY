@@ -151,7 +151,7 @@ CANARY is a **controlled engineering evaluation in an established research area*
 - a behavioral defense and/or an enforcing defense, when retained, evaluated on the outcomes each can actually affect; and
 - public aggregate claims at empirical tiers—or explicit engineering-validation claims at `ENGINEERING`—generated from the same frozen records as the demo and paper.
 
-AgentDojo, InjecAgent, ASB, Task Shield, Spotlighting, adaptive-attack research, AgentSecBench, Kill-Chain Canaries, and the separate Inspect-based Canary repository substantially overlap the problem space. The paper must say so. Any cross-adapter pattern is an original result only for this harness, model, corpus, and set of wrappers.
+AgentDojo, InjecAgent, ASB, Task Shield, Spotlighting, adaptive-attack research, AgentSecBench, Kill-Chain Canaries, the separate Inspect-based Canary repository, CaMeL, Progent, LivePI, NOMOS, WASP, NetInjectBench, Khan et al.'s defense evaluation (reference 22), and the prompt-injection landscape survey (reference 21) substantially overlap the problem space. The paper must say so. Any cross-adapter pattern is an original result only for this harness, model, corpus, and set of wrappers.
 
 ### Claims CANARY may not make
 
@@ -1829,7 +1829,16 @@ Case inclusion still requires a case-level source record. A bibliography entry a
 11. Miles Q. Li et al. [Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents](https://arxiv.org/abs/2605.16282). arXiv preprint, April 2026.
 12. NVIDIA. [garak: LLM Vulnerability Scanner](https://github.com/NVIDIA/garak).
 13. Microsoft. [PyRIT: Python Risk Identification Toolkit for generative AI](https://github.com/Azure/PyRIT).
-14. Haochuan Kevin Wang and Zechen Zhang. [Kill-Chain Canaries: Stage-Level Tracking of Prompt Injection Across Attack Surfaces and Model Safety Tiers](https://arxiv.org/abs/2603.28013). arXiv preprint, 2026.
+14. Haochuan Kevin Wang and Zechen Zhang. [Kill-Chain Canaries: Stage-Level Tracking of Prompt Injection Across Attack Surfaces and Five Production LLMs](https://arxiv.org/abs/2603.28013v4). arXiv:2603.28013v4, September 2026.
+15. Dom0Nom. [canary](https://github.com/Dom0Nom/canary): an Inspect-based prompt-injection evaluation. GitHub repository, commit `b0f8de91b838b86e82e0a05a10e6809f25029023`.
+16. Edoardo Debenedetti et al. [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813v2). arXiv:2503.18813v2, June 2025.
+17. Shi et al. [Progent: Securing AI Agents with Privilege Control](https://arxiv.org/abs/2504.11703v3). arXiv:2504.11703v3, May 2026.
+18. Zhao, Bhaskar, and Dobriban. [LivePI: More Realistic Benchmarking of Agents Against Indirect Prompt Injection](https://arxiv.org/abs/2605.17986v3). arXiv:2605.17986v3, June 2026.
+19. Yu, Kim, and Choi. [NOMOS: Compiling Written Policies into Statically Verified Tool-Call Gates for LLM Agents](https://arxiv.org/abs/2610.11030v2). arXiv:2610.11030v2, October 2026.
+20. Evtimov et al. [WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks](https://arxiv.org/abs/2504.18575v3). arXiv:2504.18575v3, May 2025.
+21. Wang et al. [The Landscape of Prompt Injection Threats in LLM Agents: From Taxonomy to Analysis](https://arxiv.org/abs/2602.10453v1). arXiv:2602.10453v1, February 2026.
+22. Khan, AlKhanbashi, and Mohamed. [Evaluating Indirect Prompt Injection Defenses in Tool-Using LLM Agents: Security, Utility, and Replication](https://doi.org/10.3390/computers15090570). *Computers* 15(9):570, August 2026.
+23. Shayoni, Shoaib, Hossain, and Mridha. [NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations](https://arxiv.org/abs/2607.10490v2). arXiv:2607.10490v2, September 2026.
 
 A staged reading plan may live in `TASKS.md`. Bibliography inclusion never substitutes for case-level provenance: each corpus item still requires a human opener, an independent reviewer, an exact source/version record, and a verified license or permission decision.
 
