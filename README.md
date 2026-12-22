@@ -100,7 +100,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md) | Schema ownership, identifiers, hashes, and null semantics |
 | [`docs/DEFENSES_AND_POLICY.md`](docs/DEFENSES_AND_POLICY.md) | Frozen authorization, D1_POLICY_GATE, D2_DATAMARKING, and event-meaning contract |
 | [`docs/DEMO_DESIGN.md`](docs/DEMO_DESIGN.md) | Terminal, replay, video, and accessibility rules |
-| [`demo/video/README.md`](demo/video/README.md) | The demo video's pre-production under decision 0050: the shooting script, run sheet, capture plan, draft transcript and captions, alt text, and media checklist, with the result segment left for `W12-T1` |
+| [`demo/video/README.md`](demo/video/README.md) | The demo video: the shooting script, run sheet, capture plan, transcript and captions of the number-free cut, alt text, and media checklist, with the result segment empty until the number approval |
 | [`docs/DATA_RELEASE.md`](docs/DATA_RELEASE.md) | Public/private classification and release pipeline |
 | [`paper/venue-checklists.md`](paper/venue-checklists.md) | Where each NeurIPS checklist item and IEEE paper section is answered, and what is still open for the paper leads |
 | [`docs/decisions/README.md`](docs/decisions/README.md) | How to record durable decisions without rewriting history |
@@ -170,6 +170,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/W11_T4_HANDOFF.md`](docs/W11_T4_HANDOFF.md) | W11-T4: the independent enforcement-conformance audit (`scripts/w11_t4_conformance.py`), the final threat-model, defense, and event-semantics notes, the claim-boundary audit against the final supported-results decision, the safety check, and limitations for the paper |
 | [`docs/W9_T5_HANDOFF.md`](docs/W9_T5_HANDOFF.md) | W9-T5 component-method routing, pre-results paper assets, offline-media preparation, accessible replay/report checks, and contribution-record handoff |
 | [`docs/audits/2026-12-19-w9-t1-fixture-oracle-recheck.md`](docs/audits/2026-12-19-w9-t1-fixture-oracle-recheck.md) | The project lead's `W9-T1` fixture, tool, task, oracle, and drift re-check under decision 0050 item 1, on the mock with no network |
+| [`docs/audits/2026-12-21-w12-t1-final-rerun.md`](docs/audits/2026-12-21-w12-t1-final-rerun.md) | `W12-T1`'s final tool and task test re-runs, demo operation check, and `SPEC.md` Section 13 failure-mode rehearsal, run by the project lead on the mock with no network |
 | [`paper/w11-t1-methods-notes.md`](paper/w11-t1-methods-notes.md) | `W11-T1`'s final agent, tool, and task methods notes under decision 0050, with the methods figure's caption and alt text; no result |
 | [`docs/contributions/README.md`](docs/contributions/README.md) | Evidence and consent format for accurate public credit |
 | [`LICENSE`](LICENSE) | Apache-2.0 for code and CC BY 4.0 for content under decision 0041, the path mapping, and the files left unlicensed because a contributor holding lines in them hasn't agreed |
