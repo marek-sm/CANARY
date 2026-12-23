@@ -4,7 +4,7 @@
 
 It is applied research, written for teams that choose prompt-injection safeguards for tool-using agents ([`SPEC.md`](SPEC.md) Section 1, "Who CANARY is for"). One attack-success rate can't tell such a team whether a safeguard changed the model's behavior, blocked the action outside the model, or made the agent worse at its job. CANARY keeps those apart.
 
-[Demo](#demo) · [How it works](#how-it-works) · [Results](#results) · [Reproduce it](#reproduce-it) · [Limitations](#limitations) · [Who built it](#who-built-it) · [Paper](paper/draft/canary-draft.md)
+[Demo](#demo) · [How it works](#how-it-works) · [Results](#results) · [Reproduce it](#reproduce-it) · [Limitations](#limitations) · [Who built it](#who-built-it) · [Results sheet](paper/results-sheet.md)
 
 ## Demo
 
@@ -58,7 +58,7 @@ uv run make replay        # play the recorded mock trace shown above
 4. **Narrow detection.** Scoring finds exact planted secrets and requests outside a listed policy. It misses paraphrased or partial leaks, and any harm the policy itself permits.
 5. **Limited independent review.** Results and release code had an AI-assisted review led by the project lead, and no independent human review.
 
-The [paper](paper/draft/canary-draft.md) lists the rest. CANARY does not solve prompt injection.
+The paper, due December 31, lists the rest. CANARY does not solve prompt injection.
 
 ## Safety and dual use
 
@@ -181,7 +181,8 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/DEMO_DESIGN.md`](docs/DEMO_DESIGN.md) | Terminal, replay, video, and accessibility rules |
 | [`demo/video/README.md`](demo/video/README.md) | The demo video: the shooting script, run sheet, capture plan, transcript and captions of the number-free cut, alt text, and media checklist, with the result segment empty until the number approval |
 | [`docs/DATA_RELEASE.md`](docs/DATA_RELEASE.md) | Public/private classification and release pipeline |
-| [`paper/draft/canary-draft.md`](paper/draft/canary-draft.md) | The final manuscript with no result in it: abstract, introduction, methods, results layout, conclusions, limitations, and disclosures. Marked slots hold the authors, the scoped comparison, the references, and the result sentence, tables, and direction words, which come from generated, audited outputs. Its methods figure is [`paper/draft/pipeline.svg`](paper/draft/pipeline.svg) |
+| [`paper/results-sheet.md`](paper/results-sheet.md) | The generated result sentence, direction words, and tables, pre-release until the `W12-T3` audit passes. The paper takes its results from here |
+| [`docs/audits/2026-12-22-results-sheet-checklist.md`](docs/audits/2026-12-22-results-sheet-checklist.md) | The `W12-T3` audit checklist for the results sheet: one row per number, direction word, and table |
 | [`paper/venue-checklists.md`](paper/venue-checklists.md) | Where each NeurIPS checklist item and IEEE paper section is answered, and what is still open for the paper leads |
 | [`docs/decisions/README.md`](docs/decisions/README.md) | How to record durable decisions without rewriting history |
 | [`docs/decisions/0001-document-authority.md`](docs/decisions/0001-document-authority.md) | Why this bounded document set has one scientific authority and no catch-all context file |
@@ -236,6 +237,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/decisions/0050-lead-takes-missed-member-work.md`](docs/decisions/0050-lead-takes-missed-member-work.md) | The project lead takes over the missed member work that needs no result (fixture and oracle re-check, demo video pre-production, methods notes, demo accessibility), merges #134 and #135, and runs #135's conformance script on the sweep (DEV-0015) |
 | [`docs/decisions/0051-lead-merges-and-readme.md`](docs/decisions/0051-lead-merges-and-readme.md) | The project lead merges #153, Dhruv's finished results binding, unchanged; may merge the finished `W12-T3` audit the same way; and builds the README first screen (DEV-0016) |
 | [`docs/decisions/0052-zero-request-headline.md`](docs/decisions/0052-zero-request-headline.md) | What the abstract's generated sentence, the paper, and the lead figure say when a policy-gate request count is zero (DEV-0017) |
+| [`docs/decisions/0053-results-sheet-and-no-difference.md`](docs/decisions/0053-results-sheet-and-no-difference.md) | The project lead writes the paper, the audit covers a generated results sheet, and "showed no difference" for an exactly zero difference (DEV-0018) |
 | [`docs/W6_T2_HANDOFF.md`](docs/W6_T2_HANDOFF.md) | The five development bases, C1/demo source records, candidate intake, and how to check them |
 | [`docs/W7_T2_HANDOFF.md`](docs/W7_T2_HANDOFF.md) | The W7-T2 evaluation intake: every considered candidate, its source and status, and the selection script |
 | [`docs/W7_T5_HANDOFF.md`](docs/W7_T5_HANDOFF.md) | Replay fallback, excluded demo staging, operator evidence, and paper-lead notes |

@@ -45,6 +45,7 @@ python -m analysis.output_pipeline_freeze --check
 
 The project lead owns the thesis, protocol/metric wording, numerical claims,
 and limitations approval. The designated paper leads own prose assembly,
-editing, venue formatting, and submission. T5 supplies accessible structure,
+editing, venue formatting, and submission. Decision 0053 has the project
+lead write the final manuscript's prose. T5 supplies accessible structure,
 figures, captions, alt text, and release packaging; this scaffold does not
 transfer scientific or manuscript ownership.
