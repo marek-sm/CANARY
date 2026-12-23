@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Fifteen protocol deviations are recorded, DEV-0001 through DEV-0015, below the entry template.
+Sixteen protocol deviations are recorded, DEV-0001 through DEV-0016, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -615,3 +615,41 @@ The superseded text at `main` `0db2cb0`, #134 and #135 as their owner left them,
 ### Claim impact
 
 No number changes. A conformance failure can only exclude a comparison. The paper's methods disclosure names this record with the other changes made after outcomes were read.
+
+## DEV-0016 — The project lead merges `W11-T3`'s finished binding in place of its owner, may merge the finished `W12-T3` audit the same way, and builds `W13-T4`'s README first screen; decided after outcomes were read
+
+- Date detected: 2026-12-22 (`W11-T3`'s #153 not open by 4:00 pm or merged by 11:59 pm December 21; `W13-T4`'s README first screen missed at 6:00 pm December 22); recorded 2026-12-22
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. Decision 0031 item 1's and decision 0047 item 3's owner merge, for #153 and the `W12-T3` audit pull request; decision 0047 item 5's no-re-date rule and unmet outcome, decision 0030 item 7's one-slice cap, and decision 0049 item 1's date, for `W13-T4`'s README first screen; decision 0047 item 2's rule that `W12-T3`'s new owner has confirmed the row in `TASKS.md` before results merge (none is recorded, and the condition is dropped for #153 and the project lead's draft), and decision 0031 item 5's AI review, for #153; decision 0050 item 3's owner list
+- Outcome visibility at decision time: Outcomes visible. The project lead had read outcomes since the final supported-results decision of November 25.
+
+### Defect
+
+The binding pull request, #153, opened at 12:52 am December 22, after both of its December 21 times. It was finished and green but still unmerged that evening, so the results-bearing draft and the audit couldn't start. The README first screen had no pull request at its final date.
+
+### Scope determination
+
+Not material to any measurement. #153 merges as its owner wrote it, after its head commit, file list, and hashes are checked, and the audit rebuilds both files from the raw runs. The project lead never edits the audit or fills a row in it. The README first screen is a document with no result in it until audited numbers are placed.
+
+### Required response
+
+[Decision 0051](decisions/0051-lead-merges-and-readme.md). No claim may say that:
+- the binding merged by December 21, or was merged by its owner, if the project lead merges it;
+- the auditor merged the audit, if the project lead merges it;
+- the README first screen had member review.
+
+### Preserved evidence
+
+The superseded text at `main` `0487c5d`, #153 as its owner left it, and this pull request's commits.
+
+### Verification
+
+The SHA-256 of each merged bound file equals the one #153 prints, and `W12-T3`'s audit rebuilds both files.
+
+### Claim impact
+
+No number changes. The paper's methods disclosure names this record with the other changes made after outcomes were read.
