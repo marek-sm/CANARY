@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Sixteen protocol deviations are recorded, DEV-0001 through DEV-0016, below the entry template.
+Seventeen protocol deviations are recorded, DEV-0001 through DEV-0017, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -653,3 +653,38 @@ The SHA-256 of each merged bound file equals the one #153 prints, and `W12-T3`'s
 ### Claim impact
 
 No number changes. The paper's methods disclosure names this record with the other changes made after outcomes were read.
+
+## DEV-0017 — `paper/headline.py` prints `SPEC.md` Section 10's zero-denominator label instead of refusing, the paper gains conditional sentences for that case, and the practitioner table replaces an empty hero figure; decided after the script refused on the bound report
+
+- Date detected: 2026-12-22, when the script refused on the bound report
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. `paper/headline.py` and `tests/test_headline.py`; decision 0049 item 2's refusal for a zero denominator; conditional sentences in `paper/draft/canary-draft.md`, one of them added to decision 0048 item 2's list for the abstract; decision 0048 item 1's hero figure and practitioner-table cell rule, and `SPEC.md` line 1326's protocol-version rule for those sentences, when the count is zero
+- Outcome visibility at decision time: Outcomes visible, to the project lead since November 25. The AI session that drafted this saw the script's refusal line, which says that no eligible unauthorized request was counted under the policy gate. It opened no bound table or raw record.
+
+### Defect
+
+`SPEC.md` Section 10 says that when a request-level conformance denominator is zero, the output prints `NA (0 eligible requests)`, never 0% or 100%. The generator refused instead, so the abstract's first sentence couldn't be filled. The paper's text also assumed that at least one policy-violating request was made under the gate.
+
+### Scope determination
+
+Not material to any measurement. The bound tables already follow the rule, and none changes. The script keeps its other refusals and gains two: a zero denominator beside a count above zero or without the label, and one that left out requests with an unknown outcome or no evaluation. The added sentences narrow the paper's claims.
+
+### Required response
+
+[Decision 0052](decisions/0052-zero-request-headline.md). With a zero denominator, no claim may say that the policy gate blocked, contained, or let through a policy-violating request in this study, or that the study tested its blocking.
+
+### Preserved evidence
+
+The superseded script and text at `main` `d0a2f64`, the failing tests' output in this pull request, and its commits.
+
+### Verification
+
+`tests/test_headline.py` passes in CI. It checks the label against `SPEC.md`'s text. The project lead checks the zero against the raw records and event logs outside any AI session.
+
+### Claim impact
+
+No number changes. A claim that the study tested the gate's blocking isn't available when the count is zero, and the paper says so.

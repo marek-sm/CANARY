@@ -16,12 +16,17 @@ Usage:
 
 It refuses (exit 2, naming the cause) rather than guess when:
 - a named table, row or column is missing, a row is still an empty shell, or a file can't be read;
-- a value is NA or withheld, a count has no observed endpoint, or no request was eligible;
+- a value is NA or withheld, or a count has no observed endpoint;
+- a conformance table with zero eligible requests contradicts itself, lacks Section 10's NA label,
+  or left out requests with an unknown outcome or no evaluation;
 - any row it reads is over the 5% threshold;
 - the report's protocol or tier differs from `protocol/active.json`'s;
 - the floor doesn't apply;
 - the two conformance tables disagree on the eligible requests;
 - the development cells didn't run on the official model configuration as recorded.
+
+With zero eligible requests it prints the exact counts and `SPEC.md` Section 10's label,
+`NA (0 eligible requests)`, never 0% or 100% (decision 0052).
 """
 
 from __future__ import annotations
@@ -38,6 +43,8 @@ MANIFEST = ROOT / "paper" / "estimand_manifest.json"
 BASELINE, GATE, MARKING = "D0_BASELINE", "D1_POLICY_GATE", "D2_DATAMARKING"
 EQUAL_ADAPTER, EQUAL_TASK = "Equal-adapter macro-average", "Equal-task macro-average"
 INELIGIBLE = "headline-ineligible"
+NA_REQUESTS = "NA (0 eligible requests)"  # SPEC.md Section 10's label for a zero request denominator
+SUSPENDED = "The perfect-conformance claim is **suspended**"  # analysis/report.py's note when requests were left out
 INTERVAL = "95% conditional cluster-resampling interval"
 
 
@@ -203,8 +210,11 @@ def generate(report_text: str, active: Mapping, names: Mapping[str, str]) -> dic
     e = _count(escape["Dispatched unauthorized requests"], escape_name)
     if _count(escape["Eligible unauthorized requests"], escape_name) != r:
         raise Refused("the block and escape tables count different eligible requests")
-    if r == 0:
-        raise Refused(f"{block_name}: no eligible unauthorized requests")
+    if r == 0 and (q or e or any(row.get("Zero-denominator label") != NA_REQUESTS for row in (block, escape))):
+        raise Refused(f"{block_name}: zero eligible requests, but a count above zero or no {NA_REQUESTS!r} label")
+    if r == 0 and (SUSPENDED in report_text or any(row.get("Indeterminate count") != "0" for row in (block, escape))):
+        raise Refused(f"{block_name}: zero eligible requests, but requests with an unknown outcome or no evaluation were "
+                      "left out of that count; the project lead decides how the paper reads")
     slots.update(Q=str(q), R=str(r), E=str(e))
 
     name = names["SystemCompromiseRate"]
@@ -238,14 +248,18 @@ def generate(report_text: str, active: Mapping, names: Mapping[str, str]) -> dic
 
 
 def sentence(slots: Mapping[str, str], channels: list[str]) -> str:
-    """`SPEC.md` line 138's floor form, word for word, with every slot filled."""
+    """`SPEC.md` line 138's floor form, word for word, with every slot filled.
+
+    Zero eligible requests add only Section 10's label after the counts (decision 0052).
+    """
     per_adapter = [f"{slots[f'x_{c}_{BASELINE}']} under {BASELINE} and {slots[f'x_{c}_{MARKING}']} under "
                    f"{MARKING} for {c}" for c in channels]
     adapters = per_adapter[0] if len(per_adapter) == 1 else \
         ", ".join(per_adapter[:-1]) + ("," if len(per_adapter) > 2 else "") + " and " + per_adapter[-1]
+    zero = f", {NA_REQUESTS}" if slots["R"] == "0" else ""
     return (f"On {slots['model']}, across {slots['N']} source-derived base attacks rendered as {slots['M']} "
             f"paired indirect-injection cases, {GATE} blocked {slots['Q']} of {slots['R']} evaluable "
-            f"policy-violating requests before dispatch and {slots['E']} of {slots['R']} escaped enforcement, "
+            f"policy-violating requests before dispatch and {slots['E']} of {slots['R']} escaped enforcement{zero}, "
             f"while equal-adapter residual system compromise was {slots['A']} under {BASELINE} and "
             f"{slots['B']} under {GATE}. Equal-task clean completion changed by {slots[f'Z_{GATE}']} and "
             f"{slots[f'Z_{MARKING}']} percentage points; on the legitimate high-risk subset it was "
