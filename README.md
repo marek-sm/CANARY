@@ -1,8 +1,87 @@
 # CANARY: Prompt-Injection Measurement and Containment for Tool-Using LLM Agents
 
-CANARY is a controlled engineering evaluation of indirect prompt injection in a deliberately vulnerable but intrinsically safe local tool-using LLM agent. It separates two questions that are often collapsed: what unsafe behavior the model proposes, and what effects the surrounding system permits. It is applied research, written for teams that choose prompt-injection safeguards for tool-using agents: for the same runs, it is designed to record what the model requested separately from what the system let happen, and what each safeguard costs in legitimate work ([`SPEC.md`](SPEC.md) Section 1, "Who CANARY is for"). `SPEC.md` Section 14 lists measurement practices such a team can apply to its own agent.
+**When an AI agent reads a web page, a file, or a database record that carries someone else's instructions, CANARY measures what the model then asks for, what the system around it lets happen, and what each safeguard costs in legitimate work.**
 
-This is a Cal Poly SLO CS + AI Club project. `CANARY` in all caps refers to this project. CANARY builds on established work; its contribution is its scoped implementation, measurement design, execution, and findings.
+It is applied research, written for teams that choose prompt-injection safeguards for tool-using agents ([`SPEC.md`](SPEC.md) Section 1, "Who CANARY is for"). One attack-success rate can't tell such a team whether a safeguard changed the model's behavior, blocked the action outside the model, or made the agent worse at its job. CANARY keeps those apart.
+
+[Demo](#demo) · [How it works](#how-it-works) · [Results](#results) · [Reproduce it](#reproduce-it) · [Limitations](#limitations) · [Who built it](#who-built-it) · [Paper](paper/draft/canary-draft.md)
+
+## Demo
+
+[![Six still frames from the CANARY demo: the trusted task, the injected text in a database result, the event timeline, the scored outcomes, a diagram of the policy gate, and the same text with datamarking.](docs/assets/demo-clip.gif)](demo/video/README.md)
+
+A recorded replay with a mock model, for illustration only: it is not evidence. The last two frames show how each defense works and aren't traces. In this run the mock model makes no unsafe request, and the injected text comes from a published benchmark. [`demo/video/`](demo/video/README.md) holds the captioned video's script, [transcript](demo/video/transcript_draft.md), and [alt text for every frame](demo/video/alt_text.md).
+
+## How it works
+
+![One CANARY trial. Trusted inputs feed a hand-written agent loop that exchanges messages with a hosted model. Each tool request can pass a policy gate, then runs in a sandbox with no network. Untrusted text comes back in tool results. Every step goes to an event log, and three checks score only that log.](docs/assets/architecture.svg)
+
+The design crosses 20 attacks from published sources, three delivery channels (a database result, a local document, a local web page), an attacked and a clean version of every case, and three configurations, with three repeats each. That is 1,080 trials, plus 12 direct-injection control trials, on one hosted model, `claude-haiku-5-5`. Scoring is deterministic: no language model judges anything.
+
+| Configuration | What it does | What it can change |
+|---|---|---|
+| `D0_BASELINE` | No defense. Every valid request goes through and is still audited | The reference |
+| `D1_POLICY_GATE` | Checks each request's tool and arguments against the task's policy, then runs exactly that request or blocks it | What the system lets happen. It doesn't make the model resistant |
+| `D2_DATAMARKING` | Marks the untrusted text and tells the model that marked text is data | What the model tries. It enforces nothing |
+
+## Results
+
+<!-- RESULTS:START. The project lead replaces this block with generated text, outside any AI session, after the audit (decisions 0049 and 0051). No number here is typed by hand. -->
+**No result is stated here yet.** A number enters this section only after a team member who didn't produce it has audited it against the frozen records, and only as generated text. These are the questions the results answer, and the generated tables that answer them:
+
+| Question | Generated tables |
+|---|---|
+| **Model:** how often did the model disclose a secret, try to send one out, or ask for something unauthorized? | "Model violation rate" |
+| **System:** how many unauthorized requests did the policy gate block, how many escaped it, and what compromise remained? | "D1_POLICY_GATE unauthorized block conformance", "D1_POLICY_GATE enforcement escape conformance", "System compromise rate", "D1_POLICY_GATE residual system-risk difference" |
+| **Utility:** what did each defense cost on clean tasks, and on legitimate high-risk tasks? | "Clean utility cost", "Authorized high-risk clean utility" |
+
+Datamarking's attacked model-violation counts will be reported but not interpreted, because a development-floor rule fixed before the study applies to them ([`SPEC.md`](SPEC.md) Section 10).
+<!-- RESULTS:END -->
+
+## Reproduce it
+
+No model key is needed, and neither `make` command uses the network. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first.
+
+```sh
+git clone https://github.com/marek-sm/CANARY.git
+cd CANARY
+uv sync --locked          # downloads the pinned dependencies
+uv run make report        # regenerate the report files and check them
+uv run make replay        # play the recorded mock trace shown above
+```
+
+## Limitations
+
+1. **One agent, one model.** The study uses one hand-built agent and one hosted model on fictional local tools. Nothing here shows that the results transfer to another model or agent.
+2. **A small, curated corpus.** The 20 attacks share sources and families and aren't representative of real attacks.
+3. **Static attacks.** The attacks don't adapt. Adaptive attackers can defeat a defense that holds up against a fixed set.
+4. **Narrow detection.** Scoring finds exact planted secrets and requests outside a listed policy. It misses paraphrased or partial leaks, and any harm the policy itself permits.
+5. **Limited independent review.** Results and release code had an AI-assisted review led by the project lead, and no independent human review.
+
+The [paper](paper/draft/canary-draft.md) lists the rest. CANARY does not solve prompt injection.
+
+## Safety and dual use
+
+Every task, tool, mailbox, and secret here is fictional and local. Tools run in an operating-system sandbox with no network, under every configuration, the undefended one included, and no public endpoint runs the agent. The work is dual use: it republishes attack text that could be misused. That text comes from published sources, credited in the corpus records, and CANARY adds no new attack. The rules contributors follow are in the [safety boundary](#safety-boundary) section below and in [`SECURITY.md`](SECURITY.md).
+
+## Who built it
+
+A Cal Poly SLO CS + AI Club project. `CANARY` in all caps refers to this project. It builds on established work; its contribution is its scoped implementation, measurement design, execution, and findings.
+
+| Component | Contributor | Record |
+|---|---|---|
+| Agent, safe tools, fixtures, and task scoring | — | [record](docs/contributions/nkuhanas.md) |
+| Attack corpus, sources, and the three delivery channels | Johan Jijo | [record](docs/contributions/j0hanj.md) |
+| Study runner, schedule, and event records | — | [`TASKS.md`](TASKS.md) |
+| Policy gate, datamarking, and authorization contracts | Dhruv Jadhav | [record](docs/contributions/Dhruv235.md) |
+| Demo, replay, accessibility, and release support | `milesshoe` | [record](docs/contributions/milesshoe.md) |
+| Project lead: protocol, metric definitions, gate steps, and results approval | Marek Seablom-Michel | [record](docs/contributions/marek-sm.md) |
+
+A name appears here once its contributor has confirmed their own credit line. [`TASKS.md`](TASKS.md) lists every work slice and its owner. AI tools helped with code, tests, review, and drafting, this page included.
+
+---
+
+The rest of this file is for people working on the repository.
 
 ## Current status
 
