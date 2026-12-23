@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Seventeen protocol deviations are recorded, DEV-0001 through DEV-0017, below the entry template.
+Eighteen protocol deviations are recorded, DEV-0001 through DEV-0018, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -688,3 +688,41 @@ The superseded script and text at `main` `d0a2f64`, the failing tests' output in
 ### Claim impact
 
 No number changes. A claim that the study tested the gate's blocking isn't available when the count is zero, and the paper says so.
+
+## DEV-0018 — Headline sentences (b) and (c) say "showed no difference" when the estimate is exactly zero and its interval collapses to zero; decided after the project lead and an AI session saw the comparisons
+
+- Date detected: 2026-12-22, when the project lead applied decision 0048's direction-word rule to the bound report
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. Decision 0048 item 2's direction-word rule and its three allowed words, for sentences (b) and (c) and the practitioner-table cells that take their words; the literal reading of `SPEC.md` line 134's "Use “changed,”" for a difference of zero; `SPEC.md` line 1326's protocol-version rule, for that wording only
+- Outcome visibility at decision time: Outcomes visible, to the project lead and to the AI session that drafted this. The project lead pasted the direction-word worksheet into that session, with the estimate, interval, and warning for three comparisons: residual compromise under the policy gate, and clean-task cost under each defense. That broke decision 0048 item 2's "outside any AI session" and decisions 0047 items 3 and 4 and 0049 item 2's same limit. The session stated what the old rule gave for each comparison, proposed the new wording, and, when asked, stated which word the new rule gives for each. It opened no bound table or raw record.
+
+### Defect
+
+Decision 0048's rule allows "reduced", "increased", and "changed", and gives "changed" for an interval that collapses at a boundary. When the difference is exactly zero, "changed" states the opposite of the table beside it.
+
+### Scope determination
+
+Not material to any measurement. No table, estimate, or interval changes. "Showed no difference" claims less than "changed".
+
+### Required response
+
+[Decision 0053](decisions/0053-no-difference-wording.md). No claim may say that:
+- a collapsed zero interval proves that a defense has no effect, no cost, or no risk;
+- the wording was fixed before the outcomes were read;
+- no AI session saw a result before the audit.
+
+### Preserved evidence
+
+The superseded rule at `main` `f90c3b4`, and this pull request's commits.
+
+### Verification
+
+`W12-T3`'s auditor checks each direction word against its estimate, interval, and boundary warning.
+
+### Claim impact
+
+No number changes. A comparison with no observed difference is described that way.
