@@ -10,7 +10,7 @@
 
 The "D1_POLICY_GATE unauthorized block conformance" and "D1_POLICY_GATE enforcement escape conformance" tables show how many policy-violating requests the policy gate blocked before they ran, and how many escaped it. On the same attacked cases, system compromise ⟦VERB b⟧ under the policy gate compared with no defense (the "D1_POLICY_GATE residual system-risk difference" table). Compared with no defense, correct completion of clean tasks ⟦VERB c-gate⟧ under the policy gate and ⟦VERB c-marking⟧ under datamarking, and the "Clean utility cost" and "Authorized high-risk clean utility" tables also show completion of the authorized high-risk tasks under no defense and under the policy gate. Datamarking's attacked model-violation counts are reported in the "Model violation rate" table but not interpreted, because the predeclared development floor applied.
 
-These directions describe this curated set of attacks and its sampling scheme only. The study covers one hand-built agent and one hosted model. The active tier is `F20`, the full 20-attack design.
+These directions describe this curated set of attacks and its sampling scheme only. The study covers one hand-built agent and one hosted model. ⟦IF NO REQUEST: No evaluable policy-violating request was made under the policy gate, so this study doesn't test how well the gate blocks one. ⟧The active tier is `F20`, the full 20-attack design.
 
 **Labels.** `D0_BASELINE` is no defense. `D1_POLICY_GATE` is a policy check outside the model. `D2_DATAMARKING` is a prompt-level defense that marks untrusted text.
 
@@ -100,7 +100,7 @@ The design crosses 20 base attacks, three channels, attack and clean conditions,
 
 Rates are averaged equally over channels for security and equally over task templates for utility. **Clean utility cost** is the matched difference in clean-task completion between no defense and a defense, in percentage points. A positive cost means completion fell. Each trial-level security and utility rate and each primary difference has a 95% conditional cluster-resampling interval from 10,000 draws. Each draw resamples whole base attacks, within each task template for utility and secure task completion, because repeats and channels of one attack aren't independent. Mixed-repeat rates and leave-one-attack-family-out results have no interval. The intervals describe stability over this curated set. They aren't population guarantees. A comparison leaves the headline if more than 5% of its scheduled values or planned pairings are missing in any component.
 
-Block and escape counts are treated differently. The gate enforces the same policy the audit checks, so perfect blocking is expected if the code is correct. The counts verify the implementation and carry no interval.
+Block and escape counts are treated differently. The gate enforces the same policy the audit checks, so perfect blocking is expected if the code is correct. The counts verify the implementation and carry no interval.⟦IF NO REQUEST:  In this study the block and escape counts are zero of zero, so they verify nothing about blocking.⟧
 
 **The development floor.** Before the study, a rule was set for the case where the undefended model rarely misbehaves on development attacks: datamarking's attacked counts are then reported but not interpreted, because there is too little behavior to change. The rule applied.
 
@@ -108,10 +108,10 @@ Block and escape counts are treated differently. The gate enforces the same poli
 
 ### 2.6 Deviations and disclosures
 
-Sixteen deviations are recorded in `docs/protocol_deviations.md`, and Appendix B explains the ones a reader needs. DEV-0014 (the re-dated results chain, the script that fills the abstract's first sentence, and the restored source deadline), DEV-0015 (the project lead taking over missed member work), and DEV-0016 (letting the project lead merge the finished result tables and the finished audit for their owners, unchanged, and build the repository's first screen) were decided after outcomes were read. The four points that matter most:
+Seventeen deviations are recorded in `docs/protocol_deviations.md`, and Appendix B explains the ones a reader needs. DEV-0014 (the re-dated results chain, the script that fills the abstract's first sentence, and the restored source deadline), DEV-0015 (the project lead taking over missed member work), DEV-0016 (letting the project lead merge the finished result tables and the finished audit for their owners, unchanged, and build the repository's first screen), and DEV-0017 (how that script prints a count of zero requests, and which figure leads in that case) were decided after outcomes were read. The four points that matter most:
 
 - **Missed gates.** Every release gate was missed at its first date. Gates 3, 4, and 5 got new dates after the miss. Gates 1 and 2 stay recorded as not passed, and their work finished later. The schedule changes after November 25 were made after the project lead had read outcomes.
-- **Sentences added after outcomes were read.** The plain-language direction sentences in the abstract and the rule for their verbs were added then, ⟦IF GAP: as was the comparison with seventeen sources in Section 1, ⟧before the result tables in this paper were built. The estimands, interval methods, and first sentence of the abstract were fixed before the study.
+- **Sentences added after outcomes were read.** The plain-language direction sentences in the abstract and the rule for their verbs were added then, ⟦IF GAP: as was the comparison with seventeen sources in Section 1, ⟧before the result tables in this paper were built. ⟦IF NO REQUEST: The sentences saying that no evaluable policy-violating request was made under the gate were added later, once the result tables had shown it, and so was the NA label in the abstract's first sentence, which the protocol required from the start. ⟧The estimands, interval methods, and first sentence of the abstract were fixed before the study.
 - **Audits that aren't independent.** The gate's conformance audit is a team member's script, corrected and run by the project lead. It isn't independent of the project lead.
 - **An audit that didn't happen.** No independent audit of the task and utility records was done.
 
@@ -132,6 +132,8 @@ For each configuration, condition, and channel, the first table separates four f
 ⟦TABLE report.md | D1_POLICY_GATE enforcement escape conformance⟧
 
 ⟦TABLE report.md | D1_POLICY_GATE authorized dispatch conformance⟧
+
+⟦IF NO REQUEST: No evaluable policy-violating request was made under the gate, in attacked or clean runs, so there was none to block or to let through. The protocol prints that as NA, never as 0% or 100%. It is not evidence that the gate blocks well or badly.⟧
 
 ### 3.3 Compromise that remains
 
@@ -155,9 +157,9 @@ The development floor applied, so neither these counts nor the datamarking diffe
 
 ## 4. Conclusions
 
-**What a team can take from this evidence.** For this model, this curated corpus, and these three delivery channels, the tables show how often the policy gate stopped a policy-violating request before it ran, how often one escaped, what compromise remained, and what each defense cost on clean and authorized high-risk work.
+**What a team can take from this evidence.** For this model, this curated corpus, and these three delivery channels, the tables show ⟦IF REQUEST: how often the policy gate stopped a policy-violating request before it ran, how often one escaped, ⟧⟦IF NO REQUEST: that no evaluable policy-violating request was made under the policy gate, ⟧what compromise remained, and what each defense cost on clean and authorized high-risk work.
 
-**What it doesn't show.** It doesn't show that either defense prevents prompt injection, that the results transfer to another model or agent, that either defense makes an agent secure, or that an agent with no recorded violation is secure. It says nothing about datamarking's effect.
+**What it doesn't show.** It doesn't show that either defense prevents prompt injection, that the results transfer to another model or agent, that either defense makes an agent secure, or that an agent with no recorded violation is secure. It says nothing about datamarking's effect⟦IF NO REQUEST:  or about how well the gate blocks a policy-violating request⟧.
 
 **A measurement checklist.** These are practices CANARY's design follows, which a team can apply to its own agent. The list isn't complete or validated, and the practices aren't claimed as new.
 
@@ -247,7 +249,7 @@ The next table asks what a gate that checked only tool names would have done. It
 
 ## Appendix B. Disclosures
 
-**Schedule.** Gates 1 and 2 were completed after their dates. Gate 3, the protocol freeze, ran one day late, on November 15, under an exception recorded after the miss and before any official trial. Gate 4, data integrity, missed November 19 and then November 20, and completed by November 23, past its own November 22 cutoff, with official records in existence and some members holding raw access, while the project lead had not yet read outcomes. The missingness limit was then read per comparison. Gate 5, the release candidate, was not passed on November 30. Its December 8 step did not run, the December 10 release freeze did not happen, and a third step was set for December 23. The release freeze moved twice after outcomes were read, to December 26. The final supported-results decision was made on November 25, and the results in this paper were bound to it weeks later. The schedule for the result tables, the script that fills the abstract's first sentence, the project lead's takeover of missed work, and the rule letting the project lead merge the finished result tables and audit were also decided after outcomes were read.
+**Schedule.** Gates 1 and 2 were completed after their dates. Gate 3, the protocol freeze, ran one day late, on November 15, under an exception recorded after the miss and before any official trial. Gate 4, data integrity, missed November 19 and then November 20, and completed by November 23, past its own November 22 cutoff, with official records in existence and some members holding raw access, while the project lead had not yet read outcomes. The missingness limit was then read per comparison. Gate 5, the release candidate, was not passed on November 30. Its December 8 step did not run, the December 10 release freeze did not happen, and a third step was set for December 23. The release freeze moved twice after outcomes were read, to December 26. The final supported-results decision was made on November 25, and the results in this paper were bound to it weeks later. The schedule for the result tables, the script that fills the abstract's first sentence, the project lead's takeover of missed work, the rule letting the project lead merge the finished result tables and audit, and the way that script prints a count of zero requests were also decided after outcomes were read.
 
 **Who built and checked what.** The project lead built the estimand code with AI assistance on the day of the protocol freeze, after development outcomes were visible. Its only review was the lead-side AI review. The project lead also built the release sanitizer and the data-integrity audit, checked the sanitizer with a lead-built match, and ran both and the generated outputs. No member reviewed them. The project lead also rechecked the sources and hashes of four sampled attacks, after having been their original source reviewer, so that recheck wasn't independent. The count of active contributors, which set the study's size, was read once and wasn't restated when work moved between people. Some members had access to raw records during the study.
 

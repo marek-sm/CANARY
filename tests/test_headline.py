@@ -230,13 +230,42 @@ def test_an_empty_adapter_count_is_refused():
     assert "no observed" in _refusal(_report(rows))
 
 
-def test_zero_eligible_requests_are_refused():
+NA_REQUESTS = "NA (0 eligible requests)"
+SUSPENDED = "The perfect-conformance claim is **suspended**"
+
+
+def _zero_rows(blocked="0", dispatched="0", label=NA_REQUESTS, indeterminate="0"):
     rows = _rows()
-    rows["PolicyGateUnauthorizedBlockRate"] = [["0", "0", "NA (0 eligible requests)", "0", "0",
-                                                "NA (0 eligible requests)"]]
-    rows["PolicyGateEnforcementEscapeRate"] = [["0", "0", "NA (0 eligible requests)", "0", "0", "0",
-                                                "NA (0 eligible requests)"]]
-    assert "no eligible" in _refusal(_report(rows))
+    rows["PolicyGateUnauthorizedBlockRate"] = [[blocked, "0", NA_REQUESTS, "0", indeterminate, label]]
+    rows["PolicyGateEnforcementEscapeRate"] = [[dispatched, "0", NA_REQUESTS, "0", "0", indeterminate, label]]
+    return rows
+
+
+def test_zero_eligible_requests_print_the_specs_label_and_no_percentage():
+    # SPEC.md Section 10: "If any request-level conformance denominator is zero, print
+    # `NA (0 eligible requests)`; never coerce it to 0% or 100%." (decision 0052)
+    spec = (ROOT / "SPEC.md").read_text(encoding="utf-8")
+    assert f"conformance denominator is zero, print `{NA_REQUESTS}`" in spec
+    slots = headline.generate(_report(_zero_rows()), ACTIVE, NAMES)
+    text = headline.sentence(slots, CHANNELS)
+    assert (f"{G} blocked 0 of 0 evaluable policy-violating requests before dispatch and 0 of 0 escaped "
+            f"enforcement, {NA_REQUESTS}, while equal-adapter residual") in text
+    rest = headline.sentence({**slots, "Q": "q", "R": "r", "E": "e"}, CHANNELS)
+    assert text == rest.replace("q of r", "0 of 0").replace("e of r escaped enforcement,",
+                                                            f"0 of 0 escaped enforcement, {NA_REQUESTS},")
+    assert NA_REQUESTS not in EXPECTED
+
+
+@pytest.mark.parametrize("rows", [_zero_rows(blocked="1"), _zero_rows(dispatched="1"), _zero_rows(label="—")])
+def test_a_zero_denominator_that_contradicts_its_row_is_refused(rows):
+    assert "zero eligible" in _refusal(_report(rows))
+
+
+def test_a_zero_with_requests_left_out_of_it_goes_to_the_lead():
+    # Unknown or non-evaluable requests aren't in the denominator, so the zero alone can't say that none was made.
+    assert "left out" in _refusal(_report(_zero_rows(indeterminate="2")))
+    assert "left out" in _refusal(_report(_zero_rows()) + "\n" + SUSPENDED + "\n")
+    assert SUSPENDED in (ROOT / "analysis" / "report.py").read_text(encoding="utf-8")
 
 
 def test_a_report_from_another_protocol_or_tier_is_refused():
