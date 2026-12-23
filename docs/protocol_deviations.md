@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Eighteen protocol deviations are recorded, DEV-0001 through DEV-0018, below the entry template.
+Twenty protocol deviations are recorded, DEV-0001 through DEV-0020, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -727,3 +727,79 @@ The superseded rule at `main` `f90c3b4`, and this pull request's commits.
 ### Claim impact
 
 No number changes. A comparison with no observed difference is described that way. The paper's text is written after outcomes were read, and says so.
+
+## DEV-0019 — The paper prints four compact tables made of whole audited cells, and the full generated tables and the later charts go in a separate supplement; decided after outcomes were read
+
+- Date detected: 2026-12-23, when the paper with every full table inside it ran to 55 pages
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. The paper's tables, four of which are new; the file the 25 full tables are printed in; the place of decision 0048's charts; `SPEC.md` line 1043's counts, for the four compact tables only; the pair counts of lines 1144, 1248, and 1259 for the compact cost rows, and lines 1209 and 1211's missing-repeat groups for the compact disagreement rows; `SPEC.md` lines 1049 and 1312's frozen table definitions, for adding those four only; `SPEC.md` line 1496 and decision 0048 item 1, for the charts' place; decision 0053 item 3's exception for the paper's own citation and accessibility checks, which now covers the supplement; and the feature stop in `SPEC.md` line 1375 and `AGENTS.md` line 66, for these tables, the supplement, and their script only
+- Outcome visibility at decision time: Outcomes visible to the project lead, who read them on November 25 and has seen the paper filled with the bound tables. The AI session that drafted the compact tables opened no bound table, results sheet, or checklist. It had the records, which say that no eligible policy-violating request was made under the policy gate (decision 0052) and that the "showed no difference" wording was added (decision 0053).
+
+### Defect
+
+`SPEC.md` line 1496 targets a six-to-eight-page main body. With 25 full tables in it, the paper is 55 pages, and a reader can't find the main results.
+
+### Scope determination
+
+Not material to any measurement. Every compact cell is a whole cell of an audited table, nothing is calculated, and every full table is still released. The new choice is which cells the main text shows. Each compact table shows complete sets of configurations and channels, and none leaves out a configuration.
+
+### Required response
+
+[Decision 0054](decisions/0054-compact-tables-and-supplement.md). No claim may say that:
+- the compact tables were fixed before outcomes were read;
+- the paper itself prints every generated table;
+- `W12-T3`'s auditor checked the compact tables. The audit covers the sheet that holds their cells.
+
+### Preserved evidence
+
+The full tables in `paper/generated/bound/` and `paper/results-sheet.md`, unchanged, and this pull request's commits.
+
+### Verification
+
+The script that builds both files compares every cell with the bound tables and stops on a difference. The project lead runs it, outside any AI session, before the freeze.
+
+### Claim impact
+
+No number or claim changes. The paper says that the compact tables and the supplement were chosen after outcomes were read.
+
+## DEV-0020 — One plain sentence opens the paper's abstract, before the generated result sentence, and the paper says that a follow-up is registered; decided after outcomes were read
+
+- Date detected: 2026-12-23, when the project lead had the paper checked against the submission's criteria and the NeurIPS and IEEE author guides
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes. Decision 0055 supersedes `SPEC.md` line 1326's version requirement for the follow-up statement only.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. The place of the abstract's result sentence, which decisions 0048 and 0053 and DEV-0013 put first; and one statement in the paper about S1, which decision 0035's November 17 note withheld
+- Outcome visibility at decision time: Outcomes visible to the project lead, who read them on November 25 and has seen the paper filled with the bound tables. The AI session that drafted both sentences opened no bound table, results sheet, or checklist. It had the records, which say that no eligible policy-violating request was made under the policy gate (decision 0052) and that the "showed no difference" wording was added (decision 0053).
+
+### Defect
+
+The abstract opened with a sentence of about 125 words that a new reader couldn't use to learn what the problem is or who the answer is for. The paper also couldn't name the project's registered next step.
+
+### Scope determination
+
+Not material to any measurement. The result sentence keeps its words and numbers and is still generated. The sentence before it carries no number, result, or direction word. The follow-up statement gives no result and promises none.
+
+### Required response
+
+[Decision 0055](decisions/0055-abstract-opening-and-follow-up.md). No claim may say that:
+- the abstract opens with the predeclared sentence;
+- the opening sentence or the follow-up statement was planned before outcomes were read;
+- the follow-up has run, or what it will show.
+
+### Preserved evidence
+
+Decision 0035, whose design was public in its pull request on November 12, before the sweep's first paid call, and this pull request's commits.
+
+### Verification
+
+The fill script reads the result sentence back word for word from the finished paper and stops on a difference. The project lead checks both added statements against decision 0055 before the freeze.
+
+### Claim impact
+
+No number or claim about the study changes. The paper says that both were added after outcomes were read.
