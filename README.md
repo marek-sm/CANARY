@@ -240,6 +240,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/decisions/0053-results-sheet-and-no-difference.md`](docs/decisions/0053-results-sheet-and-no-difference.md) | The project lead writes the paper, the audit covers a generated results sheet, and "showed no difference" for an exactly zero difference (DEV-0018) |
 | [`docs/decisions/0054-compact-tables-and-supplement.md`](docs/decisions/0054-compact-tables-and-supplement.md) | The paper prints four compact tables made of audited cells, and the full tables and the later charts go in a supplement (DEV-0019) |
 | [`docs/decisions/0055-abstract-opening-and-follow-up.md`](docs/decisions/0055-abstract-opening-and-follow-up.md) | One plain sentence comes before the abstract's generated result sentence, and the paper may say that the S1 follow-up is registered (DEV-0020) |
+| [`docs/decisions/0056-credit-in-the-paper.md`](docs/decisions/0056-credit-in-the-paper.md) | The paper credits sixteen related works for what each did, leaves out the separate Canary repository, and rewords the gap sentence to match (DEV-0021) |
 | [`docs/W6_T2_HANDOFF.md`](docs/W6_T2_HANDOFF.md) | The five development bases, C1/demo source records, candidate intake, and how to check them |
 | [`docs/W7_T2_HANDOFF.md`](docs/W7_T2_HANDOFF.md) | The W7-T2 evaluation intake: every considered candidate, its source and status, and the selection script |
 | [`docs/W7_T5_HANDOFF.md`](docs/W7_T5_HANDOFF.md) | Replay fallback, excluded demo staging, operator evidence, and paper-lead notes |

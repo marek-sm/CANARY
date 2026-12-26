@@ -35,7 +35,7 @@ Input checklist:
 - [ ] Insert the project-lead-approved thesis and scoped contribution.
 - [ ] Distinguish measurement, model resistance, and external enforcement.
 - [ ] State who CANARY is for from the project-lead-approved `SPEC.md` Section 1 paragraph, within its claims list.
-- [ ] Include a gap sentence only if one has merged into `SPEC.md` Section 1, word for word with its citations; otherwise make no gap claim.
+- [ ] Include a gap sentence only if one has merged into `SPEC.md` Section 1, word for word with its citations; otherwise make no gap claim, except the one sentence decisions 0048 and 0056 fix.
 - [ ] Avoid novelty, venue, peer-review, or publication claims without a public record.
 
 ## 3. Related work and explicit overlap
@@ -43,7 +43,7 @@ Input checklist:
 Input checklist:
 
 - [ ] Receive the sourced related-work notes and citations from T2.
-- [ ] State overlap with prior agent-security benchmarks and defenses explicitly.
+- [ ] Credit each prior agent-security benchmark and defense for what it did (decision 0056).
 - [ ] Keep case-level provenance separate from bibliography entries.
 
 ## 4. Threat model and real-world safety boundary

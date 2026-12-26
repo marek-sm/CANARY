@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Twenty protocol deviations are recorded, DEV-0001 through DEV-0020, below the entry template.
+Twenty-one protocol deviations are recorded, DEV-0001 through DEV-0021, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -803,3 +803,41 @@ The fill script reads the result sentence back word for word from the finished p
 ### Claim impact
 
 No number or claim about the study changes. The paper says that both were added after outcomes were read.
+
+## DEV-0021 — The paper leaves out the separate Canary repository and says "sixteen works" in its gap sentence; decided after outcomes were read
+
+- Date detected: 2026-12-23, when the project lead read the paper draft and ruled that it gave away too much credit
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes. Decision 0056 extends decision 0048's supersession of `SPEC.md` line 1326's version requirement to the reworded gap sentence.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. The gap sentence's opening words, which decision 0048 item 4 fixed, and the overlap statement `SPEC.md` lines 154 and 1521 require
+- Outcome visibility at decision time: Outcomes visible to the project lead, who read them on November 25. The AI session that drafted the wording opened no bound table, results sheet, or checklist. Neither change depends on an outcome.
+
+### Defect
+
+The paper named a separate repository with this project's name and topic, and it described its own contribution mostly by what others had done.
+
+### Scope determination
+
+Not material to any measurement. The gap sentence is true of the seventeen sources the project lead opened, so it is true of the sixteen the paper names.
+
+### Required response
+
+[Decision 0056](decisions/0056-credit-in-the-paper.md). No claim may say or imply that:
+- CANARY is new, unique, or the first of its kind;
+- no other project has this name or studies this topic;
+- the paper lists every related work the project knows of.
+
+### Preserved evidence
+
+Reference 15 and its commit in `SPEC.md` Section 18, `SPEC.md` line 154's full list, decision 0048 item 4, and this pull request's commits.
+
+### Verification
+
+The project lead checks the finished paper against decision 0056 items 1 to 4 before the freeze.
+
+### Claim impact
+
+No number changes. The gap sentence covers one source fewer.
