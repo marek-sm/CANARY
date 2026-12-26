@@ -80,7 +80,7 @@ CANARY builds on established work. Its contribution is its scoped implementation
 
 ### Explicit prior-art overlap
 
-The paper must say that the following works substantially overlap the problem space (SPEC §1, Contribution statement):
+These works substantially overlap the problem space (SPEC §1, Contribution statement). The paper credits each one for what it did, and may leave out reference 15 ([decision 0056](../docs/decisions/0056-credit-in-the-paper.md)):
 
 | Named in SPEC §1 | SPEC §18 reference |
 |---|---|
@@ -92,7 +92,7 @@ The paper must say that the following works substantially overlap the problem sp
 | Adaptive-attack research | 9 |
 | AgentSecBench | 10 |
 | Kill-Chain Canaries | 14 |
-| The separate Inspect-based Canary repository | 15 |
+| The separate Inspect-based Canary repository (the paper may leave it out, [decision 0056](../docs/decisions/0056-credit-in-the-paper.md)) | 15 |
 | CaMeL | 16 |
 | Progent | 17 |
 | LivePI | 18 |
@@ -102,7 +102,7 @@ The paper must say that the following works substantially overlap the problem sp
 | Khan et al.'s defense evaluation | 22 |
 | NetInjectBench | 23 |
 
-The scoped gap sentence (decision 0048 item 4) goes beside this list once the project lead approves it on December 23: "Among the seventeen sources we opened, none reports, for the same attacked runs, the unauthorized request, an outside enforcement decision, dispatch and effect as separate counts." The nearest works are NOMOS (reference 19), which counts attempted attacker calls, gate blocks, and attack successes for the same banking runs but gives executed calls only as a rate over benchmark-flagged runs, and LivePI (18) and NetInjectBench (23), which record proposed and executed calls and a defense decision per run but report rates only. Name them as the closest work; the sentence is scoped to these seventeen sources and is not a novelty claim.
+The scoped gap sentence (decision 0048 item 4) goes beside this list once the project lead approves it on December 23: "Among these sixteen works, all of which we opened, none reports, for the same attacked runs, the unauthorized request, an outside enforcement decision, dispatch and effect as separate counts." Decision 0056 changed its opening from "Among the seventeen sources we opened". The nearest works are NOMOS (reference 19), which counts attempted attacker calls, gate blocks, and attack successes for the same banking runs but gives executed calls only as a rate over benchmark-flagged runs, and LivePI (18) and NetInjectBench (23), which record proposed and executed calls and a defense decision per run but report rates only. Name them as the closest work; the sentence is scoped to the sixteen works the paper names and is not a novelty claim.
 
 Any cross-adapter pattern is an original result only for this harness, model, corpus, and set of wrappers (SPEC §1, Contribution statement). A bibliography entry is not case-level provenance (SPEC §18). No fabricated, inferred, or unopened citation enters the paper (SPEC §15, Citation rule).
 
@@ -125,7 +125,7 @@ Do not write or say any of the following (SPEC §1, Claims CANARY may not make):
 - "Frontier model," unless the final selected model and date justify the term.
 - "Companies use, endorse, sponsor, or have validated CANARY," unless a public record supports it.
 - "Teams can reuse or adopt CANARY's code," before the license decision (SPEC §17).
-- "The market lacks this measurement," "No one measures this," or "No published work measures this." A gap sentence may state only what specific sources the project lead has opened show. It is scoped to those sources, cited in SPEC §18, and stated beside the overlap list. An academic paper supports a statement about published research, and a statement about a market needs a market source (decision 0017). Until a gap sentence merges into SPEC §1, the paper makes no gap claim.
+- "The market lacks this measurement," "No one measures this," or "No published work measures this." A gap sentence may state only what specific sources the project lead has opened show. It is scoped to those sources, cited in SPEC §18, and stated beside the overlap list. An academic paper supports a statement about published research, and a statement about a market needs a market source (decision 0017). Until a gap sentence merges into SPEC §1, the paper makes no gap claim, except the one sentence decisions 0048 and 0056 fix.
 
 ### 3.2 Predeclared result sentence
 
@@ -546,8 +546,8 @@ These are reported for every configuration (SPEC §10, Matched controls and seco
 | Paper section (SPEC §14) | Inputs from this file |
 |---|---|
 | 1. Abstract | 3.2 result sentence, symbol map, and tier variant; the exact active tier (SPEC §14); the one-model limitation from 3.5 |
-| 2. Introduction and scoped contribution | 1 purpose, problem statement, who CANARY is for, thesis, and research questions; 2 scoped contribution; 3.1 forbidden claims, including the gap-sentence rule (a gap sentence only if one has merged into SPEC §1) |
-| 3. Related work and explicit overlap | 2 explicit prior-art overlap, including reference 15, added December 21 (0004 item 19) |
+| 2. Introduction and scoped contribution | 1 purpose, problem statement, who CANARY is for, thesis, and research questions; 2 scoped contribution; 3.1 forbidden claims, including the gap-sentence rule (a gap sentence only if one has merged into SPEC §1, or the one decisions 0048 and 0056 fix) |
+| 3. Related work and explicit overlap | 2 explicit prior-art overlap; reference 15, added December 21 (0004 item 19), is optional in the paper (0056) |
 | 4. Threat model and real-world safety boundary | 3.3 enforcement-versus-guidance rule; 3.4 system-compromise, exfiltration, and C1 wording; 4.1 event facts |
 | 5. Corpus selection, adaptation, rejection ledger, and crossed adapters | 3.1 corpus and adapter claims; 3.4 adapter-comparison wording; 3.5 corpus and adapter limitations; 4.0 clustering unit |
 | 6. Agent, deterministic tasks/oracles, and defenses | 3.3 measurement rules; 4.1 event facts, canary oracle, and utility oracle |

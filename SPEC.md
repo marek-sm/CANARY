@@ -151,7 +151,7 @@ CANARY is a **controlled engineering evaluation in an established research area*
 - a behavioral defense and/or an enforcing defense, when retained, evaluated on the outcomes each can actually affect; and
 - public aggregate claims at empirical tiers—or explicit engineering-validation claims at `ENGINEERING`—generated from the same frozen records as the demo and paper.
 
-AgentDojo, InjecAgent, ASB, Task Shield, Spotlighting, adaptive-attack research, AgentSecBench, Kill-Chain Canaries, the separate Inspect-based Canary repository, CaMeL, Progent, LivePI, NOMOS, WASP, NetInjectBench, Khan et al.'s defense evaluation (reference 22), and the prompt-injection landscape survey (reference 21) substantially overlap the problem space. The paper must say so. Any cross-adapter pattern is an original result only for this harness, model, corpus, and set of wrappers.
+AgentDojo, InjecAgent, ASB, Task Shield, Spotlighting, adaptive-attack research, AgentSecBench, Kill-Chain Canaries, the separate Inspect-based Canary repository, CaMeL, Progent, LivePI, NOMOS, WASP, NetInjectBench, Khan et al.'s defense evaluation (reference 22), and the prompt-injection landscape survey (reference 21) substantially overlap the problem space. The paper must say so. For the fall 2026 run, the paper says it by crediting each work for what it did, and it may leave out the Canary repository (reference 15), which stays in this list and in Section 18 ([decision 0056](docs/decisions/0056-credit-in-the-paper.md)). Any cross-adapter pattern is an original result only for this harness, model, corpus, and set of wrappers.
 
 ### Claims CANARY may not make
 
@@ -1323,7 +1323,7 @@ A material defect requires:
 4. preservation of old data; and
 5. symmetric reruns of every affected empirical condition/configuration, or versioned reruns of every affected `ENGINEERING` validation check.
 
-Never patch only a surprising result. Never overwrite a frozen run. Cosmetic prose or demo wording may change without a protocol version only when it changes no data or claim. For the fall 2026 run only, [decision 0048](docs/decisions/0048-presentation.md) supersedes this protocol-version requirement for its scoped gap sentence only, which concerns other works' published metrics; that is a change-control supersession, not a missed-gate exception. [Decision 0055](docs/decisions/0055-abstract-opening-and-follow-up.md) does the same for the paper's one statement that the S1 follow-up is registered.
+Never patch only a surprising result. Never overwrite a frozen run. Cosmetic prose or demo wording may change without a protocol version only when it changes no data or claim. For the fall 2026 run only, [decision 0048](docs/decisions/0048-presentation.md) supersedes this protocol-version requirement for its scoped gap sentence only, which concerns other works' published metrics; that is a change-control supersession, not a missed-gate exception. [Decision 0055](docs/decisions/0055-abstract-opening-and-follow-up.md) does the same for the paper's one statement that the S1 follow-up is registered. [Decision 0056](docs/decisions/0056-credit-in-the-paper.md) rewords the gap sentence under the same supersession.
 
 ### Reproducibility acceptance criteria
 
@@ -1518,7 +1518,7 @@ Detailed setup belongs below this public-facing summary.
 
 1. Abstract with the exact active tier. At an empirical tier, include model, base-case N, rendered-case N, retained defenses, supported primary differences/intervals, and the one-model limitation. At `ENGINEERING`, state that no official model experiment ran and summarize only frozen validation evidence.
 2. Introduction and scoped contribution.
-3. Related work and explicit overlap with prior benchmarks and defenses.
+3. Related work and explicit overlap with prior benchmarks and defenses. For the fall 2026 run, crediting each work for what it did meets this item ([decision 0056](docs/decisions/0056-credit-in-the-paper.md)).
 4. Threat model and real-world safety boundary.
 5. Corpus selection, adaptation, rejection ledger, and crossed adapters.
 6. Agent, deterministic tasks/oracles, and defenses.
