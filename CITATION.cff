@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use CANARY's code, corpus, or documentation, please cite it as below."
+title: "CANARY: Prompt-Injection Measurement and Containment for Tool-Using LLM Agents"
+type: software
+abstract: >-
+  CANARY measures indirect prompt injection against a tool-using LLM agent
+  under no defense, a policy gate outside the model, and datamarking. It
+  scores what the model tried to do separately from what took effect. Every
+  task, tool, mailbox, and secret is fictional and local.
+# Decision 0041 items 6 and 7 set the order and who is listed: the project lead
+# first, then everyone else alphabetically by consented name or identifier, which
+# doesn't rank them. A contributor is added once their record in
+# docs/contributions/ shows their consented credit and their own final review.
+# milesshoe's review covers the original record; later additions are pending.
+authors:
+  - family-names: "Seablom-Michel"
+    given-names: "Marek"
+  - family-names: "Jadhav"
+    given-names: "Dhruv"
+  - family-names: "Jijo"
+    given-names: "Johan"
+  - alias: "milesshoe"
+repository-code: "https://github.com/marek-sm/CANARY"
+license-url: "https://github.com/marek-sm/CANARY/blob/main/LICENSE"
+keywords:
+  - prompt injection
+  - LLM agents
+  - tool use
+  - security evaluation
