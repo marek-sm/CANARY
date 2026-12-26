@@ -50,7 +50,8 @@ For the playback check, turn off the sound for a pass and verify the labels,
 captions, and described states remain readable. Log the tested commit, clip
 version, attendance, and any issue that affects playback.
 
-**Freeze packaging, Saturday, December 26 at 9:00 a.m. Pacific.** Before the
+**Freeze packaging, Wednesday, December 30 at 9:00 a.m. Pacific** (moved from
+December 26 by [decision 0057](../docs/decisions/0057-audit-and-freeze-dates.md)). Before the
 noon freeze, T5 reconciles these inputs against the candidate commit:
 
 - [ ] The signed-off offline clip plays with captions, and its transcript,
@@ -59,7 +60,7 @@ noon freeze, T5 reconciles these inputs against the candidate commit:
       and `make replay`. The candidate's paper and README link to those entry
       points and the approved release record.
 - [ ] The manuscript, README, and any published tables match the claims and
-      evidence cleared by the project lead. Record the third Gate 5 result
+      evidence cleared by the project lead. Record the fourth Gate 5 result
       and any approved fallback or withheld comparison in the release handoff.
 - [ ] [Contributor credit](../docs/contributions/README.md#release-credit-verification),
       `CITATION.cff`, licenses, and the media credits agree. Missing sign-offs

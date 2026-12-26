@@ -156,3 +156,13 @@ What decision 0046 dated from December 2 to December 10, and what happened:
 **What happens next.** The Section 11 Gate 5 response, unchanged in content, applies through the freeze. A **third Gate 5 step** runs at 11:59 pm Wednesday, December 23, on the repaired work, with the same pass items, under decision 0047. A failed third step gets a one-day response on Thursday, December 24, with fixes going to the project lead, and the release freezes by noon on Saturday, December 26. **Methods cost:** the third step and the new freeze were decided after the project lead read outcomes on November 25, as Section 11's sixth recorded exception. They would be the same for any outcome.
 
 This addendum claims nothing about what any estimand shows.
+
+## December 26: the third step did not run
+
+Added on Saturday, December 26, 2026 under [decision 0057](../../decisions/0057-audit-and-freeze-dates.md) (DEV-0022). The text above is unchanged.
+
+- **The third Gate 5 step, due 11:59 pm Wednesday, December 23, did not run,** and neither did its December 24 response. `W12-T3`'s audit pull request hadn't opened, so there were no audited numbers to check.
+- **Gate 5 stands not passed.** No claim may say a December 23 step ran or a December 26 freeze happened.
+- **What happens next.** A fourth step runs by noon Wednesday, December 30, on the commit the release tag will name, with the same pass items. The release freezes by the same time, and an unmet item is recorded as unmet and disclosed. **Methods cost:** both dates were set after the project lead read outcomes on November 25, as Section 11's eighth recorded exception. They would be the same for any outcome.
+
+This addendum claims nothing about what any estimand shows.
