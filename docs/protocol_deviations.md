@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Twenty-one protocol deviations are recorded, DEV-0001 through DEV-0021, below the entry template.
+Twenty-two protocol deviations are recorded, DEV-0001 through DEV-0022, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -841,3 +841,42 @@ The project lead checks the finished paper against decision 0056 items 1 to 4 be
 ### Claim impact
 
 No number changes. The gap sentence covers one source fewer.
+
+## DEV-0022 — `W12-T3`'s audit, the release freeze, and the chart addendum get new dates, a fourth Gate 5 step is added, and the chart code may be written before the freeze; decided after outcomes were read
+
+- Date detected: 2026-12-24, when no audit pull request had opened by its last limit; recorded 2026-12-26
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. `W12-T3`'s December 23 and 24 times and owner rule, the number approval, the third Gate 5 step and its response, the noon December 26 freeze, `W13-T5`'s packaging time, decision 0048's chart condition, times, and code limit, and `SPEC.md` line 1375's feature stop for the chart code only
+- Outcome visibility at decision time: Outcomes visible to the project lead, who read them on November 25. The AI session that drafted this opened no bound table, results sheet, checklist, or raw record.
+
+### Defect
+
+No audit pull request opened by 6:00 pm December 24, so no number could enter the release. The third Gate 5 step, due December 23, didn't run.
+
+### Scope determination
+
+Not material to any measurement. The audit block, the checklist, every table, and every Gate 5 pass item are unchanged, and no trial runs. The new dates would be the same for any outcome, but the record can't show that they were chosen without that knowledge.
+
+### Required response
+
+[Decision 0057](decisions/0057-audit-and-freeze-dates.md). No claim may say that:
+- the audit met its December 23 or 24 time;
+- a Gate 5 step ran on December 23, or Gate 5 passed before December 30;
+- the release froze on December 26;
+- no chart code was written before the freeze.
+
+### Preserved evidence
+
+The superseded text at `main` `73c906b`, decisions 0047 to 0056, and this pull request's commits.
+
+### Verification
+
+The audit pull request, the fourth step's record, and the tag's date show whether the new dates were met.
+
+### Claim impact
+
+No number changes. The paper says that the release freeze moved three times after outcomes were read.
