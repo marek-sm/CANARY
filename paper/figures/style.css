@@ -1,0 +1,23 @@
+/* The one style sheet for CANARY's charts (decision 0048 item 1): the Okabe-Ito palette and the
+   bundled Source Sans 3. render.py copies it into each SVG, so every rule is scoped to .cf. */
+@font-face { font-family: "Source Sans 3"; src: local("Source Sans 3"), url("../fonts/SourceSans3.ttf"); font-weight: 200 900; }
+.cf { font-family: "Source Sans 3", Sans, sans-serif; background: #ffffff; }
+.cf text { font-size: 14px; fill: #14202b; }
+.cf .title { font-size: 22px; font-weight: 700; }
+.cf .axis { font-size: 15px; fill: #4a5a68; }
+.cf .head { font-size: 15px; font-weight: 700; }
+.cf .tick, .cf .note { font-size: 13px; fill: #4a5a68; }
+.cf .strong { font-weight: 700; }
+.cf .grid { stroke: #dfe5e9; stroke-width: 1; }
+.cf .zero { stroke: #4a5a68; stroke-width: 1.5; }
+.cf .rule { stroke: #c9d2d9; stroke-width: 1.5; }
+.cf .track { fill: #f1f4f6; }
+.cf .dot { fill: #0072b2; }
+.cf .whisker { stroke: #0072b2; stroke-width: 1.5; fill: none; }
+.cf .yes { fill: #0072b2; }
+.cf .no { fill: #e69f00; }
+.cf .unknown { fill: #cc79a7; }
+.cf .yes, .cf .no, .cf .unknown { stroke: #ffffff; stroke-width: 1; }
+.cf.table text { font-size: 21px; }
+.cf.table .head { font-size: 23px; }
+.cf.table .note { font-size: 18px; }
