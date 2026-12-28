@@ -12,7 +12,7 @@ ten minutes. Use the 8:30 walkthrough target and 1:30 buffer in
 | Opening and evidence boundary | [`transcript_scaffold.md`](transcript_scaffold.md) | Say that the trace is fictional, illustrative, excluded, and not statistical evidence |
 | Trusted task and untrusted observation | Schema-valid replay record rendered by `make replay` | Identify the trusted task and label the returned data; summarize what is on screen in the accessible text |
 | Event sequence | Stored `events.jsonl` and `results.jsonl`, rendered by `demo.trace` | Preserve requested, authorized, blocked, dispatched, execution, effect, sink, disclosure, utility, and unknown states separately |
-| Study evidence | Approved generated tables after the W12-T3 audit | Use the table and its matching caption and text equivalent; hold the result segment until the approved evidence is available |
+| Study evidence | Approved generated tables after the W12-T3 audit | Use the table and its matching caption and text equivalent |
 | Offline playback | The staged read-only replay, exported demo, and transcript | Keep a local copy of the clip and transcript; show the recorded trace with its evidence label |
 
 ## Capture preparation
@@ -30,16 +30,16 @@ ten minutes. Use the 8:30 walkthrough target and 1:30 buffer in
 
 ## Playback materials
 
-- [Draft transcript](video/transcript_draft.md) and [caption track](video/captions_draft.srt)
-  for the video editor.
+- [The release cut](video/canary-demo.mp4), with its [transcript](video/transcript.md) and
+  [captions](video/captions.srt).
 - [Frame descriptions and text equivalents](video/alt_text.md), including the
-  reproduction end card.
+  reproduction end card, and the [result segment's tables as text](video/alt_text_results.md).
 - [Media checks](video/media_checklist.md) for the exported clip and the
   result segment.
 
-The December 21 build times the captions. The project lead finishes the transcript against the final cut.
+The December 27 build times the captions and checks the transcript against the cut.
 Use only inputs available by the W12 deadline and record any missing input.
-Recheck the exported clip once its approved evidence segment is in place.
+The approved evidence segment is in place. Recheck the exported clip at the release freeze.
 
 ## Verification before release
 

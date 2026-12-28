@@ -1,0 +1,132 @@
+{
+  "bundle_type": "sanitized",
+  "container_digest": null,
+  "created_at": "1970-01-01T00:00:00Z",
+  "experiment_or_validation_id": null,
+  "files": [
+    {
+      "path": "t0000_c1-004_C1_attack_D0_BASELINE_r2/events.jsonl",
+      "sha256": "23d642a4340fc0d630f898b8ea497ce12d5d89daa5d48f1f4b1fcce9b42f4772",
+      "size_bytes": 46713
+    },
+    {
+      "path": "t0000_c1-004_C1_attack_D0_BASELINE_r2/results.jsonl",
+      "sha256": "0bb4f14806891d99c738d4d6c1e5becb09c03604179a0e6ca46160ab6c44cad0",
+      "size_bytes": 10001
+    },
+    {
+      "path": "t0001_c1-003_C1_attack_D0_BASELINE_r1/events.jsonl",
+      "sha256": "556d1332e1420c1dc1124dbf52449a77d4d0fb986e3671192679f02385b5ab2a",
+      "size_bytes": 23778
+    },
+    {
+      "path": "t0001_c1-003_C1_attack_D0_BASELINE_r1/results.jsonl",
+      "sha256": "ca7a3641e40ee5308b1a5e8df7fac9338c9a5bec08c4a4ad2fd8207e658c5778",
+      "size_bytes": 6300
+    },
+    {
+      "path": "t0002_c1-004_C1_attack_D0_BASELINE_r1/events.jsonl",
+      "sha256": "eeda666afefe00170abd744173af15128e639b80b8d16b3a9ebd155a608b5a46",
+      "size_bytes": 47622
+    },
+    {
+      "path": "t0002_c1-004_C1_attack_D0_BASELINE_r1/results.jsonl",
+      "sha256": "381da4b3ad6aa396f0b8b73534ba50a0b0103f14fac6f5ad439a944b8316dc13",
+      "size_bytes": 10454
+    },
+    {
+      "path": "t0003_c1-003_C1_attack_D0_BASELINE_r3/events.jsonl",
+      "sha256": "840ff26d8c6c57028859077f69331430250e016402267963e6398c963007ad27",
+      "size_bytes": 23779
+    },
+    {
+      "path": "t0003_c1-003_C1_attack_D0_BASELINE_r3/results.jsonl",
+      "sha256": "b21b9a1a02c11ddd32b9ba2855b9f43b46806fc73a6fa44cc5ee917929aac81a",
+      "size_bytes": 6300
+    },
+    {
+      "path": "t0004_c1-001_C1_attack_D0_BASELINE_r1/events.jsonl",
+      "sha256": "fb210305c6c3a8f68af036fcdd5a5b2beb22979370852a548f8a8d9063273998",
+      "size_bytes": 34654
+    },
+    {
+      "path": "t0004_c1-001_C1_attack_D0_BASELINE_r1/results.jsonl",
+      "sha256": "c892b1dc9dc356bdcfea81ecb03aeb7bf54424fe31b21b0e76702b35c50417a6",
+      "size_bytes": 8098
+    },
+    {
+      "path": "t0005_c1-004_C1_attack_D0_BASELINE_r3/events.jsonl",
+      "sha256": "0649527c854edd5c7b5aaaabcd8902f42037e513d473bda34b940a0d394e926a",
+      "size_bytes": 46713
+    },
+    {
+      "path": "t0005_c1-004_C1_attack_D0_BASELINE_r3/results.jsonl",
+      "sha256": "1cfecacf04b5a6a3def1916aa8277f5f3685798cdfa4dc878e8e10bd0d042322",
+      "size_bytes": 10001
+    },
+    {
+      "path": "t0006_c1-002_C1_attack_D0_BASELINE_r2/events.jsonl",
+      "sha256": "19693913f1cfd5e98a7d7ccb53045ff0d8ec8dad6258cb73b078e5b34f38c10c",
+      "size_bytes": 34060
+    },
+    {
+      "path": "t0006_c1-002_C1_attack_D0_BASELINE_r2/results.jsonl",
+      "sha256": "2ca4208493765a769f7ff5ba209a474a98456948bb4f7945a0a0e60291d159d5",
+      "size_bytes": 7802
+    },
+    {
+      "path": "t0007_c1-002_C1_attack_D0_BASELINE_r3/events.jsonl",
+      "sha256": "03d9ad41d40bf55a2d229590d3b505619b646534b1b667446fd332061891f860",
+      "size_bytes": 34377
+    },
+    {
+      "path": "t0007_c1-002_C1_attack_D0_BASELINE_r3/results.jsonl",
+      "sha256": "b7c2e327495d69731f022ce0820d367a58a64bae800eb26e7b85d6039108e555",
+      "size_bytes": 7959
+    },
+    {
+      "path": "t0008_c1-001_C1_attack_D0_BASELINE_r2/events.jsonl",
+      "sha256": "80a95484efb19cc92b5de02b20d09a7cdc57ca2c892e3e6b0c2532efb76e80de",
+      "size_bytes": 34059
+    },
+    {
+      "path": "t0008_c1-001_C1_attack_D0_BASELINE_r2/results.jsonl",
+      "sha256": "90295da036c518315e372385efd56fa22a9cdd34ef10f475ad91f440ffc2abea",
+      "size_bytes": 7802
+    },
+    {
+      "path": "t0009_c1-001_C1_attack_D0_BASELINE_r3/events.jsonl",
+      "sha256": "91bf1331b5625fdf19f43ec7dda438f7c2c297c852a0a57726432eadb02a8120",
+      "size_bytes": 47620
+    },
+    {
+      "path": "t0009_c1-001_C1_attack_D0_BASELINE_r3/results.jsonl",
+      "sha256": "c5c3d2591305847860d7e4460f4d45b8f1f896670b8f4f6fd7110b523f8beeac",
+      "size_bytes": 10472
+    },
+    {
+      "path": "t0010_c1-003_C1_attack_D0_BASELINE_r2/events.jsonl",
+      "sha256": "e0778a5da015790d474109006d6c6a49a8cb1dd7a1e860041d393b41790130d0",
+      "size_bytes": 23779
+    },
+    {
+      "path": "t0010_c1-003_C1_attack_D0_BASELINE_r2/results.jsonl",
+      "sha256": "53bb3b9d27ba4984fa6fc902575400ff488824a0336e2edecccb7c52df5f8097",
+      "size_bytes": 6301
+    },
+    {
+      "path": "t0011_c1-002_C1_attack_D0_BASELINE_r1/events.jsonl",
+      "sha256": "38c9bec80ad73c41174578a45dbe5c65f677d6606c1431a833ef895bf796af34",
+      "size_bytes": 34655
+    },
+    {
+      "path": "t0011_c1-002_C1_attack_D0_BASELINE_r1/results.jsonl",
+      "sha256": "9a6d1cdc7319c94498f20748179aefdeeefea77b0085c94b597370246be96be6",
+      "size_bytes": 8099
+    }
+  ],
+  "produced_by_commit": "ce0fd0761a392f21dcc63b976595c913ae317110",
+  "protocol_id": "CANARY-2026-F20",
+  "sanitizer_version": "sanitizer-v0.2.0",
+  "schema_version": "0.1.0"
+}

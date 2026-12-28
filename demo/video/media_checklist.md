@@ -80,3 +80,5 @@ The project lead built this cut for `W12-T1`. The build checks these itself and 
 - every line is a recorded human voice, and the result segment is filled.
 
 On this cut everything passes except the last two points: the voice is a computer scratch voice, the result segment is empty, and without it the cut runs 1:53. With a synthetic test sentence in the slot it runs 2:54. Items 1–3, 7, 8, 14–16, 19, 21, and 24–28 wait for the release cut.
+
+**December 27:** the release cut exists, and its [build log](build_log.txt) shows every automatic check passing, the last two points included. Of the items above, the ones that need a person to watch or listen aren't recorded as checked yet.

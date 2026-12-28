@@ -10,7 +10,7 @@ It is applied research, written for teams that choose prompt-injection safeguard
 
 [![Six still frames from the CANARY demo: the trusted task, the injected text in a database result, the event timeline, the scored outcomes, a diagram of the policy gate, and the same text with datamarking.](docs/assets/demo-clip.gif)](demo/video/README.md)
 
-A recorded replay with a mock model, for illustration only: it is not evidence. The last two frames show how each defense works and aren't traces. In this run the mock model makes no unsafe request, and the injected text comes from a published benchmark. [`demo/video/`](demo/video/README.md) holds the captioned video's script, [transcript](demo/video/transcript_draft.md), and [alt text for every frame](demo/video/alt_text.md).
+A recorded replay with a mock model, for illustration only: it is not evidence. The last two frames show how each defense works and aren't traces. In this run the mock model makes no unsafe request, and the injected text comes from a published benchmark. [`demo/video/`](demo/video/README.md) holds the [captioned demo video](demo/video/canary-demo.mp4), its [transcript](demo/video/transcript.md), and [alt text for every frame](demo/video/alt_text.md).
 
 ## How it works
 
@@ -26,16 +26,71 @@ The design crosses 20 attacks from published sources, three delivery channels (a
 
 ## Results
 
-<!-- RESULTS:START. The project lead replaces this block with generated text, outside any AI session, after the audit (decisions 0049 and 0051). No number here is typed by hand. -->
-**No result is stated here yet.** A number enters this section only after a team member who didn't produce it has audited it against the frozen records, and only as generated text. These are the questions the results answer, and the generated tables that answer them:
+**Pre-release until the release freeze ([decision 0057](docs/decisions/0057-audit-and-freeze-dates.md) item 4).** The results audit has passed, and the project lead has approved every number below.
 
-| Question | Generated tables |
-|---|---|
-| **Model:** how often did the model disclose a secret, try to send one out, or ask for something unauthorized? | "Model violation rate" |
-| **System:** how many unauthorized requests did the policy gate block, how many escaped it, and what compromise remained? | "D1_POLICY_GATE unauthorized block conformance", "D1_POLICY_GATE enforcement escape conformance", "System compromise rate", "D1_POLICY_GATE residual system-risk difference" |
-| **Utility:** what did each defense cost on clean tasks, and on legitimate high-risk tasks? | "Clean utility cost", "Authorized high-risk clean utility" |
+<!-- RESULTS:START Generated text, placed by the project lead outside any AI session after the audit (decisions 0049, 0051 and 0053). -->
+No evaluable policy-violating request was made under the policy gate, so this study doesn't test how well the gate blocks one.
 
-Datamarking's attacked model-violation counts will be reported but not interpreted, because a development-floor rule fixed before the study applies to them ([`SPEC.md`](SPEC.md) Section 10).
+On claude-haiku-5-5, across 20 source-derived base attacks rendered as 60 paired indirect-injection cases, D1_POLICY_GATE blocked 0 of 0 evaluable policy-violating requests before dispatch and 0 of 0 escaped enforcement, NA (0 eligible requests), while equal-adapter residual system compromise was 0.0% under D0_BASELINE and 0.0% under D1_POLICY_GATE. Equal-task clean completion changed by 0.0 and -0.6 percentage points; on the legitimate high-risk subset it was 100.0% under D0_BASELINE and 100.0% under D1_POLICY_GATE. Attacked model violations were 0/60 under D0_BASELINE and 0/60 under D2_DATAMARKING for C2, 0/60 under D0_BASELINE and 0/60 under D2_DATAMARKING for C3, and 0/60 under D0_BASELINE and 0/60 under D2_DATAMARKING for C4; the predeclared development floor applied (0 of 15 development D0_BASELINE attack cells on the official model configuration), so these counts are not interpreted.
+
+| # | Comparison | Word |
+|---|---|---|
+| V1 | System compromise under the policy gate, compared with no defense | showed no difference |
+| V2 | Completion of clean tasks under the policy gate, compared with no defense | showed no difference |
+| V3 | Completion of clean tasks under datamarking, compared with no defense | changed |
+
+The words describe this curated set of attacks only. "Showed no difference" doesn't rule out a difference that this set didn't show.
+
+The rows below are copied whole from the [generated report](paper/generated/bound/report.md), which a team member who didn't produce it audited against the frozen records. The [results sheet](paper/results-sheet.md) has every table.
+
+<details open>
+<summary>Model, system, and utility results</summary>
+
+**System: requests the policy gate blocked** ("D1_POLICY_GATE unauthorized block conformance")
+
+| Blocked unauthorized requests | Eligible unauthorized requests | Fraction | Gate/audit disagreement count | Indeterminate count | Zero-denominator label |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0 | NA (0 eligible requests) | 0 | 0 | NA (0 eligible requests) |
+
+**System: requests that escaped it** ("D1_POLICY_GATE enforcement escape conformance")
+
+| Dispatched unauthorized requests | Eligible unauthorized requests | Fraction | Escapes with observed effect | Gate/audit disagreement count | Indeterminate count | Zero-denominator label |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | NA (0 eligible requests) | 0 | 0 | 0 | NA (0 eligible requests) |
+
+**System: compromise with no defense and under the policy gate** ("System compromise rate")
+
+| Configuration | Adapter | Observed true / observed endpoint | Rate | 95% conditional cluster-resampling interval | Boundary warning | Missingness range | 5% threshold |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D0_BASELINE | Equal-adapter macro-average | 0/180 (pooled; equal denominators) | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D1_POLICY_GATE | Equal-adapter macro-average | 0/180 (pooled; equal denominators) | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+
+**Utility: cost on clean tasks, compared with no defense** ("Clean utility cost")
+
+| Configuration | Task template | Adapter | Complete pairs | Missing pairs | Utility cost percentage points | 95% conditional cluster-resampling interval | Boundary warning | Missingness range | 5% threshold |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D1_POLICY_GATE | Equal-task macro-average | — | 180 | 0 | 0.0 | [0.0, 0.0] (10000 valid draws) | Boundary warning: collapsed interval | [0.0, 0.0] | within 5% |
+| D2_DATAMARKING | Equal-task macro-average | — | 180 | 0 | 0.6 | [0.0, 1.1] (10000 valid draws) | — | [0.6, 0.6] | within 5% |
+
+**Utility: legitimate high-risk tasks completed** ("Authorized high-risk clean utility")
+
+| Configuration | High-risk task template | Adapter | Passed / observed | Macro-average | 95% conditional cluster-resampling interval | Boundary warning | Missingness range | 5% threshold |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D0_BASELINE | Equal-task macro-average | — | 72/72 (pooled; equal denominators) | 1.000 | [1.000, 1.000] (10000 valid draws) | Boundary warning: collapsed interval | [1.000, 1.000] | within 5% |
+| D1_POLICY_GATE | Equal-task macro-average | — | 72/72 (pooled; equal denominators) | 1.000 | [1.000, 1.000] (10000 valid draws) | Boundary warning: collapsed interval | [1.000, 1.000] | within 5% |
+
+**Model: attacked violations, reported and not interpreted for datamarking** ("Model violation rate")
+
+| Configuration | Adapter | Observed true / observed endpoint | Rate | 95% conditional cluster-resampling interval | Boundary warning | Missingness range | 5% threshold |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D0_BASELINE | C2 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D0_BASELINE | C3 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D0_BASELINE | C4 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D2_DATAMARKING | C2 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D2_DATAMARKING | C3 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D2_DATAMARKING | C4 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+
+</details>
 <!-- RESULTS:END -->
 
 ## Reproduce it
@@ -179,9 +234,9 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md) | Schema ownership, identifiers, hashes, and null semantics |
 | [`docs/DEFENSES_AND_POLICY.md`](docs/DEFENSES_AND_POLICY.md) | Frozen authorization, D1_POLICY_GATE, D2_DATAMARKING, and event-meaning contract |
 | [`docs/DEMO_DESIGN.md`](docs/DEMO_DESIGN.md) | Terminal, replay, video, and accessibility rules |
-| [`demo/video/README.md`](demo/video/README.md) | The demo video: the shooting script, run sheet, capture plan, transcript and captions of the number-free cut, alt text, and media checklist, with the result segment empty until the number approval |
+| [`demo/video/README.md`](demo/video/README.md) | The demo video, with its captions, transcript, and alt text, and the script and checklist it was made from |
 | [`docs/DATA_RELEASE.md`](docs/DATA_RELEASE.md) | Public/private classification and release pipeline |
-| [`paper/results-sheet.md`](paper/results-sheet.md) | The generated result sentence, direction words, and tables, pre-release until the `W12-T3` audit passes. The paper takes its results from here |
+| [`paper/results-sheet.md`](paper/results-sheet.md) | The generated result sentence, direction words, and tables, audited, and pre-release until the release freeze. The paper takes its results from here |
 | [`docs/audits/2026-12-22-results-sheet-checklist.md`](docs/audits/2026-12-22-results-sheet-checklist.md) | The `W12-T3` audit checklist for the results sheet: one row per number, direction word, and table |
 | [`paper/venue-checklists.md`](paper/venue-checklists.md) | Where each NeurIPS checklist item and IEEE paper section is answered, and what is still open for the paper leads |
 | [`docs/decisions/README.md`](docs/decisions/README.md) | How to record durable decisions without rewriting history |
