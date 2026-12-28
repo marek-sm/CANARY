@@ -1,0 +1,15 @@
+canary-demo built 2026-12-27 22:55 from commit b6c0df0a747ff9a4015a2ab4ff61b2f1e87a0eb3
+length 2:45.0 (voice tempo x1.000)
+replay output identical to demo/video/capture/replay_w7-t5.txt
+PASS  length is 2:00-3:00
+PASS  captions equal the spoken text
+PASS  captions fit (2 lines, 43 characters)
+PASS  captions stay up at least 0.8 s
+PASS  captions don't overlap
+PASS  contrast is 7:1 or more
+PASS  no barred word is spoken
+PASS  every line is a recorded voice
+PASS  the result segment is filled
+PASS  result tables are legible (24 px or more)
+9bc50344ab286f2bfaf1c1b4571036eeb5e1a385f932aaeb9afce2a4d8003926  canary-demo.mp4
+6d5e1aa7f5f7ad006902d31aebf2865f4470236f4e7e1bd1e4cd02b8a195cca7  canary-demo.srt
