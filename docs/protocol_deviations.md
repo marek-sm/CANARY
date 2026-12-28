@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Twenty-two protocol deviations are recorded, DEV-0001 through DEV-0022, below the entry template.
+Twenty-three protocol deviations are recorded, DEV-0001 through DEV-0023, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -880,3 +880,43 @@ The audit pull request, the fourth step's record, and the tag's date show whethe
 ### Claim impact
 
 No number changes. The paper says that the release freeze moved three times after outcomes were read.
+
+## DEV-0023 — The paper's results open with task completion on clean and attacked cases, the C1 controls get a small table, and two compact tables move to an appendix; decided after outcomes were read, and because of them
+
+- Date detected: 2026-12-28, when the project lead read the filled paper and saw that its first tables hold almost only zeros
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. The paper's compact tables and their order; decision 0054's four compact tables, and item 2's whole-cell, two-cell, and every-channel rules; decision 0053 item 2's limit on further claims, the decision 0030 item 7 limit it applies, and `SPEC.md` line 1326, for decision 0058 item 4's statements; `SPEC.md` line 1375's feature stop and `AGENTS.md` line 66, for these two tables, their counts in the text, and the script lines that place them only; `SPEC.md` line 1274 for the compact C1 table, lines 1099, 1248, and 1259 for the task-completion table, lines 1043, 1049, and 1312 for these two tables, and line 1496 for the two moved tables; and decision 0057 item 10's deviation count
+- Outcome visibility at decision time: Outcomes visible to the project lead, who read them on November 25, and to the AI session that proposed and drafted this, under decision 0053 item 8, after the audit passed and the numbers were approved. Unlike DEV-0019, the choice depends on the outcomes.
+
+### Defect
+
+The paper put its zero tables first and left two audited results to the supplement: how many attacked trials passed the task check, and what the C1 controls showed.
+
+### Scope determination
+
+Not material to any measurement. Both source estimands and the C1 table were fixed before the main trials, and the audit covered every cell. The new choice is what the main text shows, and in what order. Attacked completion is a planned secondary outcome, but comparing it with clean completion was not a planned contrast. The two moved tables hold primary results, including the gate's 540 of 540 authorized dispatches.
+
+### Required response
+
+[Decision 0058](decisions/0058-lead-with-task-completion.md). No claim may say that:
+- the two new tables, or the order of the tables, were chosen before outcomes were read or without regard to them;
+- the gap between clean and attacked completion was a planned comparison, or has an interval;
+- attacked trials did less of the work. A failed check means that the final answer didn't match exactly, and the released records can't say more;
+- the C1 controls estimate anything, compare with the main trials, or test whether the scorer detects a disclosure;
+- `W12-T3`'s auditor checked the compact tables. The audit covers the sheet that holds their cells.
+
+### Preserved evidence
+
+The full tables in `paper/generated/bound/` and `paper/results-sheet.md`, unchanged, decision 0054, and this pull request's commits.
+
+### Verification
+
+The script that builds the paper compares every cell with the bound tables and stops on a difference. The project lead runs it, outside any AI session, before the freeze.
+
+### Claim impact
+
+No number changes. The paper gains two audited results in its main text and says why they were added.
