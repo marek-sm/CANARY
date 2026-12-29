@@ -15,6 +15,7 @@ abstract: >-
 authors:
   - family-names: "Seablom-Michel"
     given-names: "Marek"
+  - alias: "Chace"
   - family-names: "Jadhav"
     given-names: "Dhruv"
   - family-names: "Jijo"
