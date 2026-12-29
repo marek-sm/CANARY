@@ -299,6 +299,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/decisions/0056-credit-in-the-paper.md`](docs/decisions/0056-credit-in-the-paper.md) | The paper credits sixteen related works for what each did, leaves out the separate Canary repository, and rewords the gap sentence to match (DEV-0021) |
 | [`docs/decisions/0057-audit-and-freeze-dates.md`](docs/decisions/0057-audit-and-freeze-dates.md) | The missed audit is due December 29, a fourth Gate 5 step and the release freeze run by noon December 30, and the charts follow that day (DEV-0022) |
 | [`docs/decisions/0058-lead-with-task-completion.md`](docs/decisions/0058-lead-with-task-completion.md) | The paper's results open with task completion on clean and attacked cases, the C1 controls get a small table, and two compact tables move to an appendix (DEV-0023) |
+| [`docs/decisions/0059-plain-abstract.md`](docs/decisions/0059-plain-abstract.md) | The paper's abstract is written in plain words, and the generated result sentence moves, unchanged, to the start of its results (DEV-0024) |
 | [`docs/W6_T2_HANDOFF.md`](docs/W6_T2_HANDOFF.md) | The five development bases, C1/demo source records, candidate intake, and how to check them |
 | [`docs/W7_T2_HANDOFF.md`](docs/W7_T2_HANDOFF.md) | The W7-T2 evaluation intake: every considered candidate, its source and status, and the selection script |
 | [`docs/W7_T5_HANDOFF.md`](docs/W7_T5_HANDOFF.md) | Replay fallback, excluded demo staging, operator evidence, and paper-lead notes |
