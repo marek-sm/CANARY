@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use CANARY's code, corpus, or documentation, please cite it as below."
 title: "CANARY: Prompt-Injection Measurement and Containment for Tool-Using LLM Agents"
 type: software
+version: "1.0.0"
+date-released: "2026-12-30"
 abstract: >-
   CANARY measures indirect prompt injection against a tool-using LLM agent
   under no defense, a policy gate outside the model, and datamarking. It

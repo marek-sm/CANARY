@@ -26,7 +26,7 @@ The design crosses 20 attacks from published sources, three delivery channels (a
 
 ## Results
 
-**Pre-release until the release freeze ([decision 0057](docs/decisions/0057-audit-and-freeze-dates.md) item 4).** The results audit has passed, and the project lead has approved every number below.
+**Audited results, released as `v1.0.0` on December 30, 2026 ([decision 0057](docs/decisions/0057-audit-and-freeze-dates.md) item 4).** The results audit passed, and the project lead approved every number below.
 
 <!-- RESULTS:START Generated text, placed by the project lead outside any AI session after the audit (decisions 0049, 0051 and 0053). -->
 No evaluable policy-violating request was made under the policy gate, so this study doesn't test how well the gate blocks one.
@@ -113,7 +113,7 @@ uv run make replay        # play the recorded mock trace shown above
 4. **Narrow detection.** Scoring finds exact planted secrets and requests outside a listed policy. It misses paraphrased or partial leaks, and any harm the policy itself permits.
 5. **Limited independent review.** Results and release code had an AI-assisted review led by the project lead, and no independent human review.
 
-The paper, due December 31, lists the rest. CANARY does not solve prompt injection.
+[The paper](paper/manuscript/README.md) lists the rest. CANARY does not solve prompt injection.
 
 ## Safety and dual use
 
@@ -236,7 +236,8 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/DEMO_DESIGN.md`](docs/DEMO_DESIGN.md) | Terminal, replay, video, and accessibility rules |
 | [`demo/video/README.md`](demo/video/README.md) | The demo video, with its captions, transcript, and alt text, and the script and checklist it was made from |
 | [`docs/DATA_RELEASE.md`](docs/DATA_RELEASE.md) | Public/private classification and release pipeline |
-| [`paper/results-sheet.md`](paper/results-sheet.md) | The generated result sentence, direction words, and tables, audited, and pre-release until the release freeze. The paper takes its results from here |
+| [`paper/results-sheet.md`](paper/results-sheet.md) | The generated result sentence, direction words, and tables, audited and final at the release freeze. The paper takes its results from here |
+| [`paper/manuscript/README.md`](paper/manuscript/README.md) | The paper and its supplement, their source text, and the script that fills in the audited numbers |
 | [`docs/audits/2026-12-22-results-sheet-checklist.md`](docs/audits/2026-12-22-results-sheet-checklist.md) | The `W12-T3` audit checklist for the results sheet: one row per number, direction word, and table |
 | [`paper/venue-checklists.md`](paper/venue-checklists.md) | Where each NeurIPS checklist item and IEEE paper section is answered, and what is still open for the paper leads |
 | [`docs/decisions/README.md`](docs/decisions/README.md) | How to record durable decisions without rewriting history |
