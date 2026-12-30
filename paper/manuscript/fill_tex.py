@@ -1,9 +1,9 @@
-"""Put the generated tables, the pinned result sentence, and the direction words into canary.tex and supplement.tex, and build both PDFs.
+"""Put the generated tables, the pinned result sentence, and the direction words into canary.tex and supplement.tex, and check both PDFs.
 README.md in paper/manuscript/ says what it needs and how to run it. The project lead runs the --final check outside any AI session.
-It reads the audited results sheet, the bound tables, and protocol/active.json in the CANARY checkout, stops if the sheet differs from the tables, and writes out/canary.pdf (the paper) and out/supplement.pdf (every full table).
+It reads the audited results sheet, the bound tables, and protocol/active.json in the CANARY checkout, stops if the sheet differs from the tables, and writes the filled .tex files. It starts no other program: you run Tectonic on them, and a second run with --check checks the pages and writes out/canary.pdf (the paper) and out/supplement.pdf (every full table).
 The paper's six compact tables are whole cells picked from the same full tables; nothing is calculated.
 It never changes canary.tex or supplement.tex and never touches your prose. It prints names and checks, never a value."""
-import argparse, json, re, shutil, subprocess, sys, tempfile
+import argparse, json, re, shutil, sys, tempfile
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
@@ -239,7 +239,7 @@ def expected(row, est, h, good_low):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--repo", type=Path, default=H.parents[1] if (H.parents[1] / "protocol/active.json").exists() else Path.home() / "Projects/CANARY"); ap.add_argument("--bound", type=Path); ap.add_argument("--active", type=Path)
-    ap.add_argument("--tex", type=Path, default=H / "canary.tex"); ap.add_argument("--supplement", type=Path, default=H / "supplement.tex"); ap.add_argument("--out", type=Path, default=H / "out"); ap.add_argument("--sheet", type=Path); ap.add_argument("--final", action="store_true", help="also refuse while a yellow TODO box is left")
+    ap.add_argument("--tex", type=Path, default=H / "canary.tex"); ap.add_argument("--supplement", type=Path, default=H / "supplement.tex"); ap.add_argument("--out", type=Path, default=H / "out"); ap.add_argument("--sheet", type=Path); ap.add_argument("--check", action="store_true", help="after Tectonic: check the pages it built and write canary.pdf and supplement.pdf"); ap.add_argument("--final", action="store_true", help="also refuse while a yellow TODO box is left")
     a = ap.parse_args(); bound = a.bound or a.repo / "paper/generated/bound"; active = a.active or a.repo / "protocol/active.json"
     for f in (bound / "report.md", bound / "lead_outputs.md", active):
         if not f.exists(): stop(f"{f.name} isn't there")
@@ -321,7 +321,11 @@ def main():
         todo = len(re.findall(r"\\TODO\b", live))
         if a.final and todo: stop(f"{todo} TODO boxes are left in {fn}")
         if a.final and paper and set(used) != set(KEYS): stop("canary.tex doesn't use all three direction words")
-        pdf_path = a.out / f"{stem}.pdf"; pdf_path.unlink(missing_ok=True); final = a.out / f"{stem}-filled.tex"; final.write_text(pre + r"\begin{document}" + out, encoding="utf-8")
+        pdf_path = a.out / f"{stem}.pdf"; pdf_path.unlink(missing_ok=True); final = a.out / f"{stem}-filled.tex"; built = a.out / f"{stem}-filled.pdf"; filled = pre + r"\begin{document}" + out
+        if a.check:
+            if not final.exists() or final.read_text(encoding="utf-8") != filled: stop(f"{fn} or a table changed since the last run. Run this script without --check, then Tectonic, then --check")
+            if not built.exists() or built.stat().st_mtime < final.stat().st_mtime: stop(f"{built.name} is missing or old. Run Tectonic on {final}, then --check")
+        else: built.unlink(missing_ok=True); final.write_text(filled, encoding="utf-8")
         # check 1: every header and cell, read back out of the finished file, equals the source cell
         done = final.read_text(encoding="utf-8"); count = 0
         for (f, t), (_, hd, rows) in seen.items():
@@ -340,10 +344,9 @@ def main():
                     if r[len(labels):] != [pick(T2, *w)[0] for w in wants]: stop(f"the compact table {n} has a cell that differs from its source")
                     count += len(wants)
         if paper and (unesc(esc(head)) != head or esc(head) not in done): stop("the result sentence differs from the generated one")
-        (a.out / "nips_2017.sty").write_bytes((H / "nips_2017.sty").read_bytes())
-        r = subprocess.run([str(H / "bin/tectonic") if (H / "bin/tectonic").exists() else shutil.which("tectonic") or stop("tectonic isn't installed"), "-o", str(a.out), str(final)], capture_output=True, text=True)
-        if r.returncode: stop(f"LaTeX didn't build {fn}. Line numbers in out/{stem}-filled.tex: " + (", ".join(sorted(set(re.findall(r"error: [^:\s]+:(\d+)", r.stderr)))) or "none given") + ". The first cause is usually a bare & % # _ in new prose")
-        wide = [float(x) for x in re.findall(r"Overfull \\hbox \(([\d.]+)pt too wide\)", r.stderr)]; (a.out / f"{stem}-filled.pdf").replace(pdf_path)
+        if not a.check:
+            (a.out / "nips_2017.sty").write_bytes((H / "nips_2017.sty").read_bytes()); print(f"Filled {fn}: {count} cells, each equal to its source and the results sheet; {todo} TODO boxes left"); return
+        shutil.copyfile(built, pdf_path)
         # check 2: every number in the tables and the sentence is printed on the pages at least as often as in the source
         pdf = pdfium.PdfDocument(pdf_path); pages = [p.get_textpage().get_text_range() for p in pdf]; got = Counter(num.findall(norm("\n".join(pages)))); pdf.close()
         src = Counter(x for _, hd, rows in seen.values() for r in rows for c in r for x in num.findall(norm(c))) + Counter(x for ps in tiny.values() for _, rows in ps for r in rows for c in r for x in num.findall(norm(c))) + (Counter(num.findall(norm(head))) if paper else Counter()) + Counter(x for k in asked for x in num.findall(said[k]))
@@ -355,7 +358,7 @@ def main():
             if typed: print("Typed numbers in Results or Conclusions? Check canary.tex lines " + ", ".join(map(str, typed)))
         refs = next((i for i, t in enumerate(pages, 1) if re.search(r"(?m)^References\s*$", t)), None)
         print(f"PASS {fn}: {len(seen)} full and {len(tiny)} compact tables, {count} cells, each equal to its source and the results sheet" + (f"; the result sentence is word for word; direction words used: {', '.join(sorted(set(used))) or 'none'}" if paper else ""))
-        print(f"  {len(pages)} pages" + (f", references start on page {refs}" if refs else "") + f"; {todo} TODO boxes left; widest overflow {max(wide, default=0):.0f} pt")
+        print(f"  {len(pages)} pages" + (f", references start on page {refs}" if refs else "") + f"; {todo} TODO boxes left")
     if not a.supplement.exists(): stop("supplement.tex isn't there")
-    build(a.tex, "canary", True); build(a.supplement, "supplement", False); print(f"Read them: open {a.out / 'canary.pdf'} {a.out / 'supplement.pdf'}")
+    build(a.tex, "canary", True); build(a.supplement, "supplement", False); print(f"Read them: open {a.out / 'canary.pdf'} {a.out / 'supplement.pdf'}" if a.check else f"Next, build both with Tectonic, then run this again with --check:\n  tectonic -o '{a.out}' '{a.out / 'canary-filled.tex'}'\n  tectonic -o '{a.out}' '{a.out / 'supplement-filled.tex'}'")
 main()
