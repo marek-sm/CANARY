@@ -53,10 +53,12 @@ files. Two records explicitly show a pending or incomplete contributor
 review. `CITATION.cff` was absent, so matching the final credits to it remains
 open. Check the evidence again on the actual release candidate.
 
-`CITATION.cff` was added on December 27 (decision 0057 item 4). It lists the
-four contributors the README's contribution table names: `marek-sm`,
-`Dhruv235`, `j0hanj`, and `milesshoe`, each in their consented form.
-`milesshoe`'s final review covers the record through #49; their review of the
-later additions is still pending. When
-another record gains its contributor's consented credit and final review, add
-that contributor to both in the same pull request.
+`CITATION.cff` was added on December 27 (decision 0057 item 4). The
+[frozen record](https://github.com/marek-sm/CANARY/blob/v1.0.0/docs/contributions/milesshoe.md)
+used `milesshoe` and covered review through #49. The
+[updated record](milesshoe.md#final-review) confirms the full review and
+Miles Schulist's preferred credit. This follow-up does not change the tag
+or the evidence available at the freeze.
+
+When a contributor confirms or changes their public credit, update their
+record, the README contribution table, and `CITATION.cff` together.

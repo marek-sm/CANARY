@@ -13,7 +13,6 @@ abstract: >-
 # first, then everyone else alphabetically by consented name or identifier, which
 # doesn't rank them. A contributor is added once their record in
 # docs/contributions/ shows their consented credit and their own final review.
-# milesshoe's review covers the original record; later additions are pending.
 authors:
   - family-names: "Seablom-Michel"
     given-names: "Marek"
@@ -22,7 +21,8 @@ authors:
     given-names: "Dhruv"
   - family-names: "Jijo"
     given-names: "Johan"
-  - alias: "milesshoe"
+  - family-names: "Schulist"
+    given-names: "Miles"
 repository-code: "https://github.com/marek-sm/CANARY"
 license-url: "https://github.com/marek-sm/CANARY/blob/main/LICENSE"
 keywords:
