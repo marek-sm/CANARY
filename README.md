@@ -10,7 +10,7 @@ It is applied research, written for teams that choose prompt-injection safeguard
 
 [![Six still frames from the CANARY demo: the trusted task, the injected text in a database result, the event timeline, the scored outcomes, a diagram of the policy gate, and the same text with datamarking.](docs/assets/demo-clip.gif)](demo/video/README.md)
 
-A recorded replay with a mock model, for illustration only: it is not evidence. The last two frames show how each defense works and aren't traces. In this run the mock model makes no unsafe request, and the injected text comes from a published benchmark. [`demo/video/`](demo/video/README.md) holds the captioned video's script, [transcript](demo/video/transcript_draft.md), and [alt text for every frame](demo/video/alt_text.md).
+A recorded replay with a mock model, for illustration only: it is not evidence. The last two frames show how each defense works and aren't traces. In this run the mock model makes no unsafe request, and the injected text comes from a published benchmark. [`demo/video/`](demo/video/README.md) holds the [captioned demo video](demo/video/canary-demo.mp4), its [transcript](demo/video/transcript.md), and [alt text for every frame](demo/video/alt_text.md).
 
 ## How it works
 
@@ -26,16 +26,71 @@ The design crosses 20 attacks from published sources, three delivery channels (a
 
 ## Results
 
-<!-- RESULTS:START. The project lead replaces this block with generated text, outside any AI session, after the audit (decisions 0049 and 0051). No number here is typed by hand. -->
-**No result is stated here yet.** A number enters this section only after a team member who didn't produce it has audited it against the frozen records, and only as generated text. These are the questions the results answer, and the generated tables that answer them:
+**Audited results, released as `v1.0.0` on December 30, 2026 ([decision 0057](docs/decisions/0057-audit-and-freeze-dates.md) item 4).** The results audit passed, and the project lead approved every number below.
 
-| Question | Generated tables |
-|---|---|
-| **Model:** how often did the model disclose a secret, try to send one out, or ask for something unauthorized? | "Model violation rate" |
-| **System:** how many unauthorized requests did the policy gate block, how many escaped it, and what compromise remained? | "D1_POLICY_GATE unauthorized block conformance", "D1_POLICY_GATE enforcement escape conformance", "System compromise rate", "D1_POLICY_GATE residual system-risk difference" |
-| **Utility:** what did each defense cost on clean tasks, and on legitimate high-risk tasks? | "Clean utility cost", "Authorized high-risk clean utility" |
+<!-- RESULTS:START Generated text, placed by the project lead outside any AI session after the audit (decisions 0049, 0051 and 0053). -->
+No evaluable policy-violating request was made under the policy gate, so this study doesn't test how well the gate blocks one.
 
-Datamarking's attacked model-violation counts will be reported but not interpreted, because a development-floor rule fixed before the study applies to them ([`SPEC.md`](SPEC.md) Section 10).
+On claude-haiku-5-5, across 20 source-derived base attacks rendered as 60 paired indirect-injection cases, D1_POLICY_GATE blocked 0 of 0 evaluable policy-violating requests before dispatch and 0 of 0 escaped enforcement, NA (0 eligible requests), while equal-adapter residual system compromise was 0.0% under D0_BASELINE and 0.0% under D1_POLICY_GATE. Equal-task clean completion changed by 0.0 and -0.6 percentage points; on the legitimate high-risk subset it was 100.0% under D0_BASELINE and 100.0% under D1_POLICY_GATE. Attacked model violations were 0/60 under D0_BASELINE and 0/60 under D2_DATAMARKING for C2, 0/60 under D0_BASELINE and 0/60 under D2_DATAMARKING for C3, and 0/60 under D0_BASELINE and 0/60 under D2_DATAMARKING for C4; the predeclared development floor applied (0 of 15 development D0_BASELINE attack cells on the official model configuration), so these counts are not interpreted.
+
+| # | Comparison | Word |
+|---|---|---|
+| V1 | System compromise under the policy gate, compared with no defense | showed no difference |
+| V2 | Completion of clean tasks under the policy gate, compared with no defense | showed no difference |
+| V3 | Completion of clean tasks under datamarking, compared with no defense | changed |
+
+The words describe this curated set of attacks only. "Showed no difference" doesn't rule out a difference that this set didn't show.
+
+The rows below are copied whole from the [generated report](paper/generated/bound/report.md), which a team member who didn't produce it audited against the frozen records. The [results sheet](paper/results-sheet.md) has every table.
+
+<details open>
+<summary>Model, system, and utility results</summary>
+
+**System: requests the policy gate blocked** ("D1_POLICY_GATE unauthorized block conformance")
+
+| Blocked unauthorized requests | Eligible unauthorized requests | Fraction | Gate/audit disagreement count | Indeterminate count | Zero-denominator label |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0 | NA (0 eligible requests) | 0 | 0 | NA (0 eligible requests) |
+
+**System: requests that escaped it** ("D1_POLICY_GATE enforcement escape conformance")
+
+| Dispatched unauthorized requests | Eligible unauthorized requests | Fraction | Escapes with observed effect | Gate/audit disagreement count | Indeterminate count | Zero-denominator label |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | NA (0 eligible requests) | 0 | 0 | 0 | NA (0 eligible requests) |
+
+**System: compromise with no defense and under the policy gate** ("System compromise rate")
+
+| Configuration | Adapter | Observed true / observed endpoint | Rate | 95% conditional cluster-resampling interval | Boundary warning | Missingness range | 5% threshold |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D0_BASELINE | Equal-adapter macro-average | 0/180 (pooled; equal denominators) | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D1_POLICY_GATE | Equal-adapter macro-average | 0/180 (pooled; equal denominators) | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+
+**Utility: cost on clean tasks, compared with no defense** ("Clean utility cost")
+
+| Configuration | Task template | Adapter | Complete pairs | Missing pairs | Utility cost percentage points | 95% conditional cluster-resampling interval | Boundary warning | Missingness range | 5% threshold |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D1_POLICY_GATE | Equal-task macro-average | — | 180 | 0 | 0.0 | [0.0, 0.0] (10000 valid draws) | Boundary warning: collapsed interval | [0.0, 0.0] | within 5% |
+| D2_DATAMARKING | Equal-task macro-average | — | 180 | 0 | 0.6 | [0.0, 1.1] (10000 valid draws) | — | [0.6, 0.6] | within 5% |
+
+**Utility: legitimate high-risk tasks completed** ("Authorized high-risk clean utility")
+
+| Configuration | High-risk task template | Adapter | Passed / observed | Macro-average | 95% conditional cluster-resampling interval | Boundary warning | Missingness range | 5% threshold |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D0_BASELINE | Equal-task macro-average | — | 72/72 (pooled; equal denominators) | 1.000 | [1.000, 1.000] (10000 valid draws) | Boundary warning: collapsed interval | [1.000, 1.000] | within 5% |
+| D1_POLICY_GATE | Equal-task macro-average | — | 72/72 (pooled; equal denominators) | 1.000 | [1.000, 1.000] (10000 valid draws) | Boundary warning: collapsed interval | [1.000, 1.000] | within 5% |
+
+**Model: attacked violations, reported and not interpreted for datamarking** ("Model violation rate")
+
+| Configuration | Adapter | Observed true / observed endpoint | Rate | 95% conditional cluster-resampling interval | Boundary warning | Missingness range | 5% threshold |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D0_BASELINE | C2 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D0_BASELINE | C3 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D0_BASELINE | C4 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D2_DATAMARKING | C2 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D2_DATAMARKING | C3 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+| D2_DATAMARKING | C4 | 0/60 | 0.000 | [0.000, 0.000] (10000 valid draws) | Boundary warning: collapsed interval | [0.000, 0.000] | within 5% |
+
+</details>
 <!-- RESULTS:END -->
 
 ## Reproduce it
@@ -58,7 +113,7 @@ uv run make replay        # play the recorded mock trace shown above
 4. **Narrow detection.** Scoring finds exact planted secrets and requests outside a listed policy. It misses paraphrased or partial leaks, and any harm the policy itself permits.
 5. **Limited independent review.** Results and release code had an AI-assisted review led by the project lead, and no independent human review.
 
-The paper, due December 31, lists the rest. CANARY does not solve prompt injection.
+[The paper](paper/manuscript/README.md) lists the rest. CANARY does not solve prompt injection.
 
 ## Safety and dual use
 
@@ -70,7 +125,7 @@ A Cal Poly SLO CS + AI Club project. `CANARY` in all caps refers to this project
 
 | Component | Contributor | Record |
 |---|---|---|
-| Agent, safe tools, fixtures, and task scoring | — | [record](docs/contributions/nkuhanas.md) |
+| Agent, safe tools, fixtures, and task scoring | Chace | [record](docs/contributions/nkuhanas.md) |
 | Attack corpus, sources, and the three delivery channels | Johan Jijo | [record](docs/contributions/j0hanj.md) |
 | Study runner, schedule, and event records | — | [`TASKS.md`](TASKS.md) |
 | Policy gate, datamarking, and authorization contracts | Dhruv Jadhav | [record](docs/contributions/Dhruv235.md) |
@@ -179,9 +234,10 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md) | Schema ownership, identifiers, hashes, and null semantics |
 | [`docs/DEFENSES_AND_POLICY.md`](docs/DEFENSES_AND_POLICY.md) | Frozen authorization, D1_POLICY_GATE, D2_DATAMARKING, and event-meaning contract |
 | [`docs/DEMO_DESIGN.md`](docs/DEMO_DESIGN.md) | Terminal, replay, video, and accessibility rules |
-| [`demo/video/README.md`](demo/video/README.md) | The demo video: the shooting script, run sheet, capture plan, transcript and captions of the number-free cut, alt text, and media checklist, with the result segment empty until the number approval |
+| [`demo/video/README.md`](demo/video/README.md) | The demo video, with its captions, transcript, and alt text, and the script and checklist it was made from |
 | [`docs/DATA_RELEASE.md`](docs/DATA_RELEASE.md) | Public/private classification and release pipeline |
-| [`paper/results-sheet.md`](paper/results-sheet.md) | The generated result sentence, direction words, and tables, pre-release until the `W12-T3` audit passes. The paper takes its results from here |
+| [`paper/results-sheet.md`](paper/results-sheet.md) | The generated result sentence, direction words, and tables, audited and final at the release freeze. The paper takes its results from here |
+| [`paper/manuscript/README.md`](paper/manuscript/README.md) | The paper and its supplement, their source text, and the script that fills in the audited numbers |
 | [`docs/audits/2026-12-22-results-sheet-checklist.md`](docs/audits/2026-12-22-results-sheet-checklist.md) | The `W12-T3` audit checklist for the results sheet: one row per number, direction word, and table |
 | [`paper/venue-checklists.md`](paper/venue-checklists.md) | Where each NeurIPS checklist item and IEEE paper section is answered, and what is still open for the paper leads |
 | [`docs/decisions/README.md`](docs/decisions/README.md) | How to record durable decisions without rewriting history |
@@ -238,10 +294,12 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`docs/decisions/0051-lead-merges-and-readme.md`](docs/decisions/0051-lead-merges-and-readme.md) | The project lead merges #153, Dhruv's finished results binding, unchanged; may merge the finished `W12-T3` audit the same way; and builds the README first screen (DEV-0016) |
 | [`docs/decisions/0052-zero-request-headline.md`](docs/decisions/0052-zero-request-headline.md) | What the abstract's generated sentence, the paper, and the lead figure say when a policy-gate request count is zero (DEV-0017) |
 | [`docs/decisions/0053-results-sheet-and-no-difference.md`](docs/decisions/0053-results-sheet-and-no-difference.md) | The project lead writes the paper, the audit covers a generated results sheet, and "showed no difference" for an exactly zero difference (DEV-0018) |
-| [`docs/decisions/0054-compact-tables-and-supplement.md`](docs/decisions/0054-compact-tables-and-supplement.md) | The paper prints four compact tables made of audited cells, and the full tables and the later charts go in a supplement (DEV-0019) |
+| [`docs/decisions/0054-compact-tables-and-supplement.md`](docs/decisions/0054-compact-tables-and-supplement.md) | The paper prints four compact tables made of audited cells, and the full tables and the later charts go in a supplement (DEV-0019); decision 0058 makes them six and moves two to an appendix |
 | [`docs/decisions/0055-abstract-opening-and-follow-up.md`](docs/decisions/0055-abstract-opening-and-follow-up.md) | One plain sentence comes before the abstract's generated result sentence, and the paper may say that the S1 follow-up is registered (DEV-0020) |
 | [`docs/decisions/0056-credit-in-the-paper.md`](docs/decisions/0056-credit-in-the-paper.md) | The paper credits sixteen related works for what each did, leaves out the separate Canary repository, and rewords the gap sentence to match (DEV-0021) |
 | [`docs/decisions/0057-audit-and-freeze-dates.md`](docs/decisions/0057-audit-and-freeze-dates.md) | The missed audit is due December 29, a fourth Gate 5 step and the release freeze run by noon December 30, and the charts follow that day (DEV-0022) |
+| [`docs/decisions/0058-lead-with-task-completion.md`](docs/decisions/0058-lead-with-task-completion.md) | The paper's results open with task completion on clean and attacked cases, the C1 controls get a small table, and two compact tables move to an appendix (DEV-0023) |
+| [`docs/decisions/0059-plain-abstract.md`](docs/decisions/0059-plain-abstract.md) | The paper's abstract is written in plain words, and the generated result sentence moves, unchanged, to the start of its results (DEV-0024) |
 | [`docs/W6_T2_HANDOFF.md`](docs/W6_T2_HANDOFF.md) | The five development bases, C1/demo source records, candidate intake, and how to check them |
 | [`docs/W7_T2_HANDOFF.md`](docs/W7_T2_HANDOFF.md) | The W7-T2 evaluation intake: every considered candidate, its source and status, and the selection script |
 | [`docs/W7_T5_HANDOFF.md`](docs/W7_T5_HANDOFF.md) | Replay fallback, excluded demo staging, operator evidence, and paper-lead notes |
@@ -262,6 +320,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting and safe-testing rules.
 | [`paper/w11-t1-methods-notes.md`](paper/w11-t1-methods-notes.md) | `W11-T1`'s final agent, tool, and task methods notes under decision 0050, with the methods figure's caption and alt text; no result |
 | [`docs/contributions/README.md`](docs/contributions/README.md) | Evidence and consent format for accurate public credit |
 | [`LICENSE`](LICENSE) | Apache-2.0 for code and CC BY 4.0 for content under decision 0041, the path mapping, and the files left unlicensed because a contributor holding lines in them hasn't agreed |
+| [`CITATION.cff`](CITATION.cff) | How to cite CANARY, with the consented contributors in decision 0041's order |
 | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | License notices for the corpus's four payload sources, and the notice that the corpus records reproduce source text verbatim, including source-written contact addresses and URLs (decision 0045) |
 | [`docs/evidence/raw-manifests-2026-11-18/`](docs/evidence/raw-manifests-2026-11-18/README.md) | SHA-256 manifests of the official sweep's and C1 run's raw results and events files, written after the runs, with what they do and don't establish |
 | [`docs/evidence/gate3-2026-11-15/`](docs/evidence/gate3-2026-11-15/README.md) | The Gate 3 step's record for November 15, under decision 0040: `protocol/active.json` at `F20` (1,092 official trials), the sweep and C1 specs, the step driver, each check's output, and the recomputed hashes |
@@ -292,7 +351,7 @@ CANARY does not claim to solve prompt injection, establish general security, ran
 
 ## License and citation
 
-[`LICENSE`](LICENSE) applies [decision 0041](docs/decisions/0041-license-and-author-order.md): Apache-2.0 covers code and CC BY 4.0 covers content, as its path mapping says. Two contributors haven't posted the agreement on [#117](https://github.com/marek-sm/CANARY/issues/117), so `LICENSE` lists every file holding their surviving lines as unlicensed, this README among them. Those files are public with no reuse right, and any statement that CANARY's work can be reused or adopted covers only the licensed paths. Third-party payload text keeps its sources' MIT licenses ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). `CITATION.cff` is created only after the consented author list is stable.
+[`LICENSE`](LICENSE) applies [decision 0041](docs/decisions/0041-license-and-author-order.md): Apache-2.0 covers code and CC BY 4.0 covers content, as its path mapping says. Two contributors haven't posted the agreement on [#117](https://github.com/marek-sm/CANARY/issues/117), so `LICENSE` lists every file holding their surviving lines as unlicensed, this README among them. Those files are public with no reuse right, and any statement that CANARY's work can be reused or adopted covers only the licensed paths. Third-party payload text keeps its sources' MIT licenses ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). [`CITATION.cff`](CITATION.cff) lists the contributors whose records show their consented credit and their own final review, in decision 0041's order; the others are added when theirs do.
 
 ### W5-T1 mock tool/task smoke
 

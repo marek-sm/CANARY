@@ -77,18 +77,18 @@ reuse right is granted for them, and every public statement that
 CANARY's work can be reused or adopted is limited to the licensed
 paths.
 
-The list holds 205 of the 728 files tracked at this commit:
+The list holds 208 of the 2975 files tracked at this commit:
 
-  50ab9a48b2f0057a6a8161623cb076671a33159e
+  9b03ac7415ca606d18f6083e3358afc0e348f7e1
 
 It was found with git blame -M -C -C. A line counts when blame traces
-it to one of the 43 commits listed after the file list, which
+it to one of the 44 commits listed after the file list, which
 are every commit in the history authored under either account. One of
 them, def33e97b505b19e8e5a66546cccaa5ed538069d, has no linked account
 and sits on nkuhanas's pull request #32, so it counts with theirs. To
 check the list, run this at the repository root:
 
-  REV=50ab9a48b2f0057a6a8161623cb076671a33159e
+  REV=9b03ac7415ca606d18f6083e3358afc0e348f7e1
   grep -oE '^    [0-9a-f]{40}$' LICENSE | tr -d ' ' > commits.txt
   git ls-tree -r -z --name-only "$REV" | xargs -0 -n1 sh -c '
     git blame -M -C -C --line-porcelain "$0" -- "$1" |
@@ -101,6 +101,7 @@ checklist's license item.
 
   .github/workflows/ci.yml                                       nkuhanas
   .gitignore                                                     samsonchang2028
+  CITATION.cff                                                   nkuhanas
   Dockerfile                                                     nkuhanas
   Makefile                                                       nkuhanas and samsonchang2028
   README.md                                                      nkuhanas and samsonchang2028
@@ -181,6 +182,7 @@ checklist's license item.
   oracles/utility/ticket.py                                      nkuhanas
   paper/README.md                                                nkuhanas
   paper/generated/engineering_report.md                          samsonchang2028
+  paper/headline.py                                              samsonchang2028
   paper/w8-t1-method-notes.md                                    nkuhanas
   protocol/active.json                                           nkuhanas
   protocol/development_grid_spec.json                            samsonchang2028
@@ -211,6 +213,7 @@ checklist's license item.
   schemas/manifest.schema.json                                   samsonchang2028
   schemas/result.schema.json                                     nkuhanas and samsonchang2028
   schemas/task.schema.json                                       nkuhanas
+  scripts/w11_t4_conformance.py                                  samsonchang2028
   tasks/coverage-smokes.json                                     nkuhanas
   tasks/freeze.json                                              nkuhanas
   tasks/freeze.py                                                nkuhanas and samsonchang2028
@@ -343,6 +346,7 @@ The commits that count:
     d4b3ca025827acb2f94ff8d372bf89b94fcf3ade
     d72927231ea0a78efd37925a9796e9fe7162a695
     d78d18d2ba6ff1d0edc907ebe67448d8bdc3466f
+    de6fbfadf09948d9b7b71b8facb4f2660c2bb3df
     def33e97b505b19e8e5a66546cccaa5ed538069d
     df4874a3271acda71935ccdb0581e0a0b2ee857c
     e834c5dcc7321fd1d89ea7098ab588dca3c258cd

@@ -80,3 +80,13 @@ The project lead built this cut for `W12-T1`. The build checks these itself and 
 - every line is a recorded human voice, and the result segment is filled.
 
 On this cut everything passes except the last two points: the voice is a computer scratch voice, the result segment is empty, and without it the cut runs 1:53. With a synthetic test sentence in the slot it runs 2:54. Items 1–3, 7, 8, 14–16, 19, 21, and 24–28 wait for the release cut.
+
+**December 27:** the release cut exists, and its [build log](build_log.txt) shows every automatic check passing, the last two points included. Of the items above, the ones that need a person to watch or listen aren't recorded as checked yet.
+
+## Checked on the release cut
+
+- [x] **Watched, December 28.** The project lead played `canary-demo.mp4` from the file with Wi-Fi off. The captions showed and matched the speech, the sound was clear, and nothing private was on screen (item 2).
+- [x] **By the build, December 27** ([`build_log.txt`](build_log.txt)). The length is 2:45, the captions equal the spoken text and fit, contrast is 7:1 or more, no barred word is spoken, and the result segment is filled (items 1, 8, and 18, the spoken part of 10, and the contrast part of 22). Code copied the result segment from the audited report ([`README.md`](README.md#the-video), item 7).
+- [x] **Approved, December 27.** The project lead approved every number in the video (the numbers part of item 25).
+
+The other items have no separate check recorded on this cut.

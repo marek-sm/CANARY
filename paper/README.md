@@ -1,9 +1,11 @@
 # CANARY Paper and Accessible Report Inputs
 
 This directory contains structure and generated-output scaffolding for the
-designated paper leads. It does not contain manuscript claims or hand-entered
-results.
+designated paper leads, and the finished paper in `manuscript/`. It holds no
+hand-entered results.
 
+- [`manuscript/`](manuscript/README.md) holds the paper, its supplement, and
+  the script that fills in their audited numbers, added at the release freeze.
 - [`outline.md`](outline.md) follows the ten-section structure in `SPEC.md`
   Section 14 and identifies the technical-input owner for each section.
 - [`w8-t1-method-notes.md`](w8-t1-method-notes.md) supplies draft agent, tool,
