@@ -1,6 +1,6 @@
 # Protocol Deviations
 
-Twenty-three protocol deviations are recorded, DEV-0001 through DEV-0023, below the entry template.
+Twenty-four protocol deviations are recorded, DEV-0001 through DEV-0024, below the entry template.
 
 This append-only log is used only after a scientific or claim-bearing artifact has frozen. Open each entry in a pull request before any fix merges or any rerun starts, and merge it complete with the repair (`SPEC.md` Section 11). Pre-freeze design decisions belong in `docs/decisions/`; current slice state belongs in `TASKS.md`, and the dated weekly rollup belongs in `STATUS.md`.
 
@@ -920,3 +920,41 @@ The script that builds the paper compares every cell with the bound tables and s
 ### Claim impact
 
 No number changes. The paper gains two audited results in its main text and says why they were added.
+
+## DEV-0024 — The paper's abstract says the predeclared result in plain words, and the generated result sentence moves to the start of the results; decided after outcomes were read, and partly because of them
+
+- Date detected: 2026-12-29, when the project lead read the finished paper and found the abstract unreadable without the methods section
+- Recorded by: marek-sm
+- Prior protocol version: `SPEC.md` v1.24.0; `protocol/active.json` `protocol_version` 1.0.0
+- New protocol version: unchanged. No data, estimand, or pinned text changes.
+- Prior experiment/validation ID: `canary-2026-sweep` (protocol `CANARY-2026-F20`)
+- Replacement experiment/validation ID: None. No rerun.
+- Affected cells/checks/artifacts: no cell. The paper's abstract, and the place of the generated result sentence in the paper. `SPEC.md` Section 1 is locked and unchanged: the abstract still says every part of the floor form.
+- Outcome visibility at decision time: Outcomes visible to the project lead, who read them on November 25, and to the AI session that proposed and drafted this. The choice depends partly on the outcomes: the project lead also disliked the row of zeros.
+
+### Defect
+
+The abstract carried a generated sentence full of configuration names and channel codes that the paper defines only later.
+
+### Scope determination
+
+Not material to any measurement. The sentence, its numbers, and its generator don't change. What changes is which findings a reader meets first, and in what words.
+
+### Required response
+
+[Decision 0059](decisions/0059-plain-abstract.md). No claim may say that:
+- the abstract holds the generated result sentence word for word, or that its wording was fixed before outcomes were read;
+- measuring how well the defenses stop attacks wasn't an aim of the study;
+- the clean and attacked task-check counts were a planned comparison.
+
+### Preserved evidence
+
+`paper/results-sheet.md` and the bound tables, unchanged, and this pull request's commits.
+
+### Verification
+
+The script that builds the paper places the abstract's result numbers and stops if a plain sentence doesn't match the audited tables. The project lead runs it, outside any AI session, before the freeze.
+
+### Claim impact
+
+No number changes. The abstract says the same result in other words and gains two unplanned counts.

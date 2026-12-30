@@ -1,6 +1,6 @@
 # Results sheet: audit checklist
 
-Pre-release until the `W12-T3` audit and the third Gate 5 step pass. One row per number, word, and table in [`paper/results-sheet.md`](../../paper/results-sheet.md). The auditor checks each row against `paper/generated/bound/` outside any AI session, and writes "match" or the difference under Finding.
+Audited in `W12-T3` ([#163](https://github.com/marek-sm/CANARY/pull/163)), approved by the project lead on December 27, and final at the December 30, 2026 release freeze. One row per number, word, and table in [`paper/results-sheet.md`](../../paper/results-sheet.md). The auditor checks each row against `paper/generated/bound/` outside any AI session, and writes "match" or the difference under Finding.
 
 SHA-256 of `report.md`: `e628795c8f30a44706295dead36fd8d4c4e9f55bdd71f60c6a18e084bb25e572`
 

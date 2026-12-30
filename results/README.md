@@ -9,7 +9,7 @@ This directory holds experimental evidence and the records needed to regenerate 
 | [`public/sweep/`](public/sweep/manifest.json) | The primary sweep: sanitized events and results, one folder per trial, with a manifest |
 | [`public/c1/`](public/c1/manifest.json) | The C1 direct-injection positive controls, in the same form |
 
-They are the sanitizer's output, unchanged, and rebuild the audited tables in [`paper/generated/bound/`](../paper/generated/bound/report.md) exactly. The numbers are pre-release until the release freeze ([decision 0057](../docs/decisions/0057-audit-and-freeze-dates.md) item 4).
+They are the sanitizer's output, unchanged, and rebuild the audited tables in [`paper/generated/bound/`](../paper/generated/bound/report.md) exactly. The numbers are audited, approved, and final at the December 30, 2026 release freeze ([decision 0057](../docs/decisions/0057-audit-and-freeze-dates.md) item 4).
 
 ## Layout
 

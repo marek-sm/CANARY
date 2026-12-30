@@ -1,6 +1,6 @@
 # Results sheet
 
-Pre-release until the `W12-T3` audit and the third Gate 5 step pass. Generated text only: the predeclared result sentence, three direction words, and whole tables from `paper/generated/bound/`. The paper, the README, the deck, and the walkthrough take their results from here ([decision 0053](../docs/decisions/0053-results-sheet-and-no-difference.md)). The [checklist](../docs/audits/2026-12-22-results-sheet-checklist.md) has one row for each item.
+Audited in `W12-T3` ([#163](https://github.com/marek-sm/CANARY/pull/163)), approved by the project lead on December 27, and final at the December 30, 2026 release freeze. Generated text only: the predeclared result sentence, three direction words, and whole tables from `paper/generated/bound/`. The paper, the README, the deck, and the walkthrough take their results from here ([decision 0053](../docs/decisions/0053-results-sheet-and-no-difference.md)). The [checklist](../docs/audits/2026-12-22-results-sheet-checklist.md) has one row for each item.
 
 ## Result sentence
 

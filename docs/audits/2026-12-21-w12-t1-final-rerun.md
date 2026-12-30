@@ -33,14 +33,13 @@ Decision 0047 item 5 records `W12-T1`'s rehearsal as failed when the row misses 
 | No network, no key | `make replay` and `make report` in an empty environment under macOS `sandbox-exec` with all network denied. As a control, `curl` failed under the same block | Both exit 0, in 0.2 and 0.4 seconds. The replay output is identical to the committed capture |
 | Terminal resize | `make replay` in a pseudo-terminal at 60×20, 64×24, 80×24, and 200×60, and with a resize sent during the run (120×40 to 62×20, and 62×20 to 160×50) | Every run exits 0 with identical output. The widest line is 60 columns, so nothing wraps at 60 columns or more |
 
-**Second tested device: not done yet.** These runs used one machine. The project lead repeats the no-network replay and report on a second computer and adds its line here:
+**Second tested device: done December 29.** The runs above used one machine. The project lead repeated the no-network replay and report on a second one, a cloud Linux computer (GitHub Codespaces) and not a physical laptop, from a fresh clone at `adf1376` with no network (as a control, `curl` failed):
 
 | Device | Date | `make replay` | `make report` |
 |---|---|---|---|
-| Not run yet | — | — | — |
+| GitHub Codespaces, Ubuntu 24.04.5 LTS, Linux 6.8.0 x86_64 | December 29, 2026 | Exit 0; trace output identical to the committed capture | Exit 0 |
 
 ## Open
 
 - The demo video's narration, result segment, and release cut ([`demo/video/README.md`](../../demo/video/README.md)).
-- The second device, above.
 - Sign-off of the frozen T1 artifacts. These re-runs show no drift; the sign-off is the project lead's.

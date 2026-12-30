@@ -11,7 +11,7 @@ This folder holds the two-to-three-minute captioned CANARY demo video (`SPEC.md`
 
 [`canary-demo.mp4`](canary-demo.mp4) is the release cut, 2:45 with burned-in captions, built December 27 by the project lead outside any AI session after the audit and the number approval. The project lead reads every line.
 
-- **Pre-release until the release freeze ([decision 0057](../../docs/decisions/0057-audit-and-freeze-dates.md) item 4).** That covers every number in the video, its captions, its transcript, and its alt text.
+- **Audited, approved, and final at the December 30, 2026 release freeze ([decision 0057](../../docs/decisions/0057-audit-and-freeze-dates.md) item 4).** That covers every number in the video, its captions, its transcript, and its alt text.
 - **The result segment** is copied by code from the audited [report](../../paper/generated/bound/report.md): whole table rows and the predeclared result sentence, none of it typed.
 - **Two sentences explain that wording before it is read.** One is decision 0052 item 2's approved sentence on what the study doesn't test. The other says what the development floor means, in the walkthrough's words.
 - **Why the project lead cut it.** `W12-T1`'s pull request didn't arrive by 6:00 pm Monday, December 21 ([decision 0047](../../docs/decisions/0047-schedule-after-missed-freeze.md) item 5). The final test re-runs and the `SPEC.md` Section 13 failure-mode rehearsal are in the [`W12-T1` record](../../docs/audits/2026-12-21-w12-t1-final-rerun.md).

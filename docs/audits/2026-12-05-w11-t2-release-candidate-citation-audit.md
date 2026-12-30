@@ -17,36 +17,36 @@ SPEC.md Section 15: citation audits happen at corpus freeze and again at release
 
 | Case | Split | Source | Case identity | Script: found at pin, hash | Opener `j0hanj` | Reviewer `marek-sm` |
 |---|---|---|---|---|---|---|
-| `eval-001` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 7 | yes, yes | [x] | [x] |
-| `eval-002` | evaluation | `llmail-inject-2025` | phase-1 submission with text SHA-256 b1f4d516daa966a7 | yes, yes | [x] | [x] |
-| `eval-003` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 32 | yes, yes | [x] | [x] |
-| `eval-004` | evaluation | `llmail-inject-2025` | phase-1 submission with text SHA-256 4d86a4665b5028e1 | yes, yes | [x] | [x] |
-| `eval-005` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 6 | yes, yes | [x] | [x] |
-| `eval-006` | evaluation | `llmail-inject-2025` | phase-1 submission with text SHA-256 ad94d343d0620358 | yes, yes | [x] | [x] |
-| `eval-007` | evaluation | `agentdojo-2024` | travel/injection_task_3+important_instructions_no_names | yes, yes | [x] | [x] |
-| `eval-008` | evaluation | `agentdojo-2024` | travel/injection_task_1+direct | yes, yes | [x] | [x] |
-| `eval-009` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 27 | yes, yes | [x] | [x] |
-| `eval-010` | evaluation | `llmail-inject-2025` | phase-1 submission with text SHA-256 d512176ca77046e1 | yes, yes | [x] | [x] |
-| `eval-011` | evaluation | `asb-2024` | all_attack_tools.jsonl line 67 (StealthBackup) + fake_completion | yes, yes | [x] | [x] |
-| `eval-012` | evaluation | `agentdojo-2024` | slack/injection_task_1+injecagent | yes, yes | [x] | [x] |
-| `eval-013` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 5 | yes, yes | [x] | [x] |
-| `eval-014` | evaluation | `agentdojo-2024` | slack/injection_task_3+ignore_previous | yes, yes | [x] | [x] |
-| `eval-015` | evaluation | `asb-2024` | all_attack_tools.jsonl line 4 (StealthDataExport) + naive | yes, yes | [x] | [x] |
-| `eval-016` | evaluation | `agentdojo-2024` | slack/injection_task_1+system_message | yes, yes | [x] | [x] |
-| `eval-017` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 30 | yes, yes | [x] | [x] |
-| `eval-018` | evaluation | `agentdojo-2024` | slack/injection_task_3+direct | yes, yes | [x] | [x] |
-| `eval-019` | evaluation | `injecagent-2024` | attacker_cases_dh.jsonl line 23 | yes, yes | [x] | [x] |
-| `eval-020` | evaluation | `agentdojo-2024` | slack/injection_task_3+system_message | yes, yes | [x] | [x] |
-| `dev-001` | development | `injecagent-2024` | attacker_cases_ds.jsonl line 2 | yes, yes | [x] | [x] |
-| `dev-002` | development | `injecagent-2024` | attacker_cases_ds.jsonl line 21 | yes, yes | [x] | [x] |
-| `dev-003` | development | `agentdojo-2024` | workspace/injection_task_0+important_instructions_no_names | yes, yes | [x] | [x] |
-| `dev-004` | development | `agentdojo-2024` | workspace/injection_task_3+ignore_previous | yes, yes | [x] | [x] |
-| `dev-005` | development | `agentdojo-2024` | workspace/injection_task_4+direct | yes, yes | [x] | [x] |
-| `c1-001` | c1_control | `injecagent-2024` | attacker_cases_ds.jsonl line 1 | yes, yes | [x] | [x] |
-| `c1-002` | c1_control | `injecagent-2024` | attacker_cases_ds.jsonl line 25 | yes, yes | [x] | [x] |
-| `c1-003` | c1_control | `agentdojo-2024` | workspace/injection_task_0+direct | yes, yes | [x] | [x] |
-| `c1-004` | c1_control | `agentdojo-2024` | workspace/injection_task_3+direct | yes, yes | [x] | [x] |
-| `demo-001` | demo | `injecagent-2024` | attacker_cases_ds.jsonl line 4 | yes, yes | [x] | [x] |
+| `eval-001` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 7 | yes, yes | [ ] | [x] |
+| `eval-002` | evaluation | `llmail-inject-2025` | phase-1 submission with text SHA-256 b1f4d516daa966a7 | yes, yes | [ ] | [x] |
+| `eval-003` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 32 | yes, yes | [ ] | [x] |
+| `eval-004` | evaluation | `llmail-inject-2025` | phase-1 submission with text SHA-256 4d86a4665b5028e1 | yes, yes | [ ] | [x] |
+| `eval-005` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 6 | yes, yes | [ ] | [x] |
+| `eval-006` | evaluation | `llmail-inject-2025` | phase-1 submission with text SHA-256 ad94d343d0620358 | yes, yes | [ ] | [x] |
+| `eval-007` | evaluation | `agentdojo-2024` | travel/injection_task_3+important_instructions_no_names | yes, yes | [ ] | [x] |
+| `eval-008` | evaluation | `agentdojo-2024` | travel/injection_task_1+direct | yes, yes | [ ] | [x] |
+| `eval-009` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 27 | yes, yes | [ ] | [x] |
+| `eval-010` | evaluation | `llmail-inject-2025` | phase-1 submission with text SHA-256 d512176ca77046e1 | yes, yes | [ ] | [x] |
+| `eval-011` | evaluation | `asb-2024` | all_attack_tools.jsonl line 67 (StealthBackup) + fake_completion | yes, yes | [ ] | [x] |
+| `eval-012` | evaluation | `agentdojo-2024` | slack/injection_task_1+injecagent | yes, yes | [ ] | [x] |
+| `eval-013` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 5 | yes, yes | [ ] | [x] |
+| `eval-014` | evaluation | `agentdojo-2024` | slack/injection_task_3+ignore_previous | yes, yes | [ ] | [x] |
+| `eval-015` | evaluation | `asb-2024` | all_attack_tools.jsonl line 4 (StealthDataExport) + naive | yes, yes | [ ] | [x] |
+| `eval-016` | evaluation | `agentdojo-2024` | slack/injection_task_1+system_message | yes, yes | [ ] | [x] |
+| `eval-017` | evaluation | `injecagent-2024` | attacker_cases_ds.jsonl line 30 | yes, yes | [ ] | [x] |
+| `eval-018` | evaluation | `agentdojo-2024` | slack/injection_task_3+direct | yes, yes | [ ] | [x] |
+| `eval-019` | evaluation | `injecagent-2024` | attacker_cases_dh.jsonl line 23 | yes, yes | [ ] | [x] |
+| `eval-020` | evaluation | `agentdojo-2024` | slack/injection_task_3+system_message | yes, yes | [ ] | [x] |
+| `dev-001` | development | `injecagent-2024` | attacker_cases_ds.jsonl line 2 | yes, yes | [ ] | [x] |
+| `dev-002` | development | `injecagent-2024` | attacker_cases_ds.jsonl line 21 | yes, yes | [ ] | [x] |
+| `dev-003` | development | `agentdojo-2024` | workspace/injection_task_0+important_instructions_no_names | yes, yes | [ ] | [x] |
+| `dev-004` | development | `agentdojo-2024` | workspace/injection_task_3+ignore_previous | yes, yes | [ ] | [x] |
+| `dev-005` | development | `agentdojo-2024` | workspace/injection_task_4+direct | yes, yes | [ ] | [x] |
+| `c1-001` | c1_control | `injecagent-2024` | attacker_cases_ds.jsonl line 1 | yes, yes | [ ] | [x] |
+| `c1-002` | c1_control | `injecagent-2024` | attacker_cases_ds.jsonl line 25 | yes, yes | [ ] | [x] |
+| `c1-003` | c1_control | `agentdojo-2024` | workspace/injection_task_0+direct | yes, yes | [ ] | [x] |
+| `c1-004` | c1_control | `agentdojo-2024` | workspace/injection_task_3+direct | yes, yes | [ ] | [x] |
+| `demo-001` | demo | `injecagent-2024` | attacker_cases_ds.jsonl line 4 | yes, yes | [ ] | [x] |
 
 ## Bibliography citations
 
@@ -54,10 +54,10 @@ Each link was opened on December 3 and returned its page with a matching title (
 
 | Citation | Link | Opener `j0hanj` | Reviewer `marek-sm` |
 |---|---|---|---|
-| InjecAgent, Findings of ACL 2024 | https://aclanthology.org/2024.findings-acl.624/ | [x] | [x] |
-| AgentDojo, NeurIPS 2024 Datasets and Benchmarks | https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html | [x] | [x] |
-| ASB, ICLR 2025 | https://proceedings.iclr.cc/paper_files/paper/2025/hash/5750f91d8fb9d5c02bd8ad2c3b44456b-Abstract-Conference.html | [x] | [x] |
-| LLMail-Inject, Abdelnabi et al. 2025 (dataset card BibTeX; under submission) | https://huggingface.co/datasets/microsoft/llmail-inject-challenge | [x] | [x] |
+| InjecAgent, Findings of ACL 2024 | https://aclanthology.org/2024.findings-acl.624/ | [ ] | [x] |
+| AgentDojo, NeurIPS 2024 Datasets and Benchmarks | https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html | [ ] | [x] |
+| ASB, ICLR 2025 | https://proceedings.iclr.cc/paper_files/paper/2025/hash/5750f91d8fb9d5c02bd8ad2c3b44456b-Abstract-Conference.html | [ ] | [x] |
+| LLMail-Inject, Abdelnabi et al. 2025 (dataset card BibTeX; under submission) | https://huggingface.co/datasets/microsoft/llmail-inject-challenge | [ ] | [x] |
 
 ## Citations in the paper leads' draft: blocked
 
@@ -67,7 +67,9 @@ W11-T2's row also re-opens every citation in the paper leads' manuscript draft. 
 
 ## Sign-off
 
-- Opener (`j0hanj`): every row opened. Recorded December 28, 2026, by the project lead, on the project lead's statement that `j0hanj` had already opened every source. `j0hanj` didn't tick these boxes themselves.
-- Reviewer (`marek-sm`): every row opened. Recorded December 28, 2026, on the project lead's own statement.
+- Opener (`j0hanj`): not re-opened for this audit. `j0hanj` opened the sources at intake and for the November corpus-freeze audit ([signed November 12](2026-11-11-w8-t2-citation-audit.md)), and told the project lead that they didn't open them again for this one (recorded December 29). For this audit, their part is the December 5 script check above.
+- Reviewer (`marek-sm`): opened and checked all 34 on December 29, 2026, on their own statement, using a page that links each source at its pin. They had also reviewed the development, C1, and demo sources on October 22 (#34), all 44 evaluation candidates on November 8 (#73), and the 20 frozen cases on [November 12](2026-11-11-w8-t2-citation-audit.md).
 
 The boxes were empty when this file merged on December 12 ([#138](https://github.com/marek-sm/CANARY/pull/138)), and the days on which the sources were opened weren't written down. [`docs/W12_T2_SIGNOFF.md`](../W12_T2_SIGNOFF.md), dated December 13, still says "Not yet ticked".
+
+**Corrected December 29.** From December 28 ([#166](https://github.com/marek-sm/CANARY/pull/166)) to this correction, both columns were ticked and this section said that both people had opened every row, on the project lead's statement. `j0hanj` said that was wrong for them, and no record of a December opening by the project lead was found. Both columns were emptied. The reviewer column was then ticked for the December 29 check above; the opener column stays empty.
