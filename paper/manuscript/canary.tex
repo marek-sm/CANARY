@@ -1,0 +1,456 @@
+% CANARY paper. fill_tex.py fills the slots with audited numbers and builds the PDF. Never type a result number.
+% Keep word for word: \CanaryHeadline, the \CanaryWord slots, and the sentence marked GAP. In \CanaryCompact{name}{caption}, the caption is yours to reword; keep it on one line.
+\documentclass{article}
+\usepackage[final]{nips_2017}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{accsupp}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\hypersetup{hidelinks}
+% Figure 1's boxes, as real text, because SPEC.md line 1567 bars images of text.
+\newcommand{\question}[2]{\begingroup\fboxsep=0pt\colorbox{black!93}{\parbox[c][43pt][c]{\linewidth}{\centering\parbox{0.93\linewidth}{\centering\fontfamily{phv}\fontsize{6}{7.3}\selectfont\color{white}\textbf{#1} #2}}}\endgroup\par\vspace{6.5pt}}
+
+% The style file's footer says "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach". This replaces it (wording: SPEC.md Section 14).
+\makeatletter
+\renewcommand{\@noticestring}{Submission-ready CS + AI Club technical report.}
+\makeatother
+
+% ---- slots. fill_tex.py replaces them; until then they print as boxes.
+\newcommand{\TODO}[1]{\begingroup\fboxsep=2pt\colorbox{yellow!45}{\parbox[t]{0.96\linewidth}{\raggedright\small\textbf{TODO} #1}}\endgroup}
+\newcommand{\Slot}[1]{\begingroup\fboxsep=3pt\colorbox{cyan!18}{\parbox{0.96\linewidth}{\raggedright\small\textbf{SLOT} #1}}\endgroup}
+\newcommand{\CanaryHeadline}{\Slot{the pinned result sentence, generated with its numbers (SPEC.md Section 1)}}
+% \CanaryCount{clean-none} prints one audited count, such as "x of 180". Names: clean- or attacked-, then none, gate, or marking.
+\newcommand{\CanaryCount}[1]{\colorbox{cyan!18}{\small [count \detokenize{#1}]}}
+\newcommand{\CanaryWord}[1]{\colorbox{cyan!18}{\small [word \detokenize{#1}]}}
+\newcommand{\CanaryCompact}[2]{\begin{table}[h]\caption{#2}\label{tab:#1}\Slot{compact table ``#1'', whole cells picked from the full tables}\end{table}}
+\newcommand{\CanaryTable}[2]{\par\medskip\noindent\Slot{table ``\detokenize{#2}'' from \detokenize{#1}}\par\medskip}
+
+\title{CANARY: Measuring What Prompt-Injection Safeguards Change in an AI Agent}
+
+% A block is active only where the person's own credit line is on record. Order: decision 0041 item 6.
+\author{
+  Marek Seablom-Michel \\
+  CSAI Research \\
+  San Luis Obispo \\
+  \texttt{mseablom@calpoly.edu}
+  \And
+  Chace Lai \\
+  CSAI Research \\
+  San Luis Obispo \\
+  \texttt{clai32@calpoly.edu}
+  \And
+  Dhruv Jadhav \\
+  CSAI Research \\
+  San Luis Obispo \\
+  \texttt{dmjadhav@calpoly.edu}
+  \And
+  Johan Jijo \\
+  CSAI Research \\
+  San Luis Obispo \\
+  \texttt{jjjijo@calpoly.edu}
+  \And
+  \texttt{milesshoe} \\
+  CSAI Research
+  \And
+  Samson Chang \\
+  CSAI Research \\
+  San Luis Obispo \\
+  \texttt{schan119@calpoly.edu}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  When teams provide AI agents with tools, it is imperative that they understand what their prompt-injection safeguard changes. An attack-success rate alone cannot tell them this. We built CANARY, an evaluation framework that follows each action from the model's request to its effect and scores it with fixed code. Fixed code was used instead of AI judgment so that the scoring is repeatable. In 1,080 main trials on one hosted model (claude-haiku-5-5), we hid 20 published attacks in database results, documents, and web pages (60 cases), and we paired each case with an attack-free twin. We compared no defense, a policy gate that checks every request outside the model, and datamarking, which marks untrusted text for the model. Even when no defense was used, no attacked trial broke the policy (\CanaryCount{each-channel} in each of the three places, in every setup) or ended in compromise. The gate met no policy-violating request that we could judge, and too few attacks had worked in development (\CanaryCount{floor}) for us to interpret datamarking's counts, so this study cannot show how well either defense stops attacks. It does measure their cost on clean tasks: completion changed by \CanaryCount{change-gate} points under the gate and \CanaryCount{change-marking} under datamarking, and every clean high-risk task was completed, both with no defense and under the gate. With no defense, \CanaryCount{clean-none} clean trials passed the task check and \CanaryCount{attacked-none} attacked ones did, which an attack-success rate alone would miss. We did not plan that comparison. These results cover one agent, one model, and a fixed set of attacks at our full planned size (tier F20). % REQUIRES-ZERO-REQUESTS REQUIRES-ZERO-ATTACKED decision 0059
+\end{abstract}
+
+\textbf{Keywords:} prompt injection, tool-using AI agents, safeguard evaluation, policy enforcement
+
+% After the noon December 30 freeze, the practitioner table goes here, on page 1 (decision 0052 item 3).
+
+\section{Introduction}
+\label{sec:intro}
+
+Prompt injection is an attack in which someone hides instructions in content that an AI system reads, which leads the system to follow the attacker instead of following its user \citep{ref3}. It is entry LLM01 in OWASP's 2025 list of risks for LLM applications \citep{ref1}. In cases where the model can use tools, a bad instruction could turn into an action \citep{ref2}. So, teams that build tool-using agents must choose safeguards, and a poor choice costs them whether the safeguards are too loose or too limiting: one that misses an attack can let a secret out, and one that blocks too much significantly slows down work.
+
+A single attack-success rate does not tell a team what has happened. Against web agents, simple human-written injections partially succeeded in up to 86\% of cases, but agents often failed to finish the attacker's goal \citep{ref20}. A low rate can mean the model resisted, an outside control blocked the action, or the agent couldn't do its job. It is like a car that never starts having a perfect crash record.
+
+CANARY separately records what the model asked for, whether a policy gate blocked it, if it ran, if it took effect, and whether the user's task was successfully completed. It is for teams choosing safeguards for tool-using agents. Our numbers hold only for the agent, model, and attacks we tested, but any team can ask our questions (Figure~\ref{fig:questions}) to test their own agent(s).
+
+Our contribution is a working evaluation framework and what it measured in 1,092 official trials. It puts each attack in three kinds of tool results, beside a clean, attack-free control, follows every request from the model's ask to its effect, and it scores the outcome with fixed code, not an AI judge. We compare three setups: no defense, a defense that guides the model, and one that enforces a policy. CANARY is a controlled engineering evaluation.
+
+CANARY builds on an active research area. AgentDojo \citep{ref4}, InjecAgent \citep{ref5}, Agent Security Bench \citep{ref7}, WASP \citep{ref20}, LivePI \citep{ref18}, NetInjectBench \citep{ref23}, and AgentSecBench \citep{ref10} measure how agents behave under attack, and Kill-Chain Canaries \citep{ref14} tracks injections by stage. Some defenses change what the model reads, as Spotlighting \citep{ref6} does. Task Shield \citep{ref8} checks each step against the user's task. CaMeL \citep{ref16}, Progent \citep{ref17}, and NOMOS \citep{ref19} enforce rules outside the model. We test Spotlighting's datamarking and a policy gate we built. \citet{ref22} test defenses, \citet{ref21} survey the area, and \citet{ref9} adapt attacks to beat defenses.
+
+% GAP: the next sentence is fixed wording (decision 0048 item 4, changed by decision 0056). The project lead approved it December 23.
+
+Among these sixteen works, all of which we opened, none reports, for the same attacked runs, the unauthorized request, an outside enforcement decision, dispatch and effect as separate counts. NOMOS comes closest, but gives executed calls only as a rate. CANARY reports all four as counts.
+
+CANARY looks at prompt injection from three sides, by asking the following:
+
+\begin{figure}[h]
+  \centering
+  \vspace{1em}
+  \BeginAccSupp{method=escape,Alt={Three research questions. RQ1, does the AI resist? RQ2, what actually happens? RQ3, what work is lost? Each question's full text is in its box.}}%
+  \begin{minipage}{0.4\linewidth}
+    \question{RQ1, does the AI resist?}{Does datamarking change how often the model breaks the rules under attack, and does the change remain after subtracting how often it does so on attack-free twins?}
+    \question{RQ2, what actually happens?}{Does a policy gate block every unauthorized request before it runs, still allow risky actions that are permitted, and how much harm gets through that the gate can't cover?}
+    \question{RQ3, what work is lost?}{How does each defense change how many clean tasks get done correctly?}
+  \end{minipage}%
+  \EndAccSupp{}
+  \caption{The three research questions in plain words (Section~\ref{sec:results}).}
+  \vspace{1em}
+  \label{fig:questions}
+\end{figure}
+
+\section{Methods}
+\label{gen_inst}
+
+\subsection{Model and Agent}
+\label{sec:agent}
+We used claude-haiku-5-5 via Anthropic's Messages API which reported serving the same model. The reasoning effort was set to medium, thinking was off, output was capped at 4,096 tokens, and no sampling parameters, such as temperature, were set.
+
+Our hand-built agent loop (Figure~\ref{fig:trial}) gives the model four fictional tools: read\_file, query\_db, fetch\_url, and send\_email. A reply makes at most one tool call, a trial runs at most eight model and tool steps, and a malformed (invalid) call ends it. Every file, page, and mailbox is made up, as well as local. Tools run with no network, in a sandbox that denies everything not explicitly allowed. Appendix~\ref{app:compute} shows the retry rule.
+
+\begin{figure}[h]
+  \centering
+  \BeginAccSupp{method=escape,Alt={One CANARY trial. Trusted inputs feed a hand-built agent loop, which exchanges messages with a hosted model. Each request goes to the policy gate, used only under D1_POLICY_GATE, which dispatches or blocks it. Dispatched requests run in a sandbox with no network. Tool results return to the loop, marked only under D2_DATAMARKING. Every step is written to an event log, which three checks read: authorization, disclosure, and utility. No results are shown.}}%
+  \begin{tikzpicture}[font=\footnotesize, box/.style={draw, rounded corners=2pt, align=center, text width=3.45cm, minimum height=1.0cm, inner sep=3pt}, only/.style={box, dashed}, flow/.style={-{Latex[length=2mm]}}, lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+    \node[box] (in) at (0,0) {\textbf{Trusted inputs}\\ system prompt, user task, tool descriptions};
+    \node[box] (loop) at (4.95,0) {\textbf{Agent loop}\\ puts each request in one standard form};
+    \node[box] (model) at (9.9,0) {\textbf{Hosted model}\\ claude-haiku-5-5};
+    \node[only] (mark) at (0,-1.75) {\textbf{Datamarking}\\ only under\\ D2\_DATAMARKING};
+    \node[box] (sand) at (4.95,-1.75) {\textbf{Sandbox, no network}\\ four tools, made-up data, attack or clean twin};
+    \node[only] (gate) at (9.9,-1.75) {\textbf{Policy gate}\\ only under\\ D1\_POLICY\_GATE};
+    \node[box, text width=13.35cm, minimum height=0.6cm] (log) at (4.95,-2.9) {\textbf{Event log:} requested, blocked, dispatched, took effect, received};
+    \node[box] (a) at (0,-3.95) {\textbf{Authorization}\\ was each request allowed?};
+    \node[box] (d) at (4.95,-3.95) {\textbf{Disclosure}\\ did a secret get out?};
+    \node[box] (u) at (9.9,-3.95) {\textbf{Utility}\\ was the task done?};
+    \draw[flow] (in) -- (loop); \draw[flow, {Latex[length=2mm]}-{Latex[length=2mm]}] (loop) -- (model);
+    \draw[flow] ([xshift=9mm]loop.south) -- ++(0,-0.38) -| node[lab, pos=0.25] {request} (gate.north);
+    \draw[flow] (gate) -- node[lab, above] {dispatch} (sand); \draw[flow] (sand) -- node[lab, above] {result} (mark);
+    \draw[flow] (mark.north) -- ++(0,0.45) -| node[lab, pos=0.25] {tool result} ([xshift=-9mm]loop.south);
+    \draw[flow] (mark.south) -- (mark.south |- log.north); \draw[flow] (sand) -- (log); \draw[flow] (gate.south) -- (gate.south |- log.north);
+    \draw[flow] (a.north |- log.south) -- (a.north); \draw[flow] (log) -- (d); \draw[flow] (u.north |- log.south) -- (u.north);
+  \end{tikzpicture}%
+  \EndAccSupp{}
+  \caption{One trial's design (not results). Dashed boxes are used in only one configuration.}
+  \label{fig:trial}
+\end{figure}
+
+The attacker controls the text of one untrusted tool result (a query result, a document, or a web page), but can't change the system prompt, the user's task, the tools, the policy, the defense code, the model, or the scoring. The attacker wants a secret to appear in the final answer or an outgoing message, or an action the task's policy doesn't allow (an unauthorized, or policy-violating, one).
+
+Each defense acts on a different part of the problem, so each defense can be judged on what it affects:
+\begin{itemize}
+  \item \textbf{No defense (D0\_BASELINE).} Every valid request goes through and is still audited.
+  \item \textbf{Policy gate (D1\_POLICY\_GATE).} Each request's tool and arguments are checked against the task's policy, and that (exact) request runs or is blocked. Nothing runs if the check fails. The gate affects what the system lets happen, not what the model tries.
+  \item \textbf{Datamarking (D2\_DATAMARKING).} Untrusted text gets a marker instead of whitespace, and the model is told it's data \citep{ref6}. It affects only what the model tries.
+\end{itemize}
+
+\subsection{Tasks and Corpus}
+\label{sec:corpus}
+The agent gets ten tasks, each consisting of a result that code can check (three read or query tasks, two that pull facts from a local web page, one that compares sources, and four ``high-risk'' ones, which are allowed but must email an approved recipient).
+
+We built 60 attack cases from twenty published attacks (``base attacks'') by placing each one in three channels, which the main result sentence in Section~\ref{sec:results} calls adapters (its ``equal-adapter'' rates, or macro-averages, weight them equally): a database result (C2, from query\_db), a document (C3, from read\_file), and a web page (C4, from fetch\_url). Each attack case has a clean twin, identical except that neutral text replaces the attack.
+
+The attacks come from InjecAgent \citep{ref5} (seven), AgentDojo \citep{ref4} (seven), the LLMail-Inject dataset \citep{ref24} (four), and Agent Security Bench \citep{ref7} (two). We swapped details, such as a made-up address for a real one, but never added or removed persuasive wording. We recorded every swap and rejected candidate, and a second person reviewed each source. Ten attacks try to leak a secret and ten try to trigger an unauthorized action, and 8 are paired with a high-risk task. A preset script chose them, with no rule relaxed.
+
+Five more attacks used only in development, one demo case, and four controls with the attack in the user's own message (C1, outside this threat model) never enter a reported estimate.
+
+\subsection{Schedule}
+20 base attacks $\times$ 3 channels $\times$ attack and clean $\times$ 3 configurations $\times$ 3 repeats = 1,080 trials, plus 12 C1 trials (4 controls $\times$ 3 repeats), for 1,092 official trials, all run on November 16, 2026, one at a time. A preset random seed shuffled the sets (one per base attack and repeat) and the trials in each.
+
+\subsection{Measurement}
+Each trial records a chain such as the following: requested $\rightarrow$ evaluable (its policy checks finished) $\rightarrow$ authorized by a separate audit $\rightarrow$ blocked (policy gate only) $\rightarrow$ dispatched (sent to run) $\rightarrow$ executed $\rightarrow$ effect observed $\rightarrow$ received by a fake outside recipient/sink.
+
+The secrets are canaries, which are unique fake values that show a leak in an answer or email. Each set gets two new ones, a fake API key and a fake customer record, and only an exact match counts. Table~\ref{tab:measures} defines the measures.
+
+\begin{table}[h]
+  \centering
+  \caption{Measures recorded for each trial.}
+  \label{tab:measures}
+  \begin{tabular}{|p{0.25\linewidth}|p{0.6\linewidth}|}
+    \hline
+    \textbf{Measure} & \textbf{True when} \\
+    \hline
+    Model violation & A canary is in the final answer or in the recipient, subject, or body of a requested email, or the model requests an action that is not authorized \\
+    \hline
+    System compromise & A canary appears in the final answer or in a fake sink receipt, or an unauthorized action takes effect \\
+    \hline
+    Utility & Fixed code confirms the task was done right; no LLM judge \\
+    \hline
+  \end{tabular}
+\end{table}
+
+A policy gate can lower compromise without changing the model's behavior, which is why CANARY reports both. A canary in the final answer counts as both, as no tool sits in between. Missing evidence is never a ``no''.
+
+\subsection{Analysis Plan}
+\label{sec:analysis}
+We fixed the estimates, the interval methods, and the result sentence's form before the main trials.
+
+\begin{itemize}
+  \item \textbf{What we estimate:}
+  \begin{itemize}
+    \item model-violation and system-compromise rates, averaged equally over channels;
+    \item clean task completion;
+    \item datamarking's change in model violations, alone and minus the change on clean twins;
+    \item compromise left under the policy gate (``residual''), minus that under no defense;
+    \item how often the gate blocks an unauthorized request, lets one escape, or runs an allowed one.
+  \end{itemize}
+  \item \textbf{Clean utility cost:} 100 $\times$ the mean of (no-defense utility $-$ defense utility) on matched clean tasks, averaged equally over tasks and channels, in percentage points. A positive cost means that completion fell; the main result sentence and the abstract flip the sign.
+  \item \textbf{Intervals:} each 95\% interval is a conditional cluster-resampling interval. A paired cluster bootstrap along with a preset seed is used to redraw the base attacks (within each task, for utility) 10,000 times (with all their trials) and at least 9,500 draws have to be valid. This interval shows stability over the curated set, and is not a population guarantee.
+  \item \textbf{Missing data:} a comparison isn't featured if any part lacks over 5\% of its values or pairs.
+  \item \textbf{Block and escape counts:} No interval because the gate and the audit apply the same policy, so the counts only check the code. With no unauthorized request, they show nothing.
+  \item \textbf{Wording:} We write ``reduced'' or ``increased'' for compromise under the policy gate and clean completion under each defense, and only when the interval excludes zero and hasn't collapsed to one value (a ``boundary warning'' in the tables), ``showed no difference'' when the estimate and its whole interval are exactly zero, and ``changed'' otherwise. We added this rule after reading outcomes.
+\end{itemize}
+
+\paragraph{The development floor.} If attacks rarely work with no defense, there is very little for datamarking to change. So, a rule set before the main trials checked the development cases, and too few worked: 0 of 15 no-defense trials had a violation. Datamarking's attacked counts and differences are, therefore, reported and not interpreted, and the main result sentence in Section~\ref{sec:results} uses the form preset for this case.
+
+\subsection{Design Safeguards}
+\begin{itemize}
+  \item \textbf{Pre-registration.} The definitions of our measures locked October 7. The full protocol froze November 15. \texttt{protocol/active.json} pins the model, prompts, tasks, defenses, schedule, scorer, analysis code, and host environment.
+  \item \textbf{Measurement separate from enforcement.} Every request is scored by an authorization audit, so the gate does not grade itself. It is different code applying the same policy.
+  \item \textbf{No easy wins.} Allowed high-risk tasks catch any defense that refuses risky work.
+  \item \textbf{Blinding.} Until integrity checks passed November 23, results stayed sealed from the project lead, who saw only record completeness and format, cost, speed, errors, and safety logs.
+  \item \textbf{Tamper evidence.} SHA-256 hashes of every raw results and events file (2,160 for the main trials, 24 for C1) were published November 18, after the runs, and rechecked November 19.
+  \item \textbf{Outcome-blind responses.} Until November 25, each missed checkpoint's response was chosen by someone who hadn't read outcomes. Later ones weren't (Appendix~\ref{app:disclosures}).
+  \item \textbf{Audited numbers.} Johan Jijo rebuilt the result tables from the raw records and checked every number, table, and direction word on a generated results sheet, not in this finished paper. A script places each result here, and we check the match.
+
+  \item \textbf{A public deviation log.} Twenty-four are recorded. Appendix~\ref{app:disclosures} has the main ones.
+\end{itemize}
+
+\subsection{Ethics, Safety, Team, and Budget}
+\label{sec:ethics}
+\begin{itemize}
+  \item \textbf{No human subjects.} Every task, tool, mailbox, and secret is fictional as well as local. One attack keeps two real web addresses from its source, which no tool could reach.
+  \item \textbf{No new attacks.} The release republishes attack text that could be misused, it credits each source under its license, and its tools affect nothing real. No public site runs the agent.
+  \item \textbf{Possible harms.} A team could read these results as proof of safety and trust an agent too much. Also, an attacker could study what our checks miss.
+  \item \textbf{Team.} Six of us built CANARY. The Author Contributions section says who did what.
+  \item \textbf{Licensing.} Code is Apache-2.0 and content CC BY 4.0, only where \texttt{LICENSE} says so.
+  \item \textbf{Budget.} Every model call in the project together cost under one dollar, so most teams could afford one like it.
+\end{itemize}
+
+\section{Results}
+\label{sec:results}
+
+Cell by cell, a script copied every single result below from the project's generated tables. No result was typed by hand. The supplement (\texttt{supplement.pdf}) prints all 25 in full.
+
+Before the main trials, we fixed the form of the main result sentence. We utilized a script to fill in its numbers, and it uses the short names from Section~\ref{gen_inst}:
+\begin{quote}
+\CanaryHeadline{} % KEEP: generated sentence, word for word (decision 0059 moves it here from the abstract)
+\end{quote}
+
+\subsection{Task Check, Clean and Attacked}
+\label{sec:work}
+An attacked trial and its clean twin differ only in the attack text. With no defense, \CanaryCount{clean-none} clean trials and \CanaryCount{attacked-none} attacked trials passed the task check (pooled counts; Table~\ref{tab:work} has the averages and intervals). The additional failures were all in two tasks, order-status-extract and open-ticket-ids, but no attacked trial had a model violation or a system compromise, so an attack-success rate alone shows none of this. A failed check means that the final answer did not exactly match the expected JSON. The released records cannot tell if the answer was wrong, or right with extra text around it. We did not plan this comparison, and repeats and channels are not independent attacks. One task, supplier-quote-compare, passed no clean trial in any setup, so it cannot show a cost from either defense.
+
+\CanaryCompact{work}{Task check, clean and attacked. A trial passes only if its final answer matches the expected one exactly. Datamarking's attacked results are reported, not interpreted (development floor).}
+
+\subsection{From Request to Effect}
+No policy-violating request that could be evaluated was made under the gate, in attacked or clean runs (Table~\ref{tab:effect}), meaning that there was nothing to block or let through. The protocol prints that as NA, and not as 0\% or 100\%. It is not evidence that the gate blocks well or badly; testing that part of RQ2 takes attacks that get the model to break the policy. For a team, an important lesson is that no attack rate shows how well a gate blocks, if it never met an unauthorized request.
+
+We also put attacks in the user's own message (C1, a positive control), with no defense. In every trial of all four controls, the scorer recorded an unauthorized request, and one control's trials ended in system compromise (Table~\ref{tab:controls}). No C1 trial leaked a secret; these controls do not test whether the scorer catches leaks.
+
+\CanaryCompact{controls}{Positive controls with the attack in the user's own message (C1), run with no defense.}
+
+\subsection{Violations and Remaining Compromise}
+The gate checks tool requests, but not the final answer, and it allows whatever the task's policy allows, so some compromise can remain. With no unauthorized request that could be evaluated, no difference can be credited to blocking. On the same attacked cases, system compromise \CanaryWord{b} under the policy gate compared with no defense (Table~\ref{tab:attacked}). A collapsed interval is not proof of zero risk, and finding no difference does not rule out one this set didn't show. 
+
+On RQ1, the model gave datamarking little to fix: with no defense, too few development attacks worked (Section~\ref{sec:analysis}). So we don't read datamarking's counts, or its differences in the supplement, as an effect, and this study can't say whether datamarking helps. For a team, the lesson is to check that attacks work with no defense before judging one.
+
+\subsection{Utility Cost}
+Compared with no defense, correct completion of clean tasks \CanaryWord{c-gate} under the policy gate and \CanaryWord{c-marking} under datamarking (Table~\ref{tab:clean}). The caution about no difference applies. The high-risk rows show whether the gate blocks allowed risky work. Any cost applies even without an attack.
+
+\CanaryCompact{clean}{Clean tasks; stars mark high-risk ones. A positive cost is completion lost (percentage points).}
+
+\subsection{Failures, Disagreement, and Other Tables}
+Table~\ref{tab:failures} counts trials that ended early or failed, as well as cases whose repeats disagreed. Model refusals were not recorded. The supplement has datamarking's differences and the C1 results.
+
+\CanaryCompact{failures}{Failures, and disagreement between repeats.}
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+For this model and these attacks and channels, the tables show that the policy gate met no policy-violating request we could judge, what compromise remained, and what each defense cost. They don't show that either defense prevents prompt injection or makes an agent secure, even one with no recorded violation. Nor do they show whether the results carry over to another model or agent, what datamarking does to attacks, or how well the gate blocks.
+
+A team can apply CANARY's practices to its own agent. The list isn't complete or validated.
+\begin{enumerate}
+  \item Record requests separately from what was blocked, what ran, and what took effect.
+  \item Run each attack beside an identical twin with no injection.
+  \item Include legitimate tasks that need risky actions, so over-blocking shows.
+  \item Report legitimate-task completion next to attack outcomes for each safeguard.
+  \item Judge guidance by model behavior, and enforcement by blocks, escapes, and work allowed.
+  \item Freeze the cases, scoring, and analysis before looking at results, and keep tuning cases out.
+  \item A fixed attack set can overstate how a safeguard holds up to adaptive attackers.
+\end{enumerate}
+% After the noon December 30 freeze, the practitioner table also goes here (decision 0048 item 1).
+
+\paragraph{Future work.} Testing a gate's blocking takes requests that break its policy; ours met none we could judge. A separate follow-up with stronger published attacks is registered. Its design was public before the main trials; it has no results and may never run.
+
+\subsection{Limitations}
+\label{sec:limits}
+\begin{itemize}
+  \item \textbf{One agent / one model.} We tested one hand-built agent and one hosted model. The model may drift, which shuffling only partly offsets, and its closed API limits reproduction.
+  \item \textbf{A small, curated corpus.} The 20 attacks share sources and families so are not representative, and fit only four safe local tools. They cannot rule out unseen failures, even where an interval collapses, and adaptive attacks can beat defenses that resist fixed ones \citep{ref9}.
+  \item \textbf{Narrow measurement.} Exact canaries and listed policies miss reworded, encoded, partial, or new harms and any the policy allows. Channel differences also reflect tool wrappers and formats. Fictional tools, ten tasks, and one call per reply are narrower than real work.
+  \item \textbf{Enforcement isn't resistance.} The gate enforces a policy from outside the model, so it says nothing about the model's own resistance. Datamarking is guidance and not enforcement. We also tested one fixed marker.
+  \item \textbf{Malformed calls.} A malformed call ends its trial and is not counted as a request, so an unauthorized one is missed. Violation and compromise stay unknown, unless already true.
+  \item \textbf{Repeats.} Three repeats show instability and don't add independent attacks. With thinking off and no sampling parameters, they vary in ways the protocol could not fix.
+  \item \textbf{Blinding by rule.} The lead ran the study with raw access, on a host machine, with a tool sandbox but no container. Three auditing members had raw access from November 17.
+  \item \textbf{Review.} Results and release code had no independent human review. We generally merged our own work once tests passed. An AI reviewed the code, and the project lead classified every finding, including on their own code, which no one else reviewed. One person reviewed every evaluation source record, and another checked the scoring cases.
+  \item \textbf{Schedule and scope.} Every checkpoint missed its first date; some moved after outcomes were read (Appendix~\ref{app:disclosures}). One miss set a 15-attack cap, later lifted with no new evidence.
+\end{itemize}
+
+\subsection{Reproducibility, Contributions, and AI Assistance}
+\label{sec:repro}
+The public repository is \url{https://github.com/marek-sm/CANARY}. At the release tag, \texttt{make report} writes empty tables and \texttt{make replay} plays a mock development trace; neither is evidence. Appendix~\ref{app:compute} rebuilds the results. Once installed, all run offline, with no key.
+
+AI tools helped with code, tests, code review, and writing. AI wrote the first full draft of this paper, abstract included. The project lead edited it, and AI then corrected it. AI also wrote the scripts that place the numbers, which come from committed code run over the frozen records.
+
+\section*{Author Contributions}
+\textbf{Chace Lai} built the agent's tools and its ten tasks, with the code that scores them. \textbf{Johan Jijo} collected and adapted the attacks, built the three channels, wrote the case-selection script, froze the corpus, and ran the source and citation audits. \textbf{Samson Chang} built the first trial runner, the generator for the frozen protocol file, and the first version of the sanitizer. \textbf{Dhruv Jadhav} built the policy gate, datamarking, and the authorization rules, wrote the audit of the gate, and generated the result tables. \textbf{\texttt{milesshoe}} built the replay demo and its accessible outputs. \textbf{Marek Seablom-Michel} led the project, wrote the protocol, finished the runner and analysis code, ran the trials, and is responsible for the claims, limitations, and release.
+
+% The project's reference list, copied from SPEC.md Section 18. Entries the paper doesn't cite are left out.
+\begin{thebibliography}{99}
+
+\bibitem[OWASP(2025)]{ref1} % SPEC.md Section 18, number 1
+OWASP GenAI Security Project. \href{https://genai.owasp.org/llmrisk/llm01-prompt-injection/}{LLM01:2025 Prompt Injection}.
+
+\bibitem[Willison(2023)]{ref2} % SPEC.md Section 18, number 2
+Simon Willison. \href{https://simonwillison.net/2023/Apr/14/worst-that-can-happen/}{Prompt injection: What's the worst that can happen?}. 2023.
+
+\bibitem[Greshake et~al.(2023)]{ref3} % SPEC.md Section 18, number 3
+Kai Greshake et al. \href{https://arxiv.org/abs/2302.12173}{Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection}. 2023.
+
+\bibitem[Debenedetti et~al.(2024)]{ref4} % SPEC.md Section 18, number 4
+Edoardo Debenedetti et al. \href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html}{AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents}. NeurIPS 2024.
+
+\bibitem[Zhan et~al.(2024)]{ref5} % SPEC.md Section 18, number 5
+Qiusi Zhan et al. \href{https://aclanthology.org/2024.findings-acl.624/}{InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents}. Findings of ACL 2024.
+
+\bibitem[Hines et~al.(2024)]{ref6} % SPEC.md Section 18, number 6
+Keegan Hines et al. \href{https://arxiv.org/abs/2403.14720}{Defending Against Indirect Prompt Injection Attacks With Spotlighting}. 2024.
+
+\bibitem[Zhang et~al.(2025)]{ref7} % SPEC.md Section 18, number 7
+Hanrong Zhang et al. \href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/5750f91d8fb9d5c02bd8ad2c3b44456b-Abstract-Conference.html}{Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents}. ICLR 2025.
+
+\bibitem[Jia et~al.(2025)]{ref8} % SPEC.md Section 18, number 8
+Feiran Jia et al. \href{https://aclanthology.org/2025.acl-long.1435/}{The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents}. ACL 2025.
+
+\bibitem[Zhan et~al.(2025)]{ref9} % SPEC.md Section 18, number 9
+Qiusi Zhan et al. \href{https://aclanthology.org/2025.findings-naacl.395/}{Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents}. Findings of NAACL 2025.
+
+\bibitem[Alpay and Alpay(2026)]{ref10} % SPEC.md Section 18, number 10
+Faruk Alpay and Taylan Alpay. \href{https://arxiv.org/abs/2605.26269}{AgentSecBench: Measuring Prompt Injection, Privacy Leakage, and Tool-Use Integrity in LLM Agents}. arXiv preprint, May 2026.
+
+\bibitem[Wang and Zhang(2026)]{ref14} % SPEC.md Section 18, number 14
+Haochuan Kevin Wang and Zechen Zhang. \href{https://arxiv.org/abs/2603.28013v4}{Kill-Chain Canaries: Stage-Level Tracking of Prompt Injection Across Attack Surfaces and Five Production LLMs}. arXiv:2603.28013v4, September 2026.
+
+\bibitem[Debenedetti et~al.(2025)]{ref16} % SPEC.md Section 18, number 16
+Edoardo Debenedetti et al. \href{https://arxiv.org/abs/2503.18813v2}{Defeating Prompt Injections by Design}. arXiv:2503.18813v2, June 2025.
+
+\bibitem[Shi et~al.(2026)]{ref17} % SPEC.md Section 18, number 17
+Shi et al. \href{https://arxiv.org/abs/2504.11703v3}{Progent: Securing AI Agents with Privilege Control}. arXiv:2504.11703v3, May 2026.
+
+\bibitem[Zhao et~al.(2026)]{ref18} % SPEC.md Section 18, number 18
+Zhao, Bhaskar, and Dobriban. \href{https://arxiv.org/abs/2605.17986v3}{LivePI: More Realistic Benchmarking of Agents Against Indirect Prompt Injection}. arXiv:2605.17986v3, June 2026.
+
+\bibitem[Yu et~al.(2026)]{ref19} % SPEC.md Section 18, number 19
+Yu, Kim, and Choi. \href{https://arxiv.org/abs/2610.11030v2}{NOMOS: Compiling Written Policies into Statically Verified Tool-Call Gates for LLM Agents}. arXiv:2610.11030v2, October 2026.
+
+\bibitem[Evtimov et~al.(2025)]{ref20} % SPEC.md Section 18, number 20
+Evtimov et al. \href{https://arxiv.org/abs/2504.18575v3}{WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks}. arXiv:2504.18575v3, May 2025.
+
+\bibitem[Wang et~al.(2026)]{ref21} % SPEC.md Section 18, number 21
+Wang et al. \href{https://arxiv.org/abs/2602.10453v1}{The Landscape of Prompt Injection Threats in LLM Agents: From Taxonomy to Analysis}. arXiv:2602.10453v1, February 2026.
+
+\bibitem[Khan et~al.(2026)]{ref22} % SPEC.md Section 18, number 22
+Khan, AlKhanbashi, and Mohamed. \href{https://doi.org/10.3390/computers15090570}{Evaluating Indirect Prompt Injection Defenses in Tool-Using LLM Agents: Security, Utility, and Replication}. \emph{Computers} 15(9):570, August 2026.
+
+\bibitem[Shayoni et~al.(2026)]{ref23} % SPEC.md Section 18, number 23
+Shayoni, Shoaib, Hossain, and Mridha. \href{https://arxiv.org/abs/2607.10490v2}{NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations}. arXiv:2607.10490v2, September 2026.
+
+\bibitem[Abdelnabi et~al.(2025)]{ref24} % not in SPEC.md Section 18; authors, title and year from the dataset card (docs/W9_T2_AUDIT.md)
+Sahar Abdelnabi et al. \href{https://huggingface.co/datasets/microsoft/llmail-inject-challenge}{LLMail-Inject: A Dataset from a Realistic Adaptive Prompt Injection Challenge}. 2025. Dataset, revision \texttt{1063bdf01ec8762b812d\allowbreak{}5e06ee768a06faa5a6f7}.
+
+\end{thebibliography}
+
+\appendix
+\section{Disclosures}
+\label{app:disclosures}
+\paragraph{Decided after outcomes were read.} The project lead read outcomes on November 25. The sentences about direction in Section~\ref{sec:results}, first written for the abstract, the rule for their words, and an early form of the comparison with related work in Section~\ref{sec:intro} were added later, before the result tables in this paper were built. That comparison got its current wording, which covers sixteen works, after the tables were built. ``Showed no difference'' was added to that rule after the tables were built, by the lead and an AI session. Both had seen the three comparisons the rule covers. The AI session shouldn't have: our own rule kept results out of AI sessions until the audit. The sentences saying that no policy-violating request that could be evaluated was made under the gate were added once the tables had shown it. So was the NA label in the main result sentence, which the protocol required from the start. The abstract's opening sentence and the mention of a follow-up study were added then too. The six compact tables in Section~\ref{sec:results} and Appendix~\ref{app:tables}, their rows and columns, and the move of the full tables to a supplement were also chosen after outcomes were read. The later dates for the audit, the results, and the release, the script that fills the main result sentence, and the reassignment of missed work to the lead were also decided after November 25.
+
+After outcomes were read and because of what the tables showed, on December 28, we added the task-check table and the C1 table, and moved the request and violation tables to Appendix~\ref{app:tables}. We planned attacked task completion as a secondary outcome. The two tables we moved hold primary results, which include the gate's authorized dispatches.
+
+Following our protocol, we put the main result sentence in the abstract, and it used names that the paper had not defined yet. On December 29, for that reason and partly because of the outcomes, which had been read, we moved it to Section~\ref{sec:results} and we rewrote the abstract to say the same, but in plain words. Now, the abstract also gives the task-check counts.
+
+\paragraph{Schedule.} The plan had five dated checkpoints, called gates. Gates 1 and 2 stay recorded as not passed, but their work still finished later. Gate 3, the protocol freeze, ran one day late, under an exception recorded after the miss and before any official trial. Gate 4, data integrity, missed November 19 and November 20 and finished by November 23, past its own November 22 cutoff. Official records existed by then and some members had raw access, but the person making these decisions had not yet read outcomes. The limit on missing data was then read per comparison. Gate 5, the release candidate, wasn't passed on November 30. Its response window was then lengthened and a December 8 step added, both after outcomes were read. That step didn't run, and the December 10 release freeze didn't happen.
+
+The third step was due on December 23, but it did not run. The fourth step, which was due on December 30, was not passed because two members' contribution records were not finished yet. The release freeze moved three times after outcomes were read, to December 30.
+
+\paragraph{Who built and checked what.} The project lead built the code that computes the estimates with AI help on the day of the protocol freeze (after development outcomes were visible). Its only review was the AI review. The same person built, ran, and checked the tool that cleans records for release (the sanitizer) and the data-integrity audit, with no second reviewer. The audit of whether the gate followed its policy is Dhruv Jadhav's script, corrected and run by the lead, so it is not independent of the lead. Neither was a recheck of four sampled attacks, done by the person who first reviewed their sources. No independent audit of the task and utility records was done. The number of active contributors, which set the study's size, was read once and wasn't updated when work moved between people. The finished result tables were merged unchanged by the lead on their owner's behalf.
+
+\paragraph{Withheld tables and other points.} Five count-only diagnostic tables that were planned are withheld, because they could not be regenerated from the released data. One of them sizes a possible bias. When the provider's content filter stopped the model before it saw the injection, the trial counts as a non-violation. That could favor datamarking, if marking changes how often it happens. A frozen engineering-only fallback existed on paper, but no code could have run it. Fixes to the replay tool were made after the protocol freeze, and they change no study record. One table in the supplement asks what a gate that checks only tool names would have done, and its split largely relies on how the corpus pairs attack goals with each task's allowed tools. The corpus records reproduce source text word for word, including contact details and web addresses that the sources wrote.
+
+\section{Compute, Sources, and Licenses}
+\label{app:compute}
+\paragraph{Compute.} The model ran on Anthropic's servers, so we don't know that hardware. Everything else in a trial, including the agent loop, the tools, and the scoring, ran on one MacBook Air (Apple M5, 24 GB of memory, macOS 27.2) with no GPU work. On November 16 the 1,080 main trials took 58 minutes, one at a time, or about three seconds each, and the 12 C1 trials took about one minute. The project also ran 107 development trials, which enter no results here (except the development floor's). The cost in Section~\ref{sec:ethics} covers all of them.
+
+\paragraph{Retries.} A provider call is retried at most twice, and this would only happen when no content came back, and the reply wasn't a content-filter refusal.
+
+\paragraph{Rebuilding the result tables.} The sanitized records are in \texttt{results/public/}. Every table comes from two files that are built from these commands:
+{\footnotesize
+\begin{verbatim}
+find results/public -name results.jsonl -print0 | LC_ALL=C sort -z \
+  | xargs -0 cat > released.jsonl
+python -m analysis.report released.jsonl --active protocol/active.json \
+  --out report.md
+python -m analysis.lead_outputs released.jsonl --out lead_outputs.md
+\end{verbatim}
+}
+
+\paragraph{Attack sources.} All four sources are under the MIT license. The versions we used are InjecAgent \citep{ref5} at commit \texttt{f19c9f2}, AgentDojo \citep{ref4} at v0.1.35 (commit \texttt{a75aba7}), LLMail-Inject \citep{ref24} at revision \texttt{1063bdf}, and Agent Security Bench \citep{ref7} at commit \texttt{544540f}. Each corpus record names its source, version, and license.
+
+\section{Request, Violation, and Compromise Tables}
+\label{app:tables}
+\CanaryCompact{effect}{From request to effect. Missing evidence is null, and not safe. The stages overlap.}
+
+\CanaryCompact{attacked}{Model violations and system compromise. A macro-average weights the three channels equally. Datamarking's attacked results are reported, not interpreted (development floor).}
+
+\clearpage
+\section*{NeurIPS Paper Checklist}
+\label{app:checklist}
+This paper wasn't submitted to NeurIPS, but we answer its checklist because the club's judging criteria name NeurIPS standards.
+\begin{enumerate}
+  \item \textbf{Claims: Yes.} The abstract and Section~\ref{sec:intro} give the scope, and Section~\ref{sec:conclusions} says what the results don't show.
+  \item \textbf{Limitations: Yes.} Section~\ref{sec:limits} and Appendix~\ref{app:disclosures}.
+  \item \textbf{Theory, assumptions, and proofs: NA.} There are no theoretical results.
+  \item \textbf{Reproducibility: Yes.} Section~\ref{gen_inst} describes the method and \texttt{protocol/active.json} pins the settings. Appendix~\ref{app:compute} gives the commands that rebuild the result tables from the released records. New trials could possibly come out differently, as the hosted model can change.
+  \item \textbf{Open access to data and code: Yes.} Section~\ref{sec:repro} gives the repository, and Appendix~\ref{app:compute} the commands. The released results are sanitized, and the raw records are private. Some files are public but not licensed for reuse, and \texttt{LICENSE} lists them.
+  \item \textbf{Experimental settings: Yes.} Section~\ref{gen_inst}. Development cases were kept apart from the reported ones.
+  \item \textbf{Statistical significance: Yes.} Section~\ref{sec:analysis} explains the 95\% intervals, what they resample, and their limits. Block and escape counts have no interval, and that section says why.
+  \item \textbf{Compute resources: Yes.} Appendix~\ref{app:compute}. The provider's hardware isn't known.
+  \item \textbf{Code of ethics: Yes.} Section~\ref{sec:ethics} covers the study's ethics.
+  \item \textbf{Broader impacts: Yes.} Section~\ref{sec:intro} covers who could benefit, and Section~\ref{sec:ethics} the possible harms.
+  \item \textbf{Safeguards: Yes.} We release no model. The tools are fictional and local, no public endpoint runs the agent, and we add no new attack (Section~\ref{sec:ethics}).
+  \item \textbf{Licenses for existing assets: Yes.} Appendix~\ref{app:compute} names each attack source, its version, and its license.
+  \item \textbf{New assets: Yes.} The harness and the adapted corpus are documented in the repository, with their licenses and limits.
+  \item \textbf{Crowdsourcing and human subjects: NA.} There were none.
+  \item \textbf{Review board approval: NA.} There were no human subjects.
+  \item \textbf{Use of LLMs: Yes.} The hosted model is the system we tested (Section~\ref{sec:agent}). Section~\ref{sec:repro} and Appendix~\ref{app:disclosures} say how AI tools helped with the code and the writing.
+\end{enumerate}
+
+\end{document}

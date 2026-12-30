@@ -4,10 +4,10 @@ The paper and its supplement, as released with `v1.0.0`. The supplement prints a
 
 | File | What it is |
 |---|---|
-| `canary.pdf` | The paper |
-| `supplement.pdf` | The supplement |
-| `canary.tex`, `supplement.tex` | Their source text. Every result is a named slot, so no result number is typed |
-| `fill_tex.py` | Copies whole cells from the audited [results sheet](../results-sheet.md) and [bound tables](../generated/bound/report.md) into the slots, checks each one against its source, and builds both PDFs |
+| [`canary.pdf`](canary.pdf) | The paper |
+| [`supplement.pdf`](supplement.pdf) | The supplement |
+| [`canary.tex`](canary.tex), [`supplement.tex`](supplement.tex) | Their source text. Every result is a named slot, so no result number is typed |
+| [`fill_tex.py`](fill_tex.py) | Copies whole cells from the audited [results sheet](../results-sheet.md) and [bound tables](../generated/bound/report.md) into the slots, checks each one against its source, and builds both PDFs |
 
 `LICENSE` doesn't cover the paper or the supplement.
 

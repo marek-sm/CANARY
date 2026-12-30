@@ -77,18 +77,18 @@ reuse right is granted for them, and every public statement that
 CANARY's work can be reused or adopted is limited to the licensed
 paths.
 
-The list holds 207 of the 2973 files tracked at this commit:
+The list holds 208 of the 2975 files tracked at this commit:
 
-  adf1376227e22509e4f2604f912edb1821dcb06f
+  9b03ac7415ca606d18f6083e3358afc0e348f7e1
 
 It was found with git blame -M -C -C. A line counts when blame traces
-it to one of the 43 commits listed after the file list, which
+it to one of the 44 commits listed after the file list, which
 are every commit in the history authored under either account. One of
 them, def33e97b505b19e8e5a66546cccaa5ed538069d, has no linked account
 and sits on nkuhanas's pull request #32, so it counts with theirs. To
 check the list, run this at the repository root:
 
-  REV=adf1376227e22509e4f2604f912edb1821dcb06f
+  REV=9b03ac7415ca606d18f6083e3358afc0e348f7e1
   grep -oE '^    [0-9a-f]{40}$' LICENSE | tr -d ' ' > commits.txt
   git ls-tree -r -z --name-only "$REV" | xargs -0 -n1 sh -c '
     git blame -M -C -C --line-porcelain "$0" -- "$1" |
@@ -101,6 +101,7 @@ checklist's license item.
 
   .github/workflows/ci.yml                                       nkuhanas
   .gitignore                                                     samsonchang2028
+  CITATION.cff                                                   nkuhanas
   Dockerfile                                                     nkuhanas
   Makefile                                                       nkuhanas and samsonchang2028
   README.md                                                      nkuhanas and samsonchang2028
@@ -345,6 +346,7 @@ The commits that count:
     d4b3ca025827acb2f94ff8d372bf89b94fcf3ade
     d72927231ea0a78efd37925a9796e9fe7162a695
     d78d18d2ba6ff1d0edc907ebe67448d8bdc3466f
+    de6fbfadf09948d9b7b71b8facb4f2660c2bb3df
     def33e97b505b19e8e5a66546cccaa5ed538069d
     df4874a3271acda71935ccdb0581e0a0b2ee857c
     e834c5dcc7321fd1d89ea7098ab588dca3c258cd
