@@ -125,7 +125,7 @@ A Cal Poly SLO CS + AI Club project. `CANARY` in all caps refers to this project
 
 | Component | Contributor | Record |
 |---|---|---|
-| Agent, safe tools, fixtures, and task scoring | — | [record](docs/contributions/nkuhanas.md) |
+| Agent, safe tools, fixtures, and task scoring | Chace | [record](docs/contributions/nkuhanas.md) |
 | Attack corpus, sources, and the three delivery channels | Johan Jijo | [record](docs/contributions/j0hanj.md) |
 | Study runner, schedule, and event records | — | [`TASKS.md`](TASKS.md) |
 | Policy gate, datamarking, and authorization contracts | Dhruv Jadhav | [record](docs/contributions/Dhruv235.md) |
