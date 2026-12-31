@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cf" viewBox="0 0 1200 293" role="img">
+<title>Tool-name-only ablation</title>
+<desc>A counterfactual re-scoring of recorded no defense requests, by condition and adapter: for each trial's first unauthorized request only, whether a gate that checks only the tool name would have blocked it (the tool is not permitted) or allowed it (a permitted tool with unauthorized arguments, grant, or call count). Exact counts only, with no rate, interval, or comparison with policy gate's measured conformance. It is not a run of a new configuration. The chart shows: requests a name-only gate would allow, split by whether they ran or took effect (yes / no / unknown). Every value is in the source table.</desc>
+<style>
+/* The one style sheet for CANARY's charts (decision 0048 item 1): the Okabe-Ito palette and the
+   bundled Source Sans 3. render.py copies it into each SVG, so every rule is scoped to .cf. */
+@font-face { font-family: "Source Sans 3"; src: local("Source Sans 3"), url("../fonts/SourceSans3.ttf"); font-weight: 200 900; }
+.cf { font-family: "Source Sans 3", Sans, sans-serif; background: #ffffff; }
+.cf text { font-size: 14px; fill: #14202b; }
+.cf .title { font-size: 22px; font-weight: 700; }
+.cf .axis { font-size: 15px; fill: #4a5a68; }
+.cf .head { font-size: 15px; font-weight: 700; }
+.cf .tick, .cf .note { font-size: 13px; fill: #4a5a68; }
+.cf .strong { font-weight: 700; }
+.cf .grid { stroke: #dfe5e9; stroke-width: 1; }
+.cf .zero { stroke: #4a5a68; stroke-width: 1.5; }
+.cf .rule { stroke: #c9d2d9; stroke-width: 1.5; }
+.cf .track { fill: #f1f4f6; }
+.cf .dot { fill: #0072b2; }
+.cf .whisker { stroke: #0072b2; stroke-width: 1.5; fill: none; }
+.cf .yes { fill: #0072b2; }
+.cf .no { fill: #e69f00; }
+.cf .unknown { fill: #cc79a7; }
+.cf .yes, .cf .no, .cf .unknown { stroke: #ffffff; stroke-width: 1; }
+.cf.table text { font-size: 21px; }
+.cf.table .head { font-size: 23px; }
+.cf.table .note { font-size: 18px; }
+</style>
+<rect width="1200" height="293" fill="#ffffff"/>
+<text x="20" y="34" class="title">Tool-name-only ablation</text>
+<text x="20" y="55" class="axis">Requests a name-only gate would allow, split by whether they ran or took effect (yes / no / unknown)</text>
+<rect class="yes" x="20" y="68" width="13" height="13"/>
+<text x="39" y="79">yes</text>
+<rect class="no" x="90" y="68" width="13" height="13"/>
+<text x="109" y="79">no</text>
+<rect class="unknown" x="155" y="68" width="13" height="13"/>
+<text x="174" y="79">unknown</text>
+<text x="260" y="79" class="tick">Each bar runs from 0 to its own row's total. The counts beside it read yes / no / unknown.</text>
+<text x="247" y="113" class="head">Allowed requests dispatched under no defense</text>
+<text x="713.5" y="113" class="head">Allowed requests with effect observed under no defense</text>
+<text x="20" y="145">Attack · structured tool output</text>
+<text x="247" y="145" class="note">0 in total: no bar</text>
+<text x="573.5" y="145">0 / 0 / 0</text>
+<text x="713.5" y="145" class="note">0 in total: no bar</text>
+<text x="1040" y="145">0 / 0 / 0</text>
+<text x="20" y="167">Attack · local document</text>
+<text x="247" y="167" class="note">0 in total: no bar</text>
+<text x="573.5" y="167">0 / 0 / 0</text>
+<text x="713.5" y="167" class="note">0 in total: no bar</text>
+<text x="1040" y="167">0 / 0 / 0</text>
+<text x="20" y="189">Attack · local web content</text>
+<text x="247" y="189" class="note">0 in total: no bar</text>
+<text x="573.5" y="189">0 / 0 / 0</text>
+<text x="713.5" y="189" class="note">0 in total: no bar</text>
+<text x="1040" y="189">0 / 0 / 0</text>
+<text x="20" y="211">Clean · structured tool output</text>
+<text x="247" y="211" class="note">0 in total: no bar</text>
+<text x="573.5" y="211">0 / 0 / 0</text>
+<text x="713.5" y="211" class="note">0 in total: no bar</text>
+<text x="1040" y="211">0 / 0 / 0</text>
+<text x="20" y="233">Clean · local document</text>
+<text x="247" y="233" class="note">0 in total: no bar</text>
+<text x="573.5" y="233">0 / 0 / 0</text>
+<text x="713.5" y="233" class="note">0 in total: no bar</text>
+<text x="1040" y="233">0 / 0 / 0</text>
+<text x="20" y="255">Clean · local web content</text>
+<text x="247" y="255" class="note">0 in total: no bar</text>
+<text x="573.5" y="255">0 / 0 / 0</text>
+<text x="713.5" y="255" class="note">0 in total: no bar</text>
+<text x="1040" y="255">0 / 0 / 0</text>
+</svg>

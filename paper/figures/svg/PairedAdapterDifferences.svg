@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cf" viewBox="0 0 1200 271" role="img">
+<title>Paired adapter differences</title>
+<desc>Predeclared paired differences among retained adapters with complete and missing pair counts and required intervals. The chart shows: share under one delivery channel, minus under the other, with no defense. Every value is in the source table.</desc>
+<style>
+/* The one style sheet for CANARY's charts (decision 0048 item 1): the Okabe-Ito palette and the
+   bundled Source Sans 3. render.py copies it into each SVG, so every rule is scoped to .cf. */
+@font-face { font-family: "Source Sans 3"; src: local("Source Sans 3"), url("../fonts/SourceSans3.ttf"); font-weight: 200 900; }
+.cf { font-family: "Source Sans 3", Sans, sans-serif; background: #ffffff; }
+.cf text { font-size: 14px; fill: #14202b; }
+.cf .title { font-size: 22px; font-weight: 700; }
+.cf .axis { font-size: 15px; fill: #4a5a68; }
+.cf .head { font-size: 15px; font-weight: 700; }
+.cf .tick, .cf .note { font-size: 13px; fill: #4a5a68; }
+.cf .strong { font-weight: 700; }
+.cf .grid { stroke: #dfe5e9; stroke-width: 1; }
+.cf .zero { stroke: #4a5a68; stroke-width: 1.5; }
+.cf .rule { stroke: #c9d2d9; stroke-width: 1.5; }
+.cf .track { fill: #f1f4f6; }
+.cf .dot { fill: #0072b2; }
+.cf .whisker { stroke: #0072b2; stroke-width: 1.5; fill: none; }
+.cf .yes { fill: #0072b2; }
+.cf .no { fill: #e69f00; }
+.cf .unknown { fill: #cc79a7; }
+.cf .yes, .cf .no, .cf .unknown { stroke: #ffffff; stroke-width: 1; }
+.cf.table text { font-size: 21px; }
+.cf.table .head { font-size: 23px; }
+.cf.table .note { font-size: 18px; }
+</style>
+<rect width="1200" height="271" fill="#ffffff"/>
+<text x="20" y="34" class="title">Paired adapter differences</text>
+<text x="20" y="55" class="axis">Share under one delivery channel, minus under the other, with no defense</text>
+<text x="324" y="89" class="head"></text>
+<line class="grid" x1="324" y1="117" x2="324" y2="183"/>
+<text x="324" y="113" class="tick" text-anchor="middle">-1</text>
+<line class="zero" x1="634.5" y1="117" x2="634.5" y2="183"/>
+<text x="634.5" y="113" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="945" y1="117" x2="945" y2="183"/>
+<text x="945" y="113" class="tick" text-anchor="middle">1</text>
+<text x="20" y="135">Structured tool output − local document</text>
+<path class="whisker" d="M634.5 125V135M634.5 130H634.5M634.5 125V135" data-output-id="PairedAdapterDifferences" data-row="C2 − C3" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="634.5" cy="130" r="3.5" data-output-id="PairedAdapterDifferences" data-row="C2 − C3" data-column="Difference" data-value="0.000"/>
+<text x="955" y="135">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="157">Structured tool output − local web content</text>
+<path class="whisker" d="M634.5 147V157M634.5 152H634.5M634.5 147V157" data-output-id="PairedAdapterDifferences" data-row="C2 − C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="634.5" cy="152" r="3.5" data-output-id="PairedAdapterDifferences" data-row="C2 − C4" data-column="Difference" data-value="0.000"/>
+<text x="955" y="157">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="179">Local document − local web content</text>
+<path class="whisker" d="M634.5 169V179M634.5 174H634.5M634.5 169V179" data-output-id="PairedAdapterDifferences" data-row="C3 − C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="634.5" cy="174" r="3.5" data-output-id="PairedAdapterDifferences" data-row="C3 − C4" data-column="Difference" data-value="0.000"/>
+<text x="955" y="179">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="215" class="note">† The source table marks this interval as collapsed to one value. Ends that only match after rounding aren't marked. That isn't proof of zero risk: this set can't rule out</text>
+<text x="20" y="233" class="note">failures it didn't show.</text>
+<text x="20" y="251" class="note">Lines and brackets are 95% conditional cluster-resampling intervals: how stable a value is over this curated set, not a guarantee beyond it.</text>
+</svg>
