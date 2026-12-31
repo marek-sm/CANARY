@@ -35,6 +35,7 @@
 \newcommand{\CanaryCount}[1]{\colorbox{cyan!18}{\small [count \detokenize{#1}]}}
 \newcommand{\CanaryWord}[1]{\colorbox{cyan!18}{\small [word \detokenize{#1}]}}
 \newcommand{\CanaryCompact}[2]{\begin{table}[h]\caption{#2}\label{tab:#1}\Slot{compact table ``#1'', whole cells picked from the full tables}\end{table}}
+\newcommand{\CanaryPractitioner}[1]{\par\medskip\noindent\Slot{the practitioner table (\detokenize{#1}), from paper/figures/svg/practitioner\_table.md}\par\medskip}
 \newcommand{\CanaryTable}[2]{\par\medskip\noindent\Slot{table ``\detokenize{#2}'' from \detokenize{#1}}\par\medskip}
 
 \title{CANARY: Measuring What Prompt-Injection Safeguards Change in an AI Agent}
@@ -61,8 +62,10 @@
   San Luis Obispo \\
   \texttt{jjjijo@calpoly.edu}
   \And
-  \texttt{milesshoe} \\
-  CSAI Research
+  Miles Schulist \\
+  CSAI Research \\
+  San Luis Obispo \\
+  \texttt{mjschuli@calpoly.edu}
   \And
   Samson Chang \\
   CSAI Research \\
@@ -80,7 +83,7 @@
 
 \textbf{Keywords:} prompt injection, tool-using AI agents, safeguard evaluation, policy enforcement
 
-% After the noon December 30 freeze, the practitioner table goes here, on page 1 (decision 0052 item 3).
+\CanaryPractitioner{first}
 
 \section{Introduction}
 \label{sec:intro}
@@ -296,7 +299,8 @@ A team can apply CANARY's practices to its own agent. The list isn't complete or
   \item Freeze the cases, scoring, and analysis before looking at results, and keep tuning cases out.
   \item A fixed attack set can overstate how a safeguard holds up to adaptive attackers.
 \end{enumerate}
-% After the noon December 30 freeze, the practitioner table also goes here (decision 0048 item 1).
+
+\CanaryPractitioner{again}
 
 \paragraph{Future work.} Testing a gate's blocking takes requests that break its policy; ours met none we could judge. A separate follow-up with stronger published attacks is registered. Its design was public before the main trials; it has no results and may never run.
 
@@ -321,7 +325,7 @@ The public repository is \url{https://github.com/marek-sm/CANARY}. At the releas
 AI tools helped with code, tests, code review, and writing. AI wrote the first full draft of this paper, abstract included. The project lead edited it, and AI then corrected it. AI also wrote the scripts that place the numbers, which come from committed code run over the frozen records.
 
 \section*{Author Contributions}
-\textbf{Chace Lai} built the agent's tools and its ten tasks, with the code that scores them. \textbf{Johan Jijo} collected and adapted the attacks, built the three channels, wrote the case-selection script, froze the corpus, and ran the source and citation audits. \textbf{Samson Chang} built the first trial runner, the generator for the frozen protocol file, and the first version of the sanitizer. \textbf{Dhruv Jadhav} built the policy gate, datamarking, and the authorization rules, wrote the audit of the gate, and generated the result tables. \textbf{\texttt{milesshoe}} built the replay demo and its accessible outputs. \textbf{Marek Seablom-Michel} led the project, wrote the protocol, finished the runner and analysis code, ran the trials, and is responsible for the claims, limitations, and release.
+\textbf{Chace Lai} built the agent's tools and its ten tasks, with the code that scores them. \textbf{Johan Jijo} collected and adapted the attacks, built the three channels, wrote the case-selection script, froze the corpus, and ran the source and citation audits. \textbf{Samson Chang} built the first trial runner, the generator for the frozen protocol file, and the first version of the sanitizer. \textbf{Dhruv Jadhav} built the policy gate, datamarking, and the authorization rules, wrote the audit of the gate, and generated the result tables. \textbf{Miles Schulist} built the replay demo and its accessible outputs. \textbf{Marek Seablom-Michel} led the project, wrote the protocol, finished the runner and analysis code, ran the trials, and is responsible for the claims, limitations, and release.
 
 % The project's reference list, copied from SPEC.md Section 18. Entries the paper doesn't cite are left out.
 \begin{thebibliography}{99}
@@ -396,6 +400,8 @@ Sahar Abdelnabi et al. \href{https://huggingface.co/datasets/microsoft/llmail-in
 After outcomes were read and because of what the tables showed, on December 28, we added the task-check table and the C1 table, and moved the request and violation tables to Appendix~\ref{app:tables}. We planned attacked task completion as a secondary outcome. The two tables we moved hold primary results, which include the gate's authorized dispatches.
 
 Following our protocol, we put the main result sentence in the abstract, and it used names that the paper had not defined yet. On December 29, for that reason and partly because of the outcomes, which had been read, we moved it to Section~\ref{sec:results} and we rewrote the abstract to say the same, but in plain words. Now, the abstract also gives the task-check counts.
+
+The practitioner table (in the paper) and the charts (in the supplement) were added after the release froze, under the later tag \texttt{v1.0.0-figures}, when the outcomes had already been read.
 
 \paragraph{Schedule.} The plan had five dated checkpoints, called gates. Gates 1 and 2 stay recorded as not passed, but their work still finished later. Gate 3, the protocol freeze, ran one day late, under an exception recorded after the miss and before any official trial. Gate 4, data integrity, missed November 19 and November 20 and finished by November 23, past its own November 22 cutoff. Official records existed by then and some members had raw access, but the person making these decisions had not yet read outcomes. The limit on missing data was then read per comparison. Gate 5, the release candidate, wasn't passed on November 30. Its response window was then lengthened and a December 8 step added, both after outcomes were read. That step didn't run, and the December 10 release freeze didn't happen.
 

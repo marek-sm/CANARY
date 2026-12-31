@@ -77,9 +77,9 @@ reuse right is granted for them, and every public statement that
 CANARY's work can be reused or adopted is limited to the licensed
 paths.
 
-The list holds 208 of the 2975 files tracked at this commit:
+The list holds 209 of the 3007 files tracked at this commit:
 
-  9b03ac7415ca606d18f6083e3358afc0e348f7e1
+  d8bebddd2777a410007c4af8c369aafa7d9c8fde
 
 It was found with git blame -M -C -C. A line counts when blame traces
 it to one of the 44 commits listed after the file list, which
@@ -88,7 +88,7 @@ them, def33e97b505b19e8e5a66546cccaa5ed538069d, has no linked account
 and sits on nkuhanas's pull request #32, so it counts with theirs. To
 check the list, run this at the repository root:
 
-  REV=9b03ac7415ca606d18f6083e3358afc0e348f7e1
+  REV=d8bebddd2777a410007c4af8c369aafa7d9c8fde
   grep -oE '^    [0-9a-f]{40}$' LICENSE | tr -d ' ' > commits.txt
   git ls-tree -r -z --name-only "$REV" | xargs -0 -n1 sh -c '
     git blame -M -C -C --line-porcelain "$0" -- "$1" |
@@ -181,6 +181,7 @@ checklist's license item.
   oracles/utility/task_suite.py                                  nkuhanas
   oracles/utility/ticket.py                                      nkuhanas
   paper/README.md                                                nkuhanas
+  paper/figures/render.py                                        nkuhanas and samsonchang2028
   paper/generated/engineering_report.md                          samsonchang2028
   paper/headline.py                                              samsonchang2028
   paper/w8-t1-method-notes.md                                    nkuhanas

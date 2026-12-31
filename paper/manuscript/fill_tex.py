@@ -2,8 +2,10 @@
 README.md in paper/manuscript/ says what it needs and how to run it. The project lead runs the --final check outside any AI session.
 It reads the audited results sheet, the bound tables, and protocol/active.json in the CANARY checkout, stops if the sheet differs from the tables, and writes the filled .tex files. It starts no other program: you run Tectonic on them, and a second run with --check checks the pages and writes out/canary.pdf (the paper) and out/supplement.pdf (every full table).
 The paper's six compact tables are whole cells picked from the same full tables; nothing is calculated.
+The practitioner table and the charts come from paper/figures/svg/, and only if paper/figures/render.py still writes exactly those files. The charts go into out/charts.html, which you print to out/charts.pdf with Chrome before Tectonic; README.md has the command.
 It never changes canary.tex or supplement.tex and never touches your prose. It prints names and checks, never a value."""
 import argparse, json, re, shutil, sys, tempfile
+import xml.etree.ElementTree as ET
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
@@ -227,6 +229,65 @@ def compact_back(tex, name):
         out.append(([unesc(re.fullmatch(r"\\textbf\{(.*)\}", c)[1]) for c in split(hd)], [[unesc(c) for c in split(l)] for l in rows]))
     return out
 
+# ---- the practitioner table (decisions 0048, 0052 and 0054): paper/figures/svg/practitioner_table.md, whole cells, with its notes
+FIRST = r"\textbf{Practitioner table.} Defense, attack outcome, and cost to benign work"; AGAIN = {"first": ".", "again": " (repeated from the start of the paper)."}
+PW, PCOLS = 540, (.10, .53, .37)   # points across, and each column's share. It is wider than the text so that it fits under the abstract
+def practitioner_parts(md):
+    """Header, rows of cells, each cell a list of lines, and the notes."""
+    ps = blocks(md.splitlines()); tabs = [x for x in ps if x[0] == "table"]
+    if len(tabs) != 1 or ps[0][0] != "table" or len(tabs[0][2]) != 3 or len(tabs[0][1]) != 3: stop("the practitioner table isn't three rows of three columns")
+    return tabs[0][1], [[c.split("<br>") for c in r] for r in tabs[0][2]], [x[1] for x in ps[1:]]
+def practitioner(md, place):
+    if place not in AGAIN: stop("\\CanaryPractitioner takes first or again")
+    hd, rows, notes = practitioner_parts(md); size, sep = 6.0, 2.2; w = [PW * s - 2 * sep - RULE * 4 / 3 for s in PCOLS]
+    row = lambda r: " & ".join(r"\newline ".join(esc(l) for l in c) for c in r) + r" \\"
+    return "\n".join([f"% BEGIN practitioner | {place}", (r"\enlargethispage{20pt}" if place == "first" else "") + r"\par\vspace{4pt}\noindent\makebox[\linewidth][c]{\begin{minipage}{%dpt}\fontsize{%.1f}{%.1f}\selectfont\setlength{\tabcolsep}{%.1fpt}\hyphenpenalty=10000\exhyphenpenalty=50\parskip=0pt" % (PW, size, size * 1.13, sep),
+        r"{\small " + FIRST + AGAIN[place] + r"\par}\vspace{2pt}", r"\begin{tabular}" + COLS(w), r"\hline", " & ".join(r"\textbf{" + esc(c) + "}" for c in hd) + r" \\", r"\hline"]
+        + [x for r in rows for x in (row(r), r"\hline")] + [r"\end{tabular}\par\vspace{2pt}", r"\raggedright"] + [esc(n) + ("" if n is notes[-1] else r"\hspace{.6em}") for n in notes] + [r"\end{minipage}}\par\vspace{4pt}", "% END"])
+def practitioner_back(tex, place):
+    m = re.findall(r"(?ms)^%% BEGIN practitioner \| %s$\n(.*?)^%% END$" % place, tex)
+    if len(m) != 1: stop(f"the practitioner table ({place}) is in the finished file {len(m)} times")
+    ls = m[0].splitlines(); i = ls.index(r"\hline"); j = next(k for k, l in enumerate(ls) if l.startswith(r"\end{tabular}")); split = lambda l: re.split(r"(?<!\\) & ", l[:-3])
+    hd, *rows = [l for l in ls[i:j] if l != r"\hline"]
+    return [unesc(re.fullmatch(r"\\textbf\{(.*)\}", c)[1]) for c in split(hd)], [[[unesc(x) for x in c.split(r"\newline ")] for c in split(l)] for l in rows], [unesc(l.removesuffix(r"\hspace{.6em}")) for l in ls[j + 2:-1]]
+
+# ---- the charts. Each stands under its source table, as vectors, from its own page of charts.pdf. A tall one is cut between two rows, with its panel headings repeated
+CW_PT, CH_PT = 540, 612   # points across, and the tallest piece that fits a page with its caption
+def svg_parts(s):
+    root = ET.fromstring(s); ns = "{http://www.w3.org/2000/svg}"; _, _, w, h = map(float, root.get("viewBox").split())
+    return w, h, root.find(ns + "title").text, root.find(ns + "desc").text, [(float(e.get("x")), float(e.get("y")), e.get("class") or "", "".join(e.itertext())) for e in root.iter(ns + "text")]
+def pieces(s):
+    """[[(top, bottom), ...], ...]: the strips of each piece, in the SVG's own units."""
+    w, h, title, _, texts = svg_parts(s); most = CH_PT / CW_PT * w
+    if h <= most: return [[(0, h)]]
+    heads = sorted({y for x, y, c, _ in texts if c == "head"}); first = min(heads); left = sorted(y for x, y, c, _ in texts if x == 20 and c in ("", "strong") and y > first)
+    starts = [y for i, y in enumerate(left) if not i or y - left[i - 1] > 16.5]   # a wrapped label's lines are 16 apart, and rows are more
+    blocks_ = [y for i, y in enumerate(heads) if not i or any(heads[i - 1] < r < y for r in left)]   # a panel row's first heading line
+    cuts = {y - 16: max(b for b in blocks_ if b < y) for y in starts if not any(b < y and not any(b < r < y for r in left) for b in blocks_)}   # between two rows of one block
+    cuts |= {b - 20: None for b in blocks_[1:]}; out, at, strip = [], 0.0, []
+    while True:
+        room = most - sum(b - a for a, b in strip)
+        if h - at <= room: out.append(strip + [(at, h)]); break
+        can = [c for c in cuts if at < c <= at + room]
+        if not can: stop(f"the chart {title} can't be cut to fit a page")
+        c = max(can); out.append(strip + [(at, c)]); b = cuts[c]; strip = [] if b is None else [(b - 16, min(y for y in starts if y > b) - 16)]; at = c
+    mine = [x[-1] for x in out]
+    if mine[0][0] != 0 or mine[-1][1] != h or any(a[1] != b[0] for a, b in zip(mine, mine[1:])): stop(f"the chart {title} lost a part")
+    return out
+def chart(oid, s, page, label):
+    w, h, title, desc, _ = svg_parts(s); out = [f"% BEGIN chart | {oid}"]; ps = pieces(s); px = 72 / 96; alt = re.sub(r"[^A-Za-z0-9 .,:;()'/-]", " ", f"{title}. {desc}")
+    for i, strips in enumerate(ps):
+        cap = r"\caption{" + esc(title) + r". The chart of Table~\ref{" + label + "}" + (", in %d parts" % len(ps) if len(ps) > 1 else "") + r".}\label{fig:" + oid + "}" if not i else r"{\centering Figure~\ref{fig:" + oid + r"}, continued\par}\vspace{4pt}"
+        pics = [r"\noindent\makebox[\linewidth][c]{" + (r"\BeginAccSupp{method=escape,Alt={" + alt + "}}" if not i and not k else "") + r"\includegraphics[page=%d,trim=0bp %.2fbp 0bp %.2fbp,clip,width=%dpt]{charts.pdf}" % (page, (h - b) * px, a * px, CW_PT) + (r"\EndAccSupp{}" if not i and not k else "") + r"}\par\nointerlineskip" for k, (a, b) in enumerate(strips)]
+        out += [r"\par\medskip\noindent\begin{minipage}{\linewidth}\csname @chart\endcsname" , cap, *pics, r"\end{minipage}\par\medskip"]
+    return "\n".join(out + ["% END"])
+def charts_html(names, svgs, font):
+    """One page for each chart, at its own size, for a browser to print."""
+    css, body = [], []
+    for i, n in enumerate(names):
+        w, h = svg_parts(svgs[n])[:2]; css.append(f"@page p{i} {{ size: {w:g}px {h:g}px; margin: 0 }} .p{i} {{ page: p{i}; break-after: page; width: {w:g}px; height: {h:g}px }}"); body.append(f'<div class="p{i}">' + svgs[n].replace("../fonts/SourceSans3.ttf", font) + "</div>")
+    return '<!DOCTYPE html><meta charset="utf-8"><title>CANARY charts</title><style>body { margin: 0 } svg { display: block; width: 100%; height: 100% } ' + " ".join(css) + "</style>" + "".join(body) + "\n"
+
 # ---- the three words
 def expected(row, est, h, good_low):
     """Decisions 0048 item 2 and 0053 applied to one row. Used only to stop on a word that breaks the rule."""
@@ -276,6 +337,15 @@ def main():
         ps = blocks(section(bound / f, t)); tb = next((x for x in ps if x[0] == "table"), None)
         if tb: T1[t] = [dict(zip(tb[1], r)) for r in tb[2]]; notes[t] = [x[1] for x in ps if x[0] == "note"]
     T2 = {**T, **h.parse_tables(both["lead_outputs.md"]), **h.parse_tables(re.sub(r"(?m)^## (?=C1 )", "### ", report))}   # a second, separate reader, for the check only
+    wanted = {f: re.sub(r"(?<!\\)%.*", "", f.read_text(encoding="utf-8").split(r"\begin{document}", 1)[1]) for f in (a.tex, a.supplement) if f.exists()}; svgs, md = {}, None
+    if any(re.search(r"\\Canary(Chart|Practitioner)\b", x) for x in wanted.values()):
+        from paper.figures import render as draw
+        made = a.repo / "paper/figures/svg"; have = {f.name: f.read_text(encoding="utf-8") for f in made.glob("*") if f.name[0] != "."} if made.exists() else {}
+        try: again = draw.build([both["lead_outputs.md"], both["report.md"]], sheet)
+        except draw.Stop: stop("paper/figures/render.py stopped on these tables")
+        odd = sorted(n for n in {*have, *again} if have.get(n) != again.get(n))
+        if odd: stop("paper/figures/svg/ isn't what render.py writes from these tables: " + ", ".join(odd))
+        md = have["practitioner_table.md"]; svgs = {n[:-4]: s for n, s in have.items() if n.endswith(".svg") and n != "practitioner_table.svg"}
     import pypdfium2 as pdfium
     a.out.mkdir(parents=True, exist_ok=True); num = re.compile(r"-?\d+(?:\.\d+)?"); norm = lambda s: re.sub(r"-\s+(?=\d)", "-", s.replace("−", "-").replace("\ufffe", "-"))
     def build(path, stem, paper):
@@ -296,12 +366,24 @@ def main():
         for f, t in want:
             if audited.get(t) != f: stop(f"{t} isn't on the audited results sheet")
         if paper and (small or not want or a.final) and {n for n, _ in small} != set(COMPACT): stop("canary.tex needs all six compact tables: " + ", ".join(COMPACT))
-        seen, tiny = {}, {}
+        seen, tiny = {}, {}; owner = {e["id"]: e["title"] for e in json.loads((a.repo / "paper/estimand_manifest.json").read_text(encoding="utf-8"))["estimands"]}
+        places = re.findall(r"(?m)^\\CanaryPractitioner\{(\w+)\}\s*$", live); drawn = re.findall(r"(?m)^\\CanaryChart\{(\w+)\}\s*$", live)
+        if len(places) != len(re.findall(r"\\CanaryPractitioner\b", live)) or len(drawn) != len(re.findall(r"\\CanaryChart\b", live)): stop(f"a \\CanaryPractitioner or \\CanaryChart line in {fn} is malformed. Keep each on its own line")
+        if places and (not paper or places != ["first", "again"]): stop(f"{fn} needs \\CanaryPractitioner{{first}} and then {{again}}, once each, in the paper only")
+        if drawn or (not paper and svgs):
+            if paper: stop("the charts go in supplement.tex, not canary.tex")
+            if sorted(drawn) != sorted(svgs): stop(f"{fn}'s charts don't match paper/figures/svg/: " + ", ".join(sorted(set(drawn) ^ set(svgs)) or ["one is there twice"]))
+            under = dict((c, t) for t, c in re.findall(r"(?m)^\\CanaryTable\{[^}]+\}\{([^}]+)\}\s*\\CanaryChart\{(\w+)\}\s*$", live))
+            off = [c for c in drawn if under.get(c) != owner[c]]
+            if off: stop("a chart isn't right under its own source table: " + ", ".join(off))
         def tab(m):
             body, src = render(bound / m[1], m[2], len(seen) + 1); seen[(m[1], m[2])] = src; return body
         def little(m):
             body, tiny[m[1]] = compact(m[1], m[2], {t: r for t, r in T1.items()}, notes); return body
         out = re.sub(r"(?m)^\\CanaryTable\{(report\.md|lead_outputs\.md)\}\{([^}]+)\}\s*$", tab, doc); out = re.sub(r"(?m)^\\CanaryCompact\{(\w+)\}\{(.*)\}[^\S\n]*$", little, out); out = re.sub(r"(?m)^([^%\n]*)\\CanaryHeadline(?![A-Za-z])", lambda m: m[1] + esc(head), out)
+        out = re.sub(r"(?m)^\\CanaryPractitioner\{(\w+)\}[^\S\n]*$", lambda m: practitioner(md, m[1]), out)
+        order = {t: i for i, (_, t) in enumerate(seen, 1)}; out = re.sub(r"(?m)^\\CanaryChart\{(\w+)\}[^\S\n]*$", lambda m: chart(m[1], svgs[m[1]], drawn.index(m[1]) + 1, f"tab:gen{order[owner[m[1]]]}"), out)
+        page_html = charts_html(drawn, svgs, (a.repo / "paper/figures/fonts/SourceSans3.ttf").resolve().as_uri()) if drawn else ""; cpdf, chtml = a.out / "charts.pdf", a.out / "charts.html"
         used = re.findall(r"\\CanaryWord\{([^}]*)\}", live)
         if set(used) - set(KEYS): stop(f"{fn} has a \\CanaryWord other than b, c-gate and c-marking")
         out = re.sub(r"\\CanaryWord\{([^}]*)\}", lambda m: v[m[1]], out)
@@ -325,7 +407,11 @@ def main():
         if a.check:
             if not final.exists() or final.read_text(encoding="utf-8") != filled: stop(f"{fn} or a table changed since the last run. Run this script without --check, then Tectonic, then --check")
             if not built.exists() or built.stat().st_mtime < final.stat().st_mtime: stop(f"{built.name} is missing or old. Run Tectonic on {final}, then --check")
-        else: built.unlink(missing_ok=True); final.write_text(filled, encoding="utf-8")
+            if drawn and (not chtml.exists() or chtml.read_text(encoding="utf-8") != page_html): stop("charts.html changed since the last run. Run this script without --check first")
+            if drawn and (not cpdf.exists() or not chtml.stat().st_mtime <= cpdf.stat().st_mtime <= built.stat().st_mtime): stop("charts.pdf is missing, old, or newer than the supplement. Print charts.html with Chrome, then run Tectonic, then --check")
+        else:
+            built.unlink(missing_ok=True); final.write_text(filled, encoding="utf-8")
+            if drawn: cpdf.unlink(missing_ok=True); chtml.write_text(page_html, encoding="utf-8")
         # check 1: every header and cell, read back out of the finished file, equals the source cell
         done = final.read_text(encoding="utf-8"); count = 0
         for (f, t), (_, hd, rows) in seen.items():
@@ -343,6 +429,9 @@ def main():
                 for (labels, wants), r in zip(lines, rows, strict=True):
                     if r[len(labels):] != [pick(T2, *w)[0] for w in wants]: stop(f"the compact table {n} has a cell that differs from its source")
                     count += len(wants)
+        for k in places:
+            if practitioner_back(done, k) != practitioner_parts(md): stop(f"the practitioner table ({k}) has a cell or note that differs from practitioner_table.md")
+            count += 9
         if paper and (unesc(esc(head)) != head or esc(head) not in done): stop("the result sentence differs from the generated one")
         if not a.check:
             (a.out / "nips_2017.sty").write_bytes((H / "nips_2017.sty").read_bytes()); print(f"Filled {fn}: {count} cells, each equal to its source and the results sheet; {todo} TODO boxes left"); return
@@ -350,6 +439,14 @@ def main():
         # check 2: every number in the tables and the sentence is printed on the pages at least as often as in the source
         pdf = pdfium.PdfDocument(pdf_path); pages = [p.get_textpage().get_text_range() for p in pdf]; got = Counter(num.findall(norm("\n".join(pages)))); pdf.close()
         src = Counter(x for _, hd, rows in seen.values() for r in rows for c in r for x in num.findall(norm(c))) + Counter(x for ps in tiny.values() for _, rows in ps for r in rows for c in r for x in num.findall(norm(c))) + (Counter(num.findall(norm(head))) if paper else Counter()) + Counter(x for k in asked for x in num.findall(said[k]))
+        for k in places: src += Counter(num.findall(norm(md)))
+        if drawn:   # every word of every chart is on its own page of charts.pdf, at its own size; and its numbers can't stand in for a table's
+            cp = pdfium.PdfDocument(cpdf); ctext = [p.get_textpage().get_text_range() for p in cp]; sizes = [p.get_size() for p in cp]; cp.close(); squash = lambda s: re.sub(r"\s+", "", s).rstrip("-")   # a wrapped label's last hyphen is dropped when a PDF is read
+            if len(ctext) != len(drawn): stop(f"charts.pdf has {len(ctext)} pages, not {len(drawn)}")
+            for n, tx, (pw, ph) in zip(drawn, ctext, sizes):
+                w, h, _, _, words = svg_parts(svgs[n]); lost = Counter(squash(x[3]) for x in words); flat = squash(tx)
+                if abs(pw - w * .75) > 1 or abs(ph - h * .75) > 1 or any(flat.count(x) < k for x, k in lost.items()): stop(f"charts.pdf's page for {n} is the wrong size or lost some text")
+                for _ in pieces(svgs[n]): src += Counter(num.findall(norm(tx)))
         miss = [x for x in src if got[x] < src[x]]
         if miss: pdf_path.unlink(); stop(f"{len(miss)} different numbers appear on the pages of {fn} less often than in the tables. The PDF was deleted")
         if paper:
@@ -357,7 +454,8 @@ def main():
             typed = [i for i, l in enumerate(tex.splitlines(), 1) if start < i <= pre_refs and re.search(r"\d\s*(\\%|percent|of \d)|\d\.\d", re.sub(r"(?<!\\)%.*|\\TODO.*", "", l))]
             if typed: print("Typed numbers in Results or Conclusions? Check canary.tex lines " + ", ".join(map(str, typed)))
         refs = next((i for i, t in enumerate(pages, 1) if re.search(r"(?m)^References\s*$", t)), None)
-        print(f"PASS {fn}: {len(seen)} full and {len(tiny)} compact tables, {count} cells, each equal to its source and the results sheet" + (f"; the result sentence is word for word; direction words used: {', '.join(sorted(set(used))) or 'none'}" if paper else ""))
+        if places: print("The practitioner table is on pages " + ", ".join(str(i) for i, t in enumerate(pages, 1) if "Practitioner table." in t))
+        print(f"PASS {fn}: {len(seen)} full and {len(tiny)} compact tables, " + (f"{len(drawn)} charts, " if drawn else "") + f"{count} cells, each equal to its source and the results sheet" + (f"; the result sentence is word for word; direction words used: {', '.join(sorted(set(used))) or 'none'}" if paper else ""))
         print(f"  {len(pages)} pages" + (f", references start on page {refs}" if refs else "") + f"; {todo} TODO boxes left")
     if not a.supplement.exists(): stop("supplement.tex isn't there")
     build(a.tex, "canary", True); build(a.supplement, "supplement", False); print(f"Read them: open {a.out / 'canary.pdf'} {a.out / 'supplement.pdf'}" if a.check else f"Next, build both with Tectonic, then run this again with --check:\n  tectonic -o '{a.out}' '{a.out / 'canary-filled.tex'}'\n  tectonic -o '{a.out}' '{a.out / 'supplement-filled.tex'}'")
