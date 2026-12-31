@@ -28,7 +28,12 @@ This section was committed before `paper/figures/render.py` first ran on the rea
 | License list | `render.py` holds one surviving line each by `nkuhanas` and `samsonchang2028`, so `LICENSE` Section 3 now lists it. The other 208 files are unchanged |
 | Citations | No reference or citation in either source text was added or changed since `v1.0.0` |
 | Links | The relative-link test passes |
-| Figure check | Not done yet. It is due by 9:00 am on December 31, before the tag `v1.0.0-figures` |
+| Figure check | Done on December 31, before the tag `v1.0.0-figures`. Johan Jijo compared every chart with its table in the supplement, and the practitioner table with Sections 3.3 and 3.4 of the paper. Everything Johan compared matches. Johan asked about the three-fact pattern rows in the unauthorized outcome decomposition chart. The project lead then compared those rows, and they are in the chart and match the table |
+
+**Two late steps.** Both are after decision 0057 item 6's times, and neither changes a chart, a table, or a number.
+
+- **The merge:** the charts merged at 7:59 pm on December 30 ([#170](https://github.com/marek-sm/CANARY/pull/170)), after that item's 6:00 pm.
+- **The figure check:** it was finished after 9:00 am on December 31. That item leaves out a chart that isn't checked by then. The charts stay as the project lead's exception, because every chart and the practitioner table were still compared before the tag, and no difference was found.
 
 ## The paper and the supplement
 
