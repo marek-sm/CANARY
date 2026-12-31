@@ -12,7 +12,7 @@ outcome or modify a frozen protocol artifact.
 - [`demo/offline_media_plan.md`](../demo/offline_media_plan.md) prepares the
   result-independent capture, transcript, caption, privacy, and fallback checks.
 - [`docs/contributions/milesshoe.md`](contributions/milesshoe.md) records public
-  evidence, publication consent for the record, and identifier-only attribution.
+  evidence, publication consent for the record, and the current credit line.
 - Existing generated report shells and the default read-only replay are checked
   without a provider key or network access.
 

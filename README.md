@@ -129,7 +129,7 @@ A Cal Poly SLO CS + AI Club project. `CANARY` in all caps refers to this project
 | Attack corpus, sources, and the three delivery channels | Johan Jijo | [record](docs/contributions/j0hanj.md) |
 | Study runner, schedule, and event records | — | [`TASKS.md`](TASKS.md) |
 | Policy gate, datamarking, and authorization contracts | Dhruv Jadhav | [record](docs/contributions/Dhruv235.md) |
-| Demo, replay, accessibility, and release support | `milesshoe` | [record](docs/contributions/milesshoe.md) |
+| Demo, replay, accessibility, and release support | Miles Schulist | [record](docs/contributions/milesshoe.md) |
 | Project lead: protocol, metric definitions, gate steps, and results approval | Marek Seablom-Michel | [record](docs/contributions/marek-sm.md) |
 
 A name appears here once its contributor has confirmed their own credit line. [`TASKS.md`](TASKS.md) lists every work slice and its owner. AI tools helped with code, tests, review, and drafting, this page included.
