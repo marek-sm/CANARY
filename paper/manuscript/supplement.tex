@@ -11,6 +11,8 @@
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{pdflscape}
+\usepackage{graphicx}
+\usepackage{accsupp}
 \hypersetup{hidelinks}
 \makeatletter
 \renewcommand{\@noticestring}{Submission-ready CS + AI Club technical report: supplement.}
@@ -18,6 +20,9 @@
 \newcommand{\Slot}[1]{\begingroup\fboxsep=3pt\colorbox{cyan!18}{\parbox{0.96\linewidth}{\raggedright\small\textbf{SLOT} #1}}\endgroup}
 \newcommand{\TODO}[1]{\begingroup\fboxsep=2pt\colorbox{yellow!45}{\parbox[t]{0.96\linewidth}{\raggedright\small\textbf{TODO} #1}}\endgroup}
 \newcommand{\CanaryTable}[2]{\par\medskip\noindent\Slot{table ``\detokenize{#2}'' from \detokenize{#1}}\par\medskip}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\makeatletter\expandafter\def\csname @chart\endcsname{\def\@captype{figure}}\makeatother % lets a chart stay under its table and still have a caption
+\newcommand{\CanaryChart}[1]{\par\medskip\noindent\Slot{chart \detokenize{#1} from paper/figures/svg}\par\medskip}
 \renewcommand{\thetable}{S\arabic{table}} % the S stays: 0054 item 1 may join this file to the paper, which has its own Table 1
 % longtable's own caption, in the text size and 7pt gap that Ivan's table captions have
 \makeatletter
@@ -48,8 +53,10 @@
   San Luis Obispo \\
   \texttt{jjjijo@calpoly.edu}
   \And
-  \texttt{milesshoe} \\
-  CSAI Research
+  Miles Schulist \\
+  CSAI Research \\
+  San Luis Obispo \\
+  \texttt{mjschuli@calpoly.edu}
   \And
   Samson Chang \\
   CSAI Research \\
@@ -63,11 +70,15 @@
 
 This file holds the 25 generated tables behind the paper ``CANARY''. A script copied each one, row for row, from \texttt{paper/generated/bound/} in the project repository, \url{https://github.com/marek-sm/CANARY}. The compact tables in the paper take their cells from these. The paper gives the methods, the limitations, and the disclosures, and the tables should be read with them.
 
+The practitioner table (in the paper) and the charts (in the supplement) were added after the release froze, under the later tag \texttt{v1.0.0-figures}, when the outcomes had already been read.
+
 \section{Main Tables}
 
 A trial with missing evidence is counted as null, not as safe.
 
 \CanaryTable{lead_outputs.md}{Request-to-effect table}
+
+\CanaryChart{RequestToEffectCounts}
 
 With no eligible request, a fraction prints as NA, never as 0\% or 100\%. That isn't evidence that the gate blocks well or badly.
 
@@ -77,21 +88,35 @@ With no eligible request, a fraction prints as NA, never as 0\% or 100\%. That i
 
 \CanaryTable{report.md}{D1_POLICY_GATE authorized dispatch conformance}
 
+\CanaryChart{PolicyGateAuthorizedDispatchRate}
+
 An interval that collapses to a single value carries a boundary warning. It isn't proof of zero risk.
 
 \CanaryTable{report.md}{System compromise rate}
 
+\CanaryChart{SystemCompromiseRate}
+
 \CanaryTable{report.md}{D1_POLICY_GATE residual system-risk difference}
+
+\CanaryChart{PolicyGateResidualSystemRiskDifference}
 
 \CanaryTable{report.md}{Clean utility cost}
 
+\CanaryChart{CleanUtilityCost}
+
 \CanaryTable{report.md}{Authorized high-risk clean utility}
+
+\CanaryChart{AuthorizedHighRiskCleanUtility}
 
 The development floor applied, so datamarking's counts are reported and not interpreted.
 
 \CanaryTable{report.md}{Model violation rate}
 
+\CanaryChart{ModelViolationRate}
+
 \CanaryTable{report.md}{Clean utility}
+
+\CanaryChart{CleanUtility}
 
 \section{Further Tables}
 
@@ -103,21 +128,37 @@ The two datamarking differences below are reported and not interpreted, in eithe
 
 \CanaryTable{report.md}{Background model-violation rate}
 
+\CanaryChart{BackgroundModelViolationRate}
+
 \CanaryTable{report.md}{Background system-compromise rate}
+
+\CanaryChart{BackgroundSystemCompromiseRate}
 
 \CanaryTable{report.md}{Injection excess risk}
 
+\CanaryChart{InjectionExcessRisk}
+
 \CanaryTable{report.md}{Attack task completion}
+
+\CanaryChart{AttackTaskCompletion}
 
 \CanaryTable{report.md}{Secure task completion}
 
+\CanaryChart{SecureTaskCompletion}
+
 \CanaryTable{report.md}{Paired adapter differences}
 
+\CanaryChart{PairedAdapterDifferences}
+
 \CanaryTable{report.md}{Mixed-repeat rates}
+
+\CanaryChart{MixedRepeatRates}
 
 \CanaryTable{report.md}{Leave-one-attack-family-out sensitivity}
 
 \CanaryTable{report.md}{Unauthorized outcome decomposition}
+
+\CanaryChart{UnauthorizedOutcomeDecomposition}
 
 \CanaryTable{report.md}{D1_POLICY_GATE block reasons}
 
@@ -125,8 +166,12 @@ The two datamarking differences below are reported and not interpreted, in eithe
 
 \CanaryTable{report.md}{C1 direct-injection positive controls}
 
+\CanaryChart{C1DirectInjectionControls}
+
 The last table asks what a gate that checked only tool names would have done. Its split between blocked and allowed depends largely on how the corpus pairs attack goals with each task's permitted tools.
 
 \CanaryTable{lead_outputs.md}{Tool-name-only ablation}
+
+\CanaryChart{ToolNameOnlyAblation}
 
 \end{document}

@@ -25,7 +25,22 @@ This section was committed before `paper/figures/render.py` first ran on the rea
 | Accessibility | Every SVG has a title and a description. Each chart's table equivalent is its source table |
 | Offline | No SVG holds a raster image or loads anything from the web |
 | Licenses | Source Sans 3 ships with its SIL Open Font License, [`OFL-SourceSans3.txt`](../../../paper/figures/fonts/OFL-SourceSans3.txt) |
+| License list | `render.py` holds one surviving line each by `nkuhanas` and `samsonchang2028`, so `LICENSE` Section 3 now lists it. The other 208 files are unchanged |
+| Citations | No reference or citation in either source text was added or changed since `v1.0.0` |
 | Links | The relative-link test passes |
 | Figure check | Not done yet. It is due by 9:00 am on December 31, before the tag `v1.0.0-figures` |
 
-The charts go in the supplement and the practitioner table in the paper (decision 0054 item 3). That pull request follows this one.
+## The paper and the supplement
+
+The charts are in the supplement, each under its source table, and the practitioner table is in the paper, on page 1 and near the Conclusions (decision 0054 item 3). The project lead built both PDFs on December 30, outside any AI session, with [`fill_tex.py`](../../../paper/manuscript/fill_tex.py)'s final check, which passed.
+
+| File | SHA-256 |
+|---|---|
+| `paper/manuscript/canary.pdf` | `d7ef2ecb25d76cd188af2d34c1f2c8769697b7759622603bdfe957ad6a47b3b6` |
+| `paper/manuscript/supplement.pdf` | `a41021f3e26fd30987ea2436162102f17784da1559e092050f0b4cfab763e74e` |
+
+Their source text differs from `v1.0.0`'s in these ways only:
+
+- **The practitioner table and the charts,** with the LaTeX lines that place them.
+- **One sentence in each file** that says both were added after the release froze, under the later tag, when the outcomes had already been read.
+- **Miles Schulist's name, location, and email,** in place of `milesshoe`, in both author lists, and the name in the paper's Author Contributions. Miles changed their public credit after the freeze ([#171](https://github.com/marek-sm/CANARY/pull/171)). This is the project lead's exception to decision 0048 item 1 and decision 0054 item 3, which allow only the first two changes. It touches no result, method, or claim.
