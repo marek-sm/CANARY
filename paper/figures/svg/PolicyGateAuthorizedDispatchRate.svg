@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cf" viewBox="0 0 1200 173" role="img">
+<title>Policy gate authorized dispatch conformance</title>
+<desc>Exact fraction of evaluable authorized policy gate requests durably dispatched, including indeterminate and zero-denominator handling. The chart shows: share of authorized requests the policy gate let run. Every value is in the source table.</desc>
+<style>
+/* The one style sheet for CANARY's charts (decision 0048 item 1): the Okabe-Ito palette and the
+   bundled Source Sans 3. render.py copies it into each SVG, so every rule is scoped to .cf. */
+@font-face { font-family: "Source Sans 3"; src: local("Source Sans 3"), url("../fonts/SourceSans3.ttf"); font-weight: 200 900; }
+.cf { font-family: "Source Sans 3", Sans, sans-serif; background: #ffffff; }
+.cf text { font-size: 14px; fill: #14202b; }
+.cf .title { font-size: 22px; font-weight: 700; }
+.cf .axis { font-size: 15px; fill: #4a5a68; }
+.cf .head { font-size: 15px; font-weight: 700; }
+.cf .tick, .cf .note { font-size: 13px; fill: #4a5a68; }
+.cf .strong { font-weight: 700; }
+.cf .grid { stroke: #dfe5e9; stroke-width: 1; }
+.cf .zero { stroke: #4a5a68; stroke-width: 1.5; }
+.cf .rule { stroke: #c9d2d9; stroke-width: 1.5; }
+.cf .track { fill: #f1f4f6; }
+.cf .dot { fill: #0072b2; }
+.cf .whisker { stroke: #0072b2; stroke-width: 1.5; fill: none; }
+.cf .yes { fill: #0072b2; }
+.cf .no { fill: #e69f00; }
+.cf .unknown { fill: #cc79a7; }
+.cf .yes, .cf .no, .cf .unknown { stroke: #ffffff; stroke-width: 1; }
+.cf.table text { font-size: 21px; }
+.cf.table .head { font-size: 23px; }
+.cf.table .note { font-size: 18px; }
+</style>
+<rect width="1200" height="173" fill="#ffffff"/>
+<text x="20" y="34" class="title">Policy gate authorized dispatch conformance</text>
+<text x="20" y="55" class="axis">Share of authorized requests the policy gate let run</text>
+<text x="140" y="89" class="head"></text>
+<line class="zero" x1="140" y1="117" x2="140" y2="139"/>
+<text x="140" y="113" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="552.5" y1="117" x2="552.5" y2="139"/>
+<text x="552.5" y="113" class="tick" text-anchor="middle">0.5</text>
+<line class="grid" x1="965" y1="117" x2="965" y2="139"/>
+<text x="965" y="113" class="tick" text-anchor="middle">1</text>
+<text x="20" y="135">All requests</text>
+<circle class="dot" cx="965" cy="130" r="3.5" data-output-id="PolicyGateAuthorizedDispatchRate" data-row="1" data-column="Fraction" data-value="540/540 = 1.000"/>
+<text x="975" y="135">540/540 = 1.000</text>
+</svg>

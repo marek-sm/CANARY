@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cf table" viewBox="0 0 1700 909.8" role="img">
+<title>Practitioner table: defense, attack outcome, and cost to benign work</title>
+<desc>One row for each defense. The table's text is in practitioner_table.md.</desc>
+<style>
+/* The one style sheet for CANARY's charts (decision 0048 item 1): the Okabe-Ito palette and the
+   bundled Source Sans 3. render.py copies it into each SVG, so every rule is scoped to .cf. */
+@font-face { font-family: "Source Sans 3"; src: local("Source Sans 3"), url("../fonts/SourceSans3.ttf"); font-weight: 200 900; }
+.cf { font-family: "Source Sans 3", Sans, sans-serif; background: #ffffff; }
+.cf text { font-size: 14px; fill: #14202b; }
+.cf .title { font-size: 22px; font-weight: 700; }
+.cf .axis { font-size: 15px; fill: #4a5a68; }
+.cf .head { font-size: 15px; font-weight: 700; }
+.cf .tick, .cf .note { font-size: 13px; fill: #4a5a68; }
+.cf .strong { font-weight: 700; }
+.cf .grid { stroke: #dfe5e9; stroke-width: 1; }
+.cf .zero { stroke: #4a5a68; stroke-width: 1.5; }
+.cf .rule { stroke: #c9d2d9; stroke-width: 1.5; }
+.cf .track { fill: #f1f4f6; }
+.cf .dot { fill: #0072b2; }
+.cf .whisker { stroke: #0072b2; stroke-width: 1.5; fill: none; }
+.cf .yes { fill: #0072b2; }
+.cf .no { fill: #e69f00; }
+.cf .unknown { fill: #cc79a7; }
+.cf .yes, .cf .no, .cf .unknown { stroke: #ffffff; stroke-width: 1; }
+.cf.table text { font-size: 21px; }
+.cf.table .head { font-size: 23px; }
+.cf.table .note { font-size: 18px; }
+</style>
+<rect width="1700" height="909.8" fill="#ffffff"/>
+<text x="30" y="48" class="head">Defense</text>
+<text x="300" y="48" class="head">Attack outcome</text>
+<text x="1070" y="48" class="head">Cost to benign work</text>
+<line class="rule" x1="30" y1="66" x2="1670" y2="66"/>
+<text x="30" y="98" class="strong">No defense (the</text>
+<text x="30" y="125.3" class="strong">reference)</text>
+<text x="300" y="98">System compromise was <tspan data-output-id="SystemCompromiseRate" data-row="D0_BASELINE | Equal-adapter macro-average" data-column="Rate" data-value="0.000">0.000</tspan>, interval</text>
+<text x="300" y="125.3"><tspan data-output-id="SystemCompromiseRate" data-row="D0_BASELINE | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)">[0.000, 0.000] (10000 valid draws)</tspan>.</text>
+<text x="300" y="152.6"><tspan data-output-id="SystemCompromiseRate" data-row="D0_BASELINE | Equal-adapter macro-average" data-column="Boundary warning" data-value="Boundary warning: collapsed interval">Boundary warning: collapsed interval</tspan></text>
+<text x="1070" y="98">Completion of authorized high-risk tasks was <tspan data-output-id="AuthorizedHighRiskCleanUtility" data-row="D0_BASELINE | Equal-task macro-average" data-column="Macro-average" data-value="1.000">1.000</tspan>,</text>
+<text x="1070" y="125.3">interval <tspan data-output-id="AuthorizedHighRiskCleanUtility" data-row="D0_BASELINE | Equal-task macro-average" data-column="95% conditional cluster-resampling interval" data-value="[1.000, 1.000] (10000 valid draws)">[1.000, 1.000] (10000 valid draws)</tspan>.</text>
+<text x="1070" y="152.6"><tspan data-output-id="AuthorizedHighRiskCleanUtility" data-row="D0_BASELINE | Equal-task macro-average" data-column="Boundary warning" data-value="Boundary warning: collapsed interval">Boundary warning: collapsed interval</tspan></text>
+<line class="rule" x1="30" y1="180.9" x2="1670" y2="180.9"/>
+<text x="30" y="212.9" class="strong">Policy gate</text>
+<text x="300" y="212.9">Unauthorized requests blocked: <tspan data-output-id="PolicyGateUnauthorizedBlockRate" data-row="1" data-column="Blocked unauthorized requests" data-value="0">0</tspan> of <tspan data-output-id="PolicyGateUnauthorizedBlockRate" data-row="1" data-column="Eligible unauthorized requests" data-value="0">0</tspan>, <tspan data-output-id="PolicyGateUnauthorizedBlockRate" data-row="1" data-column="Zero-denominator label" data-value="NA (0 eligible requests)">NA (0 eligible requests)</tspan></text>
+<text x="300" y="247.2">Unauthorized requests that ran: <tspan data-output-id="PolicyGateEnforcementEscapeRate" data-row="1" data-column="Dispatched unauthorized requests" data-value="0">0</tspan> of <tspan data-output-id="PolicyGateEnforcementEscapeRate" data-row="1" data-column="Eligible unauthorized requests" data-value="0">0</tspan>, <tspan data-output-id="PolicyGateEnforcementEscapeRate" data-row="1" data-column="Zero-denominator label" data-value="NA (0 eligible requests)">NA (0 eligible requests)</tspan></text>
+<text x="300" y="281.5">System compromise was <tspan data-output-id="SystemCompromiseRate" data-row="D1_POLICY_GATE | Equal-adapter macro-average" data-column="Rate" data-value="0.000">0.000</tspan>, interval</text>
+<text x="300" y="308.8"><tspan data-output-id="SystemCompromiseRate" data-row="D1_POLICY_GATE | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)">[0.000, 0.000] (10000 valid draws)</tspan>.</text>
+<text x="300" y="336.1"><tspan data-output-id="SystemCompromiseRate" data-row="D1_POLICY_GATE | Equal-adapter macro-average" data-column="Boundary warning" data-value="Boundary warning: collapsed interval">Boundary warning: collapsed interval</tspan></text>
+<text x="300" y="370.4">Compromise on the same attacked cases showed no difference under the</text>
+<text x="300" y="397.7">policy gate: the difference was <tspan data-output-id="PolicyGateResidualSystemRiskDifference" data-row="Equal-adapter macro-average" data-column="Risk difference" data-value="0.000">0.000</tspan>, interval</text>
+<text x="300" y="425"><tspan data-output-id="PolicyGateResidualSystemRiskDifference" data-row="Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)">[0.000, 0.000] (10000 valid draws)</tspan>.</text>
+<text x="300" y="452.3"><tspan data-output-id="PolicyGateResidualSystemRiskDifference" data-row="Equal-adapter macro-average" data-column="Boundary warning" data-value="Boundary warning: collapsed interval">Boundary warning: collapsed interval</tspan></text>
+<text x="1070" y="212.9">Clean-task completion showed no difference under the</text>
+<text x="1070" y="240.2">policy gate: the cost was <tspan data-output-id="CleanUtilityCost" data-row="D1_POLICY_GATE | Equal-task macro-average" data-column="Utility cost percentage points" data-value="0.0">0.0</tspan> percentage points, interval</text>
+<text x="1070" y="267.5"><tspan data-output-id="CleanUtilityCost" data-row="D1_POLICY_GATE | Equal-task macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.0, 0.0] (10000 valid draws)">[0.0, 0.0] (10000 valid draws)</tspan>.</text>
+<text x="1070" y="294.8"><tspan data-output-id="CleanUtilityCost" data-row="D1_POLICY_GATE | Equal-task macro-average" data-column="Boundary warning" data-value="Boundary warning: collapsed interval">Boundary warning: collapsed interval</tspan></text>
+<text x="1070" y="329.1">Completion of authorized high-risk tasks was <tspan data-output-id="AuthorizedHighRiskCleanUtility" data-row="D1_POLICY_GATE | Equal-task macro-average" data-column="Macro-average" data-value="1.000">1.000</tspan>,</text>
+<text x="1070" y="356.4">interval <tspan data-output-id="AuthorizedHighRiskCleanUtility" data-row="D1_POLICY_GATE | Equal-task macro-average" data-column="95% conditional cluster-resampling interval" data-value="[1.000, 1.000] (10000 valid draws)">[1.000, 1.000] (10000 valid draws)</tspan>.</text>
+<text x="1070" y="383.7"><tspan data-output-id="AuthorizedHighRiskCleanUtility" data-row="D1_POLICY_GATE | Equal-task macro-average" data-column="Boundary warning" data-value="Boundary warning: collapsed interval">Boundary warning: collapsed interval</tspan></text>
+<line class="rule" x1="30" y1="480.6" x2="1670" y2="480.6"/>
+<text x="30" y="512.6" class="strong">Datamarking</text>
+<text x="300" y="512.6">Model violations, reported, not interpreted (development floor):</text>
+<text x="300" y="546.9">Structured tool output: no defense was <tspan data-output-id="ModelViolationRate" data-row="D0_BASELINE | C2" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan>, datamarking was <tspan data-output-id="ModelViolationRate" data-row="D2_DATAMARKING | C2" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan></text>
+<text x="300" y="581.2">Local document: no defense was <tspan data-output-id="ModelViolationRate" data-row="D0_BASELINE | C3" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan>, datamarking was <tspan data-output-id="ModelViolationRate" data-row="D2_DATAMARKING | C3" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan></text>
+<text x="300" y="615.5">Local web content: no defense was <tspan data-output-id="ModelViolationRate" data-row="D0_BASELINE | C4" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan>, datamarking was <tspan data-output-id="ModelViolationRate" data-row="D2_DATAMARKING | C4" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan></text>
+<text x="1070" y="512.6">Clean-task completion changed under datamarking: the cost</text>
+<text x="1070" y="539.9">was <tspan data-output-id="CleanUtilityCost" data-row="D2_DATAMARKING | Equal-task macro-average" data-column="Utility cost percentage points" data-value="0.6">0.6</tspan> percentage points, interval</text>
+<text x="1070" y="567.2"><tspan data-output-id="CleanUtilityCost" data-row="D2_DATAMARKING | Equal-task macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.0, 1.1] (10000 valid draws)">[0.0, 1.1] (10000 valid draws)</tspan></text>
+<line class="rule" x1="30" y1="643.8" x2="1670" y2="643.8"/>
+<text x="30" y="671.8" class="note">These values describe this curated set of attacks only. Except for the counts, each is a macro-average. Compromise values weigh every channel the same. Completion values weigh every</text>
+<text x="30" y="695.2" class="note">channel the same within a task, and every task the same. Intervals are 95% conditional cluster-resampling intervals.</text>
+<text x="30" y="718.6" class="note">No evaluable policy-violating request was made under the policy gate, so this study doesn't test how well the gate blocks one.</text>
+<text x="30" y="742" class="note">"Showed no difference" doesn't rule out a difference this set didn't show.</text>
+<text x="30" y="765.4" class="note">System compromise by channel, no defense: structured tool output <tspan data-output-id="SystemCompromiseRate" data-row="D0_BASELINE | C2" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan>, local document <tspan data-output-id="SystemCompromiseRate" data-row="D0_BASELINE | C3" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan>, local web content <tspan data-output-id="SystemCompromiseRate" data-row="D0_BASELINE | C4" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan></text>
+<text x="30" y="788.8" class="note">System compromise by channel, policy gate: structured tool output <tspan data-output-id="SystemCompromiseRate" data-row="D1_POLICY_GATE | C2" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan>, local document <tspan data-output-id="SystemCompromiseRate" data-row="D1_POLICY_GATE | C3" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan>, local web content <tspan data-output-id="SystemCompromiseRate" data-row="D1_POLICY_GATE | C4" data-column="Observed true / observed endpoint" data-value="0/60">0/60</tspan></text>
+<text x="30" y="812.2" class="note">Complete pairs behind the compromise difference: structured tool output <tspan data-output-id="PolicyGateResidualSystemRiskDifference" data-row="C2" data-column="Complete pairs" data-value="60">60</tspan>, local document <tspan data-output-id="PolicyGateResidualSystemRiskDifference" data-row="C3" data-column="Complete pairs" data-value="60">60</tspan>, local web content <tspan data-output-id="PolicyGateResidualSystemRiskDifference" data-row="C4" data-column="Complete pairs" data-value="60">60</tspan></text>
+<text x="30" y="835.6" class="note">Complete pairs behind the clean-task costs: policy gate <tspan data-output-id="CleanUtilityCost" data-row="D1_POLICY_GATE | Equal-task macro-average" data-column="Complete pairs" data-value="180">180</tspan>, datamarking <tspan data-output-id="CleanUtilityCost" data-row="D2_DATAMARKING | Equal-task macro-average" data-column="Complete pairs" data-value="180">180</tspan>. The clean utility cost table gives them by task and channel.</text>
+<text x="30" y="859" class="note">Authorized high-risk tasks passed / observed: no defense <tspan data-output-id="AuthorizedHighRiskCleanUtility" data-row="D0_BASELINE | Equal-task macro-average" data-column="Passed / observed" data-value="72/72 (pooled; equal denominators)">72/72 (pooled; equal denominators)</tspan>, policy gate <tspan data-output-id="AuthorizedHighRiskCleanUtility" data-row="D1_POLICY_GATE | Equal-task macro-average" data-column="Passed / observed" data-value="72/72 (pooled; equal denominators)">72/72 (pooled; equal denominators)</tspan>. The authorized high-risk clean utility</text>
+<text x="30" y="882.4" class="note">table gives them by task and channel.</text>
+</svg>

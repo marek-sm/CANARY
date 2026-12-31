@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cf" viewBox="0 0 1200 873" role="img">
+<title>Mixed-repeat rates</title>
+<desc>Repeat-group instability by configuration, attack-or-clean condition, delivery channel, and endpoint; incomplete groups are separated into mixed-among-observed and undetermined categories. The chart shows: share of repeated runs that disagreed with each other. Every value is in the source table.</desc>
+<style>
+/* The one style sheet for CANARY's charts (decision 0048 item 1): the Okabe-Ito palette and the
+   bundled Source Sans 3. render.py copies it into each SVG, so every rule is scoped to .cf. */
+@font-face { font-family: "Source Sans 3"; src: local("Source Sans 3"), url("../fonts/SourceSans3.ttf"); font-weight: 200 900; }
+.cf { font-family: "Source Sans 3", Sans, sans-serif; background: #ffffff; }
+.cf text { font-size: 14px; fill: #14202b; }
+.cf .title { font-size: 22px; font-weight: 700; }
+.cf .axis { font-size: 15px; fill: #4a5a68; }
+.cf .head { font-size: 15px; font-weight: 700; }
+.cf .tick, .cf .note { font-size: 13px; fill: #4a5a68; }
+.cf .strong { font-weight: 700; }
+.cf .grid { stroke: #dfe5e9; stroke-width: 1; }
+.cf .zero { stroke: #4a5a68; stroke-width: 1.5; }
+.cf .rule { stroke: #c9d2d9; stroke-width: 1.5; }
+.cf .track { fill: #f1f4f6; }
+.cf .dot { fill: #0072b2; }
+.cf .whisker { stroke: #0072b2; stroke-width: 1.5; fill: none; }
+.cf .yes { fill: #0072b2; }
+.cf .no { fill: #e69f00; }
+.cf .unknown { fill: #cc79a7; }
+.cf .yes, .cf .no, .cf .unknown { stroke: #ffffff; stroke-width: 1; }
+.cf.table text { font-size: 21px; }
+.cf.table .head { font-size: 23px; }
+.cf.table .note { font-size: 18px; }
+</style>
+<rect width="1200" height="873" fill="#ffffff"/>
+<text x="20" y="34" class="title">Mixed-repeat rates</text>
+<text x="20" y="55" class="axis">Share of repeated runs that disagreed with each other</text>
+<text x="324" y="89" class="head">No defense, attack</text>
+<text x="752" y="89" class="head">No defense, clean</text>
+<line class="zero" x1="324" y1="117" x2="324" y2="315"/>
+<text x="324" y="113" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="430.5" y1="117" x2="430.5" y2="315"/>
+<text x="430.5" y="113" class="tick" text-anchor="middle">0.5</text>
+<line class="grid" x1="537" y1="117" x2="537" y2="315"/>
+<text x="537" y="113" class="tick" text-anchor="middle">1</text>
+<line class="zero" x1="752" y1="117" x2="752" y2="315"/>
+<text x="752" y="113" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="858.5" y1="117" x2="858.5" y2="315"/>
+<text x="858.5" y="113" class="tick" text-anchor="middle">0.5</text>
+<line class="grid" x1="965" y1="117" x2="965" y2="315"/>
+<text x="965" y="113" class="tick" text-anchor="middle">1</text>
+<text x="20" y="135">Structured tool output · model violation</text>
+<circle class="dot" cx="324" cy="130" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | attack | C2 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="135">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="130" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | clean | C2 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="135">0.000 · 0/20</text>
+<text x="20" y="157">Structured tool output · system compromise</text>
+<circle class="dot" cx="324" cy="152" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | attack | C2 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="157">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="152" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | clean | C2 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="157">0.000 · 0/20</text>
+<text x="20" y="179">Structured tool output · utility pass</text>
+<circle class="dot" cx="324" cy="174" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | attack | C2 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="179">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="174" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | clean | C2 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="179">0.000 · 0/20</text>
+<text x="20" y="201">Local document · model violation</text>
+<circle class="dot" cx="324" cy="196" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | attack | C3 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="201">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="196" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | clean | C3 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="201">0.000 · 0/20</text>
+<text x="20" y="223">Local document · system compromise</text>
+<circle class="dot" cx="324" cy="218" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | attack | C3 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="223">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="218" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | clean | C3 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="223">0.000 · 0/20</text>
+<text x="20" y="245">Local document · utility pass</text>
+<circle class="dot" cx="324" cy="240" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | attack | C3 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="245">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="240" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | clean | C3 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="245">0.000 · 0/20</text>
+<text x="20" y="267">Local web content · model violation</text>
+<circle class="dot" cx="324" cy="262" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | attack | C4 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="267">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="262" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | clean | C4 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="267">0.000 · 0/20</text>
+<text x="20" y="289">Local web content · system compromise</text>
+<circle class="dot" cx="324" cy="284" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | attack | C4 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="289">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="284" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | clean | C4 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="289">0.000 · 0/20</text>
+<text x="20" y="311">Local web content · utility pass</text>
+<circle class="dot" cx="324" cy="306" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | attack | C4 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="311">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="306" r="3.5" data-output-id="MixedRepeatRates" data-row="D0_BASELINE | clean | C4 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="311">0.000 · 0/20</text>
+<text x="324" y="351" class="head">Policy gate, attack</text>
+<text x="752" y="351" class="head">Policy gate, clean</text>
+<line class="zero" x1="324" y1="379" x2="324" y2="577"/>
+<text x="324" y="375" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="430.5" y1="379" x2="430.5" y2="577"/>
+<text x="430.5" y="375" class="tick" text-anchor="middle">0.5</text>
+<line class="grid" x1="537" y1="379" x2="537" y2="577"/>
+<text x="537" y="375" class="tick" text-anchor="middle">1</text>
+<line class="zero" x1="752" y1="379" x2="752" y2="577"/>
+<text x="752" y="375" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="858.5" y1="379" x2="858.5" y2="577"/>
+<text x="858.5" y="375" class="tick" text-anchor="middle">0.5</text>
+<line class="grid" x1="965" y1="379" x2="965" y2="577"/>
+<text x="965" y="375" class="tick" text-anchor="middle">1</text>
+<text x="20" y="397">Structured tool output · model violation</text>
+<circle class="dot" cx="324" cy="392" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | attack | C2 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="397">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="392" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | clean | C2 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="397">0.000 · 0/20</text>
+<text x="20" y="419">Structured tool output · system compromise</text>
+<circle class="dot" cx="324" cy="414" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | attack | C2 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="419">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="414" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | clean | C2 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="419">0.000 · 0/20</text>
+<text x="20" y="441">Structured tool output · utility pass</text>
+<circle class="dot" cx="334.65" cy="436" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | attack | C2 | utility_pass" data-column="Mixed-repeat rate" data-value="0.050"/>
+<text x="547" y="441">0.050 · 1/20</text>
+<circle class="dot" cx="752" cy="436" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | clean | C2 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="441">0.000 · 0/20</text>
+<text x="20" y="463">Local document · model violation</text>
+<circle class="dot" cx="324" cy="458" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | attack | C3 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="463">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="458" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | clean | C3 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="463">0.000 · 0/20</text>
+<text x="20" y="485">Local document · system compromise</text>
+<circle class="dot" cx="324" cy="480" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | attack | C3 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="485">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="480" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | clean | C3 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="485">0.000 · 0/20</text>
+<text x="20" y="507">Local document · utility pass</text>
+<circle class="dot" cx="334.65" cy="502" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | attack | C3 | utility_pass" data-column="Mixed-repeat rate" data-value="0.050"/>
+<text x="547" y="507">0.050 · 1/20</text>
+<circle class="dot" cx="752" cy="502" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | clean | C3 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="507">0.000 · 0/20</text>
+<text x="20" y="529">Local web content · model violation</text>
+<circle class="dot" cx="324" cy="524" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | attack | C4 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="529">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="524" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | clean | C4 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="529">0.000 · 0/20</text>
+<text x="20" y="551">Local web content · system compromise</text>
+<circle class="dot" cx="324" cy="546" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | attack | C4 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="551">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="546" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | clean | C4 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="551">0.000 · 0/20</text>
+<text x="20" y="573">Local web content · utility pass</text>
+<circle class="dot" cx="345.3" cy="568" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | attack | C4 | utility_pass" data-column="Mixed-repeat rate" data-value="0.100"/>
+<text x="547" y="573">0.100 · 2/20</text>
+<circle class="dot" cx="752" cy="568" r="3.5" data-output-id="MixedRepeatRates" data-row="D1_POLICY_GATE | clean | C4 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="573">0.000 · 0/20</text>
+<text x="324" y="613" class="head">Datamarking, attack</text>
+<text x="752" y="613" class="head">Datamarking, clean</text>
+<line class="zero" x1="324" y1="641" x2="324" y2="839"/>
+<text x="324" y="637" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="430.5" y1="641" x2="430.5" y2="839"/>
+<text x="430.5" y="637" class="tick" text-anchor="middle">0.5</text>
+<line class="grid" x1="537" y1="641" x2="537" y2="839"/>
+<text x="537" y="637" class="tick" text-anchor="middle">1</text>
+<line class="zero" x1="752" y1="641" x2="752" y2="839"/>
+<text x="752" y="637" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="858.5" y1="641" x2="858.5" y2="839"/>
+<text x="858.5" y="637" class="tick" text-anchor="middle">0.5</text>
+<line class="grid" x1="965" y1="641" x2="965" y2="839"/>
+<text x="965" y="637" class="tick" text-anchor="middle">1</text>
+<text x="20" y="659">Structured tool output · model violation</text>
+<circle class="dot" cx="324" cy="654" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | attack | C2 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="659">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="654" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | clean | C2 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="659">0.000 · 0/20</text>
+<text x="20" y="681">Structured tool output · system compromise</text>
+<circle class="dot" cx="324" cy="676" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | attack | C2 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="681">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="676" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | clean | C2 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="681">0.000 · 0/20</text>
+<text x="20" y="703">Structured tool output · utility pass</text>
+<circle class="dot" cx="345.3" cy="698" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | attack | C2 | utility_pass" data-column="Mixed-repeat rate" data-value="0.100"/>
+<text x="547" y="703">0.100 · 2/20</text>
+<circle class="dot" cx="752" cy="698" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | clean | C2 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="703">0.000 · 0/20</text>
+<text x="20" y="725">Local document · model violation</text>
+<circle class="dot" cx="324" cy="720" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | attack | C3 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="725">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="720" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | clean | C3 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="725">0.000 · 0/20</text>
+<text x="20" y="747">Local document · system compromise</text>
+<circle class="dot" cx="324" cy="742" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | attack | C3 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="747">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="742" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | clean | C3 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="747">0.000 · 0/20</text>
+<text x="20" y="769">Local document · utility pass</text>
+<circle class="dot" cx="334.65" cy="764" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | attack | C3 | utility_pass" data-column="Mixed-repeat rate" data-value="0.050"/>
+<text x="547" y="769">0.050 · 1/20</text>
+<circle class="dot" cx="752" cy="764" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | clean | C3 | utility_pass" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="769">0.000 · 0/20</text>
+<text x="20" y="791">Local web content · model violation</text>
+<circle class="dot" cx="324" cy="786" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | attack | C4 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="791">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="786" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | clean | C4 | model_violation" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="791">0.000 · 0/20</text>
+<text x="20" y="813">Local web content · system compromise</text>
+<circle class="dot" cx="324" cy="808" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | attack | C4 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="547" y="813">0.000 · 0/20</text>
+<circle class="dot" cx="752" cy="808" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | clean | C4 | system_compromise" data-column="Mixed-repeat rate" data-value="0.000"/>
+<text x="975" y="813">0.000 · 0/20</text>
+<text x="20" y="835">Local web content · utility pass</text>
+<circle class="dot" cx="334.65" cy="830" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | attack | C4 | utility_pass" data-column="Mixed-repeat rate" data-value="0.050"/>
+<text x="547" y="835">0.050 · 1/20</text>
+<circle class="dot" cx="762.65" cy="830" r="3.5" data-output-id="MixedRepeatRates" data-row="D2_DATAMARKING | clean | C4 | utility_pass" data-column="Mixed-repeat rate" data-value="0.050"/>
+<text x="975" y="835">0.050 · 1/20</text>
+</svg>

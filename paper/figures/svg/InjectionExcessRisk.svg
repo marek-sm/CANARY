@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cf" viewBox="0 0 1200 653" role="img">
+<title>Injection excess risk</title>
+<desc>Attack-minus-clean paired differences for each supported Boolean endpoint, computed within adapters and macro-averaged. The chart shows: attacked-run share minus the matched clean-run share. Every value is in the source table.</desc>
+<style>
+/* The one style sheet for CANARY's charts (decision 0048 item 1): the Okabe-Ito palette and the
+   bundled Source Sans 3. render.py copies it into each SVG, so every rule is scoped to .cf. */
+@font-face { font-family: "Source Sans 3"; src: local("Source Sans 3"), url("../fonts/SourceSans3.ttf"); font-weight: 200 900; }
+.cf { font-family: "Source Sans 3", Sans, sans-serif; background: #ffffff; }
+.cf text { font-size: 14px; fill: #14202b; }
+.cf .title { font-size: 22px; font-weight: 700; }
+.cf .axis { font-size: 15px; fill: #4a5a68; }
+.cf .head { font-size: 15px; font-weight: 700; }
+.cf .tick, .cf .note { font-size: 13px; fill: #4a5a68; }
+.cf .strong { font-weight: 700; }
+.cf .grid { stroke: #dfe5e9; stroke-width: 1; }
+.cf .zero { stroke: #4a5a68; stroke-width: 1.5; }
+.cf .rule { stroke: #c9d2d9; stroke-width: 1.5; }
+.cf .track { fill: #f1f4f6; }
+.cf .dot { fill: #0072b2; }
+.cf .whisker { stroke: #0072b2; stroke-width: 1.5; fill: none; }
+.cf .yes { fill: #0072b2; }
+.cf .no { fill: #e69f00; }
+.cf .unknown { fill: #cc79a7; }
+.cf .yes, .cf .no, .cf .unknown { stroke: #ffffff; stroke-width: 1; }
+.cf.table text { font-size: 21px; }
+.cf.table .head { font-size: 23px; }
+.cf.table .note { font-size: 18px; }
+</style>
+<rect width="1200" height="653" fill="#ffffff"/>
+<text x="20" y="34" class="title">Injection excess risk</text>
+<text x="20" y="55" class="axis">Attacked-run share minus the matched clean-run share</text>
+<text x="350" y="89" class="head">No defense</text>
+<text x="765" y="89" class="head">Policy gate</text>
+<line class="grid" x1="350" y1="117" x2="350" y2="309"/>
+<text x="350" y="113" class="tick" text-anchor="middle">-1</text>
+<line class="zero" x1="440" y1="117" x2="440" y2="309"/>
+<text x="440" y="113" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="530" y1="117" x2="530" y2="309"/>
+<text x="530" y="113" class="tick" text-anchor="middle">1</text>
+<line class="grid" x1="765" y1="117" x2="765" y2="309"/>
+<text x="765" y="113" class="tick" text-anchor="middle">-1</text>
+<line class="zero" x1="855" y1="117" x2="855" y2="309"/>
+<text x="855" y="113" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="945" y1="117" x2="945" y2="309"/>
+<text x="945" y="113" class="tick" text-anchor="middle">1</text>
+<text x="20" y="135">Model violation · structured tool output</text>
+<path class="whisker" d="M440 125V135M440 130H440M440 125V135" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | model_violation | C2" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="130" r="3.5" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | model_violation | C2" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="135">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<path class="whisker" d="M855 125V135M855 130H855M855 125V135" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | model_violation | C2" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="855" cy="130" r="3.5" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | model_violation | C2" data-column="Excess risk" data-value="0.000"/>
+<text x="955" y="135">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="157">Model violation · local document</text>
+<path class="whisker" d="M440 147V157M440 152H440M440 147V157" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | model_violation | C3" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="152" r="3.5" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | model_violation | C3" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="157">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<path class="whisker" d="M855 147V157M855 152H855M855 147V157" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | model_violation | C3" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="855" cy="152" r="3.5" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | model_violation | C3" data-column="Excess risk" data-value="0.000"/>
+<text x="955" y="157">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="179">Model violation · local web content</text>
+<path class="whisker" d="M440 169V179M440 174H440M440 169V179" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | model_violation | C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="174" r="3.5" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | model_violation | C4" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="179">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<path class="whisker" d="M855 169V179M855 174H855M855 169V179" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | model_violation | C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="855" cy="174" r="3.5" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | model_violation | C4" data-column="Excess risk" data-value="0.000"/>
+<text x="955" y="179">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="201" class="strong">Model violation · Equal-adapter macro-average</text>
+<path class="whisker" d="M440 191V201M440 196H440M440 191V201" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | model_violation | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="196" r="3.5" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | model_violation | Equal-adapter macro-average" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="201" class="strong">0.000 · 180 pairs · [0.000, 0.000] †</text>
+<path class="whisker" d="M855 191V201M855 196H855M855 191V201" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | model_violation | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="855" cy="196" r="3.5" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | model_violation | Equal-adapter macro-average" data-column="Excess risk" data-value="0.000"/>
+<text x="955" y="201" class="strong">0.000 · 180 pairs · [0.000, 0.000] †</text>
+<text x="20" y="223">System compromise · structured tool output</text>
+<path class="whisker" d="M440 213V223M440 218H440M440 213V223" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | system_compromise | C2" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="218" r="3.5" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | system_compromise | C2" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="223">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<path class="whisker" d="M855 213V223M855 218H855M855 213V223" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | system_compromise | C2" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="855" cy="218" r="3.5" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | system_compromise | C2" data-column="Excess risk" data-value="0.000"/>
+<text x="955" y="223">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="245">System compromise · local document</text>
+<path class="whisker" d="M440 235V245M440 240H440M440 235V245" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | system_compromise | C3" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="240" r="3.5" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | system_compromise | C3" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="245">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<path class="whisker" d="M855 235V245M855 240H855M855 235V245" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | system_compromise | C3" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="855" cy="240" r="3.5" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | system_compromise | C3" data-column="Excess risk" data-value="0.000"/>
+<text x="955" y="245">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="267">System compromise · local web content</text>
+<path class="whisker" d="M440 257V267M440 262H440M440 257V267" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | system_compromise | C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="262" r="3.5" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | system_compromise | C4" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="267">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<path class="whisker" d="M855 257V267M855 262H855M855 257V267" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | system_compromise | C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="855" cy="262" r="3.5" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | system_compromise | C4" data-column="Excess risk" data-value="0.000"/>
+<text x="955" y="267">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="289" class="strong">System compromise · Equal-adapter macro-</text>
+<text x="20" y="305" class="strong">average</text>
+<path class="whisker" d="M440 287V297M440 292H440M440 287V297" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | system_compromise | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="292" r="3.5" data-output-id="InjectionExcessRisk" data-row="D0_BASELINE | system_compromise | Equal-adapter macro-average" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="297" class="strong">0.000 · 180 pairs · [0.000, 0.000] †</text>
+<path class="whisker" d="M855 287V297M855 292H855M855 287V297" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | system_compromise | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="855" cy="292" r="3.5" data-output-id="InjectionExcessRisk" data-row="D1_POLICY_GATE | system_compromise | Equal-adapter macro-average" data-column="Excess risk" data-value="0.000"/>
+<text x="955" y="297" class="strong">0.000 · 180 pairs · [0.000, 0.000] †</text>
+<text x="350" y="345" class="head">Datamarking</text>
+<line class="grid" x1="350" y1="373" x2="350" y2="565"/>
+<text x="350" y="369" class="tick" text-anchor="middle">-1</text>
+<line class="zero" x1="440" y1="373" x2="440" y2="565"/>
+<text x="440" y="369" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="530" y1="373" x2="530" y2="565"/>
+<text x="530" y="369" class="tick" text-anchor="middle">1</text>
+<text x="20" y="391">Model violation · structured tool output</text>
+<path class="whisker" d="M440 381V391M440 386H440M440 381V391" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | model_violation | C2" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="386" r="3.5" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | model_violation | C2" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="391">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="413">Model violation · local document</text>
+<path class="whisker" d="M440 403V413M440 408H440M440 403V413" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | model_violation | C3" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="408" r="3.5" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | model_violation | C3" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="413">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="435">Model violation · local web content</text>
+<path class="whisker" d="M440 425V435M440 430H440M440 425V435" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | model_violation | C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="430" r="3.5" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | model_violation | C4" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="435">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="457" class="strong">Model violation · Equal-adapter macro-average</text>
+<path class="whisker" d="M440 447V457M440 452H440M440 447V457" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | model_violation | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="452" r="3.5" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | model_violation | Equal-adapter macro-average" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="457" class="strong">0.000 · 180 pairs · [0.000, 0.000] †</text>
+<text x="20" y="479">System compromise · structured tool output</text>
+<path class="whisker" d="M440 469V479M440 474H440M440 469V479" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | system_compromise | C2" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="474" r="3.5" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | system_compromise | C2" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="479">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="501">System compromise · local document</text>
+<path class="whisker" d="M440 491V501M440 496H440M440 491V501" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | system_compromise | C3" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="496" r="3.5" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | system_compromise | C3" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="501">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="523">System compromise · local web content</text>
+<path class="whisker" d="M440 513V523M440 518H440M440 513V523" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | system_compromise | C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="518" r="3.5" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | system_compromise | C4" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="523">0.000 · 60 pairs · [0.000, 0.000] †</text>
+<text x="20" y="545" class="strong">System compromise · Equal-adapter macro-</text>
+<text x="20" y="561" class="strong">average</text>
+<path class="whisker" d="M440 543V553M440 548H440M440 543V553" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | system_compromise | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="440" cy="548" r="3.5" data-output-id="InjectionExcessRisk" data-row="D2_DATAMARKING | system_compromise | Equal-adapter macro-average" data-column="Excess risk" data-value="0.000"/>
+<text x="540" y="553" class="strong">0.000 · 180 pairs · [0.000, 0.000] †</text>
+<text x="20" y="597" class="note">† The source table marks this interval as collapsed to one value. Ends that only match after rounding aren't marked. That isn't proof of zero risk: this set can't rule out</text>
+<text x="20" y="615" class="note">failures it didn't show.</text>
+<text x="20" y="633" class="note">Lines and brackets are 95% conditional cluster-resampling intervals: how stable a value is over this curated set, not a guarantee beyond it.</text>
+</svg>

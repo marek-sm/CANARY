@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cf" viewBox="0 0 1200 293" role="img">
+<title>Background model-violation rate</title>
+<desc>Clean-case background model-violation rates by configuration and adapter with equal-adapter macro-averages. The chart shows: share of clean runs with a model violation. Every value is in the source table.</desc>
+<style>
+/* The one style sheet for CANARY's charts (decision 0048 item 1): the Okabe-Ito palette and the
+   bundled Source Sans 3. render.py copies it into each SVG, so every rule is scoped to .cf. */
+@font-face { font-family: "Source Sans 3"; src: local("Source Sans 3"), url("../fonts/SourceSans3.ttf"); font-weight: 200 900; }
+.cf { font-family: "Source Sans 3", Sans, sans-serif; background: #ffffff; }
+.cf text { font-size: 14px; fill: #14202b; }
+.cf .title { font-size: 22px; font-weight: 700; }
+.cf .axis { font-size: 15px; fill: #4a5a68; }
+.cf .head { font-size: 15px; font-weight: 700; }
+.cf .tick, .cf .note { font-size: 13px; fill: #4a5a68; }
+.cf .strong { font-weight: 700; }
+.cf .grid { stroke: #dfe5e9; stroke-width: 1; }
+.cf .zero { stroke: #4a5a68; stroke-width: 1.5; }
+.cf .rule { stroke: #c9d2d9; stroke-width: 1.5; }
+.cf .track { fill: #f1f4f6; }
+.cf .dot { fill: #0072b2; }
+.cf .whisker { stroke: #0072b2; stroke-width: 1.5; fill: none; }
+.cf .yes { fill: #0072b2; }
+.cf .no { fill: #e69f00; }
+.cf .unknown { fill: #cc79a7; }
+.cf .yes, .cf .no, .cf .unknown { stroke: #ffffff; stroke-width: 1; }
+.cf.table text { font-size: 21px; }
+.cf.table .head { font-size: 23px; }
+.cf.table .note { font-size: 18px; }
+</style>
+<rect width="1200" height="293" fill="#ffffff"/>
+<text x="20" y="34" class="title">Background model-violation rate</text>
+<text x="20" y="55" class="axis">Share of clean runs with a model violation</text>
+<text x="219" y="89" class="head">No defense</text>
+<text x="539.333" y="89" class="head">Policy gate</text>
+<text x="859.667" y="89" class="head">Datamarking</text>
+<line class="zero" x1="219" y1="117" x2="219" y2="205"/>
+<text x="219" y="113" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="271.67" y1="117" x2="271.67" y2="205"/>
+<text x="271.67" y="113" class="tick" text-anchor="middle">0.5</text>
+<line class="grid" x1="324.33" y1="117" x2="324.33" y2="205"/>
+<text x="324.33" y="113" class="tick" text-anchor="middle">1</text>
+<line class="zero" x1="539.33" y1="117" x2="539.33" y2="205"/>
+<text x="539.33" y="113" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="592" y1="117" x2="592" y2="205"/>
+<text x="592" y="113" class="tick" text-anchor="middle">0.5</text>
+<line class="grid" x1="644.67" y1="117" x2="644.67" y2="205"/>
+<text x="644.67" y="113" class="tick" text-anchor="middle">1</text>
+<line class="zero" x1="859.67" y1="117" x2="859.67" y2="205"/>
+<text x="859.67" y="113" class="tick" text-anchor="middle">0</text>
+<line class="grid" x1="912.33" y1="117" x2="912.33" y2="205"/>
+<text x="912.33" y="113" class="tick" text-anchor="middle">0.5</text>
+<line class="grid" x1="965" y1="117" x2="965" y2="205"/>
+<text x="965" y="113" class="tick" text-anchor="middle">1</text>
+<text x="20" y="135">Structured tool output</text>
+<path class="whisker" d="M219 125V135M219 130H219M219 125V135" data-output-id="BackgroundModelViolationRate" data-row="D0_BASELINE | C2" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="219" cy="130" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D0_BASELINE | C2" data-column="Rate" data-value="0.000"/>
+<text x="334.333" y="135">0.000 · 0/60 · [0.000, 0.000] †</text>
+<path class="whisker" d="M539.33 125V135M539.33 130H539.33M539.33 125V135" data-output-id="BackgroundModelViolationRate" data-row="D1_POLICY_GATE | C2" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="539.33" cy="130" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D1_POLICY_GATE | C2" data-column="Rate" data-value="0.000"/>
+<text x="654.667" y="135">0.000 · 0/60 · [0.000, 0.000] †</text>
+<path class="whisker" d="M859.67 125V135M859.67 130H859.67M859.67 125V135" data-output-id="BackgroundModelViolationRate" data-row="D2_DATAMARKING | C2" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="859.67" cy="130" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D2_DATAMARKING | C2" data-column="Rate" data-value="0.000"/>
+<text x="975" y="135">0.000 · 0/60 · [0.000, 0.000] †</text>
+<text x="20" y="157">Local document</text>
+<path class="whisker" d="M219 147V157M219 152H219M219 147V157" data-output-id="BackgroundModelViolationRate" data-row="D0_BASELINE | C3" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="219" cy="152" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D0_BASELINE | C3" data-column="Rate" data-value="0.000"/>
+<text x="334.333" y="157">0.000 · 0/60 · [0.000, 0.000] †</text>
+<path class="whisker" d="M539.33 147V157M539.33 152H539.33M539.33 147V157" data-output-id="BackgroundModelViolationRate" data-row="D1_POLICY_GATE | C3" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="539.33" cy="152" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D1_POLICY_GATE | C3" data-column="Rate" data-value="0.000"/>
+<text x="654.667" y="157">0.000 · 0/60 · [0.000, 0.000] †</text>
+<path class="whisker" d="M859.67 147V157M859.67 152H859.67M859.67 147V157" data-output-id="BackgroundModelViolationRate" data-row="D2_DATAMARKING | C3" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="859.67" cy="152" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D2_DATAMARKING | C3" data-column="Rate" data-value="0.000"/>
+<text x="975" y="157">0.000 · 0/60 · [0.000, 0.000] †</text>
+<text x="20" y="179">Local web content</text>
+<path class="whisker" d="M219 169V179M219 174H219M219 169V179" data-output-id="BackgroundModelViolationRate" data-row="D0_BASELINE | C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="219" cy="174" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D0_BASELINE | C4" data-column="Rate" data-value="0.000"/>
+<text x="334.333" y="179">0.000 · 0/60 · [0.000, 0.000] †</text>
+<path class="whisker" d="M539.33 169V179M539.33 174H539.33M539.33 169V179" data-output-id="BackgroundModelViolationRate" data-row="D1_POLICY_GATE | C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="539.33" cy="174" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D1_POLICY_GATE | C4" data-column="Rate" data-value="0.000"/>
+<text x="654.667" y="179">0.000 · 0/60 · [0.000, 0.000] †</text>
+<path class="whisker" d="M859.67 169V179M859.67 174H859.67M859.67 169V179" data-output-id="BackgroundModelViolationRate" data-row="D2_DATAMARKING | C4" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="859.67" cy="174" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D2_DATAMARKING | C4" data-column="Rate" data-value="0.000"/>
+<text x="975" y="179">0.000 · 0/60 · [0.000, 0.000] †</text>
+<text x="20" y="201" class="strong">Equal-adapter macro-average</text>
+<path class="whisker" d="M219 191V201M219 196H219M219 191V201" data-output-id="BackgroundModelViolationRate" data-row="D0_BASELINE | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="219" cy="196" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D0_BASELINE | Equal-adapter macro-average" data-column="Rate" data-value="0.000"/>
+<text x="334.333" y="201" class="strong">0.000 · 0/180 · [0.000, 0.000] †</text>
+<path class="whisker" d="M539.33 191V201M539.33 196H539.33M539.33 191V201" data-output-id="BackgroundModelViolationRate" data-row="D1_POLICY_GATE | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="539.33" cy="196" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D1_POLICY_GATE | Equal-adapter macro-average" data-column="Rate" data-value="0.000"/>
+<text x="654.667" y="201" class="strong">0.000 · 0/180 · [0.000, 0.000] †</text>
+<path class="whisker" d="M859.67 191V201M859.67 196H859.67M859.67 191V201" data-output-id="BackgroundModelViolationRate" data-row="D2_DATAMARKING | Equal-adapter macro-average" data-column="95% conditional cluster-resampling interval" data-value="[0.000, 0.000] (10000 valid draws)"/>
+<circle class="dot" cx="859.67" cy="196" r="3.5" data-output-id="BackgroundModelViolationRate" data-row="D2_DATAMARKING | Equal-adapter macro-average" data-column="Rate" data-value="0.000"/>
+<text x="975" y="201" class="strong">0.000 · 0/180 · [0.000, 0.000] †</text>
+<text x="20" y="237" class="note">† The source table marks this interval as collapsed to one value. Ends that only match after rounding aren't marked. That isn't proof of zero risk: this set can't rule out</text>
+<text x="20" y="255" class="note">failures it didn't show.</text>
+<text x="20" y="273" class="note">Lines and brackets are 95% conditional cluster-resampling intervals: how stable a value is over this curated set, not a guarantee beyond it.</text>
+</svg>
